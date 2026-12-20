@@ -101,6 +101,19 @@
         border-radius: var(--radius-card);
         background: var(--wb-surface-alt);
       }
+      .demo-scroll-box {
+        flex: 1;
+        min-width: 180px;
+        height: 88px;
+        overflow: auto;
+        padding: 8px 10px;
+        border: 1px solid var(--wb-bord);
+        border-radius: var(--radius-control);
+        background: var(--wb-surface-alt);
+        font-size: 12px;
+        line-height: 1.8;
+        color: var(--wb-sub);
+      }
     </style>
   </head>
   <body class="app-shell">
@@ -187,6 +200,25 @@
         </div>
         <div class="demo-note">
           开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>滚动条</h2>
+        <div class="demo-row" style="align-items: stretch">
+          <div class="demo-scroll-box thin-scroll">
+            <div class="demo-note" style="margin: 0 0 4px">.thin-scroll</div>
+            细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+          </div>
+          <div class="demo-scroll-box scrollbar-hidden">
+            <div class="demo-note" style="margin: 0 0 4px">
+              .scrollbar-hidden
+            </div>
+            隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+          </div>
+        </div>
+        <div class="demo-note">
+          两者都支持 CSS 变量 --wb-scrollbar-* 统一调整尺寸、圆角和颜色。
         </div>
       </section>
 

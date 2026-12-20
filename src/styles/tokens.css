@@ -34,6 +34,11 @@
   --wb-toast-warning-bg: #451a03;
   --wb-scrim: rgba(0, 0, 0, 0.45);
   --wb-scrim-soft: rgba(0, 0, 0, 0.3);
+  --wb-scrollbar-size: 4px;
+  --wb-scrollbar-radius: 2px;
+  --wb-scrollbar-track: transparent;
+  --wb-scrollbar-thumb: var(--wb-sub-dim);
+  --wb-scrollbar-thumb-hover: var(--wb-sub);
   color-scheme: dark;
 }
 

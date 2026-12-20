@@ -33,14 +33,27 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 - 调用 `configure({ style: { customScrollbar: false } })` 会设置对应属性并关闭规则
 - SSR 场景下 `configure()` 不会访问不存在的 `document`，客户端可再次调用 `applyStyleConfig()`
 
-`.select-text` 是显式白名单；输入框、文本域、下拉框始终允许文本选中。`.thin-scroll` 是显式细滚动条类，始终可用。
+`.select-text` 是显式白名单；输入框、文本域、下拉框始终允许文本选中。`.thin-scroll` 是显式细滚动条类，始终可用；`.scrollbar-hidden` 可隐藏滚动条但保留滚动能力。两者都可独立于全局滚动条开关使用。
+
+滚动条外观可通过 CSS 变量统一覆盖：
+
+```css
+:root {
+  --wb-scrollbar-size: 6px;
+  --wb-scrollbar-radius: 9999px;
+  --wb-scrollbar-track: transparent;
+  --wb-scrollbar-thumb: var(--wb-sub-dim);
+  --wb-scrollbar-thumb-hover: var(--wb-sub);
+}
+```
 
 ## 通用类名
 
 | 类名 | 说明 |
 | --- | --- |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
-| `.thin-scroll` | 4px 细滚动条，悬停颜色加深 |
+| `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
+| `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
 | `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
 | `.license-item` / `.license-chevron` | 第三方许可折叠项与箭头旋转 |
 | `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |
@@ -81,6 +94,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-scrim / --wb-scrim-soft
 --radius-card / --radius-control / --radius-chip / --radius-pill
 --shadow-overlay
+--wb-scrollbar-size / --wb-scrollbar-radius
+--wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
 ```
 
 默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。

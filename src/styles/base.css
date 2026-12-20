@@ -81,54 +81,64 @@ html:not([data-wb-allow-image-drag]) img {
   outline-offset: 2px;
 }
 
-/* 自定义滚动条 */
+/* 自定义细滚动条 */
 .thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--wb-sub-dim) transparent;
+  scrollbar-color: var(--wb-scrollbar-thumb) var(--wb-scrollbar-track);
 }
 
 .thin-scroll::-webkit-scrollbar {
-  height: 4px !important;
-  width: 4px !important;
+  height: var(--wb-scrollbar-size) !important;
+  width: var(--wb-scrollbar-size) !important;
   display: block !important;
 }
 
 .thin-scroll::-webkit-scrollbar-track {
-  background: transparent !important;
+  background: var(--wb-scrollbar-track) !important;
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: var(--wb-sub-dim) !important;
-  border-radius: 2px !important;
+  background: var(--wb-scrollbar-thumb) !important;
+  border-radius: var(--wb-scrollbar-radius) !important;
 }
 
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--wb-sub) !important;
+  background: var(--wb-scrollbar-thumb-hover) !important;
+}
+
+/* 隐藏滚动条但保留滚动 */
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
 }
 
 /* 全局细滚动条；style.customScrollbar 可关闭
    使用 :where() 降低优先级，避免覆盖组件自身的滚动条设置（如 Toast 区域隐藏滚动条） */
 :where(html:not([data-wb-native-scrollbar])) * {
   scrollbar-width: thin;
-  scrollbar-color: var(--wb-sub-dim) transparent;
+  scrollbar-color: var(--wb-scrollbar-thumb) var(--wb-scrollbar-track);
 }
 
 :where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar {
-  height: 4px;
-  width: 4px;
+  height: var(--wb-scrollbar-size);
+  width: var(--wb-scrollbar-size);
 }
 
 :where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--wb-scrollbar-track);
 }
 
 :where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-thumb {
-  background: var(--wb-sub-dim);
-  border-radius: 2px;
+  background: var(--wb-scrollbar-thumb);
+  border-radius: var(--wb-scrollbar-radius);
 }
 
 :where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-thumb:hover {
-  background: var(--wb-sub);
+  background: var(--wb-scrollbar-thumb-hover);
 }
 
 :where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-corner {
