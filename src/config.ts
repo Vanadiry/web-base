@@ -17,6 +17,7 @@ export interface ZIndexConfig {
   toast: number;
   modal: number;
   lightbox: number;
+  tooltip: number;
 }
 
 export interface WebBaseConfig {
@@ -58,7 +59,8 @@ export const defaultConfig: WebBaseConfig = {
   zIndex: {
     toast: 300,
     modal: 400,
-    lightbox: 400
+    lightbox: 400,
+    tooltip: 200
   },
   openUrl: function (url: string) {
     window.open(url, "_blank", "noopener");
