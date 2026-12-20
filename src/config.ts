@@ -13,6 +13,17 @@ export interface ToastConfig {
   defaultDuration: number;
 }
 
+export interface StyleConfig {
+  /** 全局默认禁用文本选中，通过 .select-text 开白名单 */
+  disableSelection: boolean;
+  /** 全局光标规则（正文默认箭头、输入框文本、.select-text 指针） */
+  customCursor: boolean;
+  /** 全局细滚动条样式；.thin-scroll 始终可用 */
+  customScrollbar: boolean;
+  /** 禁止图片拖拽，并默认禁止图片选中 */
+  disableImageDrag: boolean;
+}
+
 export interface ZIndexConfig {
   toast: number;
   progress: number;
@@ -28,6 +39,7 @@ export interface WebBaseConfig {
   icons: Record<string, string>;
   theme: ThemeConfig;
   toast: ToastConfig;
+  style: StyleConfig;
   zIndex: ZIndexConfig;
   openUrl: (url: string) => void;
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -56,6 +68,12 @@ export const defaultConfig: WebBaseConfig = {
   toast: {
     maxVisible: 5,
     defaultDuration: 5000
+  },
+  style: {
+    disableSelection: true,
+    customCursor: true,
+    customScrollbar: true,
+    disableImageDrag: true
   },
   zIndex: {
     toast: 300,
@@ -100,10 +118,27 @@ function merge<T>(base: T, overrides?: DeepPartial<T>): T {
 
 let currentConfig: WebBaseConfig = merge(defaultConfig);
 
+function setStyleFlag(root: HTMLElement, name: string, on: boolean): void {
+  if (on) root.setAttribute(name, "");
+  else root.removeAttribute(name);
+}
+
+export function applyStyleConfig(
+  style: StyleConfig = currentConfig.style
+): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  setStyleFlag(root, "data-wb-allow-selection", !style.disableSelection);
+  setStyleFlag(root, "data-wb-native-cursor", !style.customCursor);
+  setStyleFlag(root, "data-wb-native-scrollbar", !style.customScrollbar);
+  setStyleFlag(root, "data-wb-allow-image-drag", !style.disableImageDrag);
+}
+
 export function configure(
   overrides: DeepPartial<WebBaseConfig>
 ): WebBaseConfig {
   currentConfig = merge(defaultConfig, overrides);
+  applyStyleConfig();
   return currentConfig;
 }
 

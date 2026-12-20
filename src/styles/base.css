@@ -27,13 +27,13 @@ body.app-shell > .sticky {
   overflow-x: hidden;
 }
 
-/* 全局禁用文本选中，通过 .select-text 开白名单 */
-* {
+/* 全局禁用文本选中，通过 .select-text 开白名单；style.disableSelection 可关闭 */
+html:not([data-wb-allow-selection]) * {
   user-select: none;
 }
 
-.select-text,
-.select-text * {
+html:not([data-wb-allow-selection]) .select-text,
+html:not([data-wb-allow-selection]) .select-text * {
   user-select: text;
 }
 
@@ -43,29 +43,35 @@ select {
   user-select: text;
 }
 
-body {
+/* 全局光标规则；style.customCursor 可关闭 */
+html:not([data-wb-native-cursor]) body {
   cursor: default;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not(
+html:not([data-wb-native-cursor])
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not(
     [type="submit"]
   ):not([type="reset"]):not([type="file"]):not([type="range"]):not(
     [type="color"]
   ),
-textarea {
+html:not([data-wb-native-cursor]) textarea {
   cursor: text;
 }
 
-.select-text {
+html:not([data-wb-native-cursor]) .select-text {
   cursor: auto;
 }
 
-.select-text:is(a, button, [role="button"], [role="link"], .cursor-pointer),
-.select-text :is(a, button, [role="button"], [role="link"], .cursor-pointer) {
+html:not([data-wb-native-cursor])
+  .select-text:is(a, button, [role="button"], [role="link"], .cursor-pointer),
+html:not([data-wb-native-cursor])
+  .select-text
+  :is(a, button, [role="button"], [role="link"], .cursor-pointer) {
   cursor: pointer;
 }
 
-img {
+/* 图片拖拽与选中规则；style.disableImageDrag 可关闭 */
+html:not([data-wb-allow-image-drag]) img {
   -webkit-user-drag: none;
   user-select: none;
 }
@@ -100,33 +106,34 @@ img {
   background: var(--wb-sub) !important;
 }
 
-* {
+/* 全局细滚动条；style.customScrollbar 可关闭 */
+html:not([data-wb-native-scrollbar]) * {
   scrollbar-width: thin;
   scrollbar-color: var(--wb-sub-dim) transparent;
 }
 
-*::-webkit-scrollbar {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar {
   height: 4px;
   width: 4px;
 }
 
-*::-webkit-scrollbar-track {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-track {
   background: transparent;
 }
 
-*::-webkit-scrollbar-thumb {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-thumb {
   background: var(--wb-sub-dim);
   border-radius: 2px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-thumb:hover {
   background: var(--wb-sub);
 }
 
-*::-webkit-scrollbar-corner {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-*::-webkit-scrollbar-button {
+html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-button {
   display: none;
 }
