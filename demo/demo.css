@@ -244,7 +244,7 @@ body {
 
 /* 实时预览 */
 .preview-card {
-  padding: 16px;
+  padding: var(--wb-card-padding, 1rem);
   border: 1px solid var(--wb-bord);
   border-radius: var(--radius-card);
   background: var(--wb-surface);

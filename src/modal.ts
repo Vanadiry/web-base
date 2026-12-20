@@ -335,7 +335,7 @@ export function showModal(
   });
 
   const cardClass =
-    "wb-modal wb-modal-" +
+    "wb-modal wb-concentric wb-modal-" +
     size +
     (opts.fill ? " wb-modal-fill" : "") +
     (reduceMotion ? "" : " transition-all duration-200");

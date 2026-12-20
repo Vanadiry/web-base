@@ -38,6 +38,7 @@
               <h3 class="wb-section-title-label">圆角</h3>
             </div>
             <div id="adjust-radius" class="adjuster-grid"></div>
+            <div id="radius-formula" class="demo-hint"></div>
           </section>
 
           <section class="demo-section" id="controls">
@@ -77,7 +78,7 @@
               <span class="wb-section-bar" aria-hidden="true"></span>
               <h3 class="wb-section-title-label">实时预览</h3>
             </div>
-            <div class="preview-card">
+            <div class="preview-card wb-concentric">
               <div class="demo-row">
                 <button class="wb-btn wb-btn-xs" type="button">小按钮</button>
                 <button class="wb-btn" type="button">普通按钮</button>
@@ -134,7 +135,8 @@
                     <h3 class="wb-section-title-label">小标题预览</h3>
                   </div>
                   <div class="demo-hint" style="margin-top: 0">
-                    卡片圆角使用 --radius-card，控件圆角使用 --radius-control。
+                    容器内控件使用同心圆角：max(最小圆角, 外层圆角 -
+                    卡片内边距)；独立控件仍使用 --radius-control。
                   </div>
                 </div>
               </div>
@@ -259,9 +261,35 @@
           wb.bindSlider(input, function (value) {
             document.documentElement.style.setProperty(def.key, value + unit);
             show(value);
+            if (containerId === "adjust-radius") updateRadiusFormula();
           });
           adjusterStates.push({ def, input, show });
         });
+        if (containerId === "adjust-radius") updateRadiusFormula();
+      }
+
+      function adjusterValue(key) {
+        const state = adjusterStates.find((item) => item.def.key === key);
+        return state ? Number(state.input.value) : 0;
+      }
+
+      function updateRadiusFormula() {
+        const hint = document.getElementById("radius-formula");
+        if (!hint) return;
+        const card = adjusterValue("--radius-card");
+        const padding = adjusterValue("--wb-card-padding");
+        const min = adjusterValue("--radius-nested-min");
+        const nested = Math.max(min, card - padding);
+        hint.textContent =
+          "当前容器内嵌套圆角：" +
+          nested +
+          "px = max(" +
+          min +
+          ", " +
+          card +
+          " - " +
+          padding +
+          ")";
       }
 
       buildAdjusters("adjust-radius", [
@@ -269,12 +297,12 @@
           key: "--radius-card",
           label: "卡片 / 弹窗圆角",
           min: 0,
-          max: 24,
+          max: 32,
           value: 12
         },
         {
           key: "--radius-control",
-          label: "控件 / 按钮圆角",
+          label: "独立控件圆角",
           min: 0,
           max: 16,
           value: 8
@@ -285,6 +313,20 @@
           min: 0,
           max: 12,
           value: 6
+        },
+        {
+          key: "--radius-nested-min",
+          label: "嵌套最小圆角",
+          min: 0,
+          max: 12,
+          value: 6
+        },
+        {
+          key: "--wb-card-padding",
+          label: "卡片内边距",
+          min: 0,
+          max: 32,
+          value: 16
         }
       ]);
       buildAdjusters("adjust-controls", [
@@ -470,6 +512,7 @@
           styleConfig[item.def.key] = true;
         });
         wb.applyStyleConfig(styleConfig);
+        updateRadiusFormula();
       };
 
       const swatchVars = [

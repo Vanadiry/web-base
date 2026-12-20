@@ -132,7 +132,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-toast-error / --wb-toast-error-bg
 --wb-toast-warning / --wb-toast-warning-bg
 --wb-scrim / --wb-scrim-soft
---radius-card / --radius-control / --radius-chip / --radius-pill
+--radius-card / --radius-control / --radius-chip / --radius-nested-min / --radius-pill
+--wb-card-padding
 --shadow-overlay
 --wb-scrollbar-size / --wb-scrollbar-radius
 --wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
@@ -163,6 +164,39 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 ```
 
 如果项目自行使用 Tailwind v4，可在项目主题中参考同样映射，或直接用 `var(--wb-*)` 编写样式。
+
+## 嵌套圆角
+
+参考 Apple 的同心圆角（concentric corners）规则：外层圆角为 `R`，内层元素到外层对应边缘的间距为 `p` 时，内层圆角为：
+
+```text
+r = max(最小圆角, R - p)
+```
+
+`web-base` 提供：
+
+- `.wb-concentric`：加在卡片/容器上，让内部使用 `--radius-control` 的控件、行背景、子框自动改为同心圆角
+- `--radius-nested`：由容器计算出的嵌套圆角（`max(--radius-nested-min, --radius-card - --wb-card-padding)`）
+- `--radius-nested-min`：计算结果过小时的最小圆角兜底，默认 `0.375rem`
+- `--wb-card-padding`：容器内边距，默认 `1rem`，参与计算
+
+`.wb-modal` 已自动应用 `.wb-concentric`，所以弹窗内按钮、关闭按钮、链接行、许可悬浮行和正文框会使用 `--radius-nested`，而不是和弹窗圆角相同；独立放在页面上的控件仍使用 `--radius-control`。
+
+自定义卡片可以使用同样的变量组合：
+
+```css
+.my-card {
+  padding: var(--wb-card-padding);
+  border-radius: var(--radius-card);
+  --radius-nested: max(
+    var(--radius-nested-min),
+    calc(var(--radius-card) - var(--wb-card-padding))
+  );
+}
+.my-card .child-panel {
+  border-radius: var(--radius-nested);
+}
+```
 
 ## 减少动效
 
