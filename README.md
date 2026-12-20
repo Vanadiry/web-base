@@ -1,33 +1,51 @@
 # web-base
 
-vSoft 的公共前端基础层。
+`@vanadiry/web-base` 是从 vSoft 抽取的公共前端基础层，提供与具体框架无关的主题、多语言、Toast、Modal、进度面板、图片预览、链接/许可弹窗和基础样式。
 
-## 配置
+## 快速开始
+
+```bash
+# 本地路径引入（先在 web-base 中 pnpm run build）
+pnpm add file:../web-base
+
+# 或 Push 到 GitHub 后通过 Git 引入
+pnpm add git+ssh://git@github.com/Vanadiry/web-base.git
+```
 
 ```ts
-import { configure } from "@vanadiry/web-base";
+import "@vanadiry/web-base/style.css";
+import { configure, initTheme, initI18n } from "@vanadiry/web-base";
 
 configure({
   locale: "zh-CN",
   localeBase: "/locales",
   assetsBase: "/assets",
   icons: {
-    close: "/assets/svg/close.svg"
-  },
-  theme: {
-    defaultMode: "auto",
-    defaultColor: "default"
-  },
-  toast: {
-    maxVisible: 5,
-    defaultDuration: 5000
-  },
-  zIndex: {
-    toast: 300,
-    modal: 400,
-    lightbox: 400
+    close: "svg/close.svg"
   }
 });
+
+initTheme();
+initI18n();
+```
+
+## 文档
+
+- [文档索引](./docs/README.md)
+- [快速开始与接入](./docs/getting-started.md)
+- [配置项](./docs/config.md)
+- [主题与设计变量](./docs/theme.md)
+- [多语言](./docs/i18n.md)
+- [组件与模块 API](./docs/components.md)
+- [样式说明](./docs/styles.md)
+- [工具函数](./docs/utilities.md)
+
+## Demo 与测试
+
+```bash
+pnpm run build
+# 在仓库根目录启动静态服务器后打开 /demo/index.html
+pnpm test
 ```
 
 ## 贡献和许可

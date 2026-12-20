@@ -1,0 +1,34 @@
+# web-base 文档
+
+`@vanadiry/web-base` 是从 vSoft 抽取的公共前端基础层，提供框架无关的 DOM 组件、主题、多语言和基础样式。默认主题为简洁的黑白灰。
+
+## 文档导航
+
+- [快速开始与接入](./getting-started.md)
+- [配置项](./config.md)
+- [主题与设计变量](./theme.md)
+- [多语言](./i18n.md)
+- [组件与模块 API](./components.md)
+- [样式说明](./styles.md)
+- [工具函数](./utilities.md)
+
+## 模块总览
+
+| 模块 | 来源文件 | 说明 |
+| --- | --- | --- |
+| 配置 | `src/config.ts` | 项目级配置、默认配置、样式开关同步 |
+| 工具 | `src/utils.ts` | HTML 转义、URL 校验、剪贴板、减少动效 |
+| 图标 | `src/icons.ts` | SVG 图标路径解析 |
+| 主题 | `src/theme.ts` | 深浅色模式、主题色切换与持久化 |
+| 多语言 | `src/i18n.ts`、`src/i18n-keys.ts` | 语言文件加载、展开、插值、内置 key 清单 |
+| Modal | `src/modal.ts` | 通用弹窗、确认弹窗、滚动锁定、焦点辅助 |
+| Toast | `src/toast.ts` | 右下角通知、堆叠、合并、进度、倒计时、状态切换 |
+| 链接 | `src/links.ts` | 复制反馈、外部链接弹窗、协议校验 |
+| 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |
+| Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
+| 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |
+| 顶栏 | `src/topbar.ts` | 窄屏菜单开合、矮屏顶栏收起与恢复 |
+| Tooltip | `src/tooltip.ts` | 悬浮提示定位与边界处理 |
+| Switch | `src/switch.ts` | 通用开关 HTML 与圆角配置 |
+| 进度面板 | `src/progress.ts` | 独占 / 半独占进度界面 |
+| 样式 | `src/styles/*` | 主题变量、基础布局、通用组件样式 |

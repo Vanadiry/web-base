@@ -1,0 +1,116 @@
+# 样式说明
+
+样式入口为 `@vanadiry/web-base/style.css`，由以下部分组成：
+
+- `tokens.css`：默认黑白灰主题、粉色（Pink）和葱绿（Miku Green）主题、`--wb-*` 变量及 Tailwind `@theme` 映射
+- `base.css`：页面骨架、焦点环、可选全局选中/光标/滚动条规则
+- `components.css`：Toast、弹窗关闭按钮、许可折叠项、加载条、顶栏动效、Switch、进度面板等
+
+## 基础布局
+
+| 选择器 / 变量 | 说明 |
+| --- | --- |
+| `body.app-shell` | `100dvh` 弹性纵向布局，页面不整体滚动 |
+| `body.app-shell > #topbar` / `.sticky` | 顶栏不收缩 |
+| `#page-scroll` | 占据剩余高度，纵向滚动，横向隐藏 |
+| `--safe-top/right/bottom/left` | 安全区变量，默认来自 `env(safe-area-inset-*)` |
+| `--topbar-h` | 顶栏高度，默认 `48px` |
+
+## 全局基础样式开关
+
+可通过 `configure({ style: ... })` 或 `applyStyleConfig()` 控制。默认全部开启（保持完整行为）：
+
+| 配置 | 默认 | 关闭后 | `<html>` 属性 |
+| --- | --- | --- | --- |
+| `disableSelection` | `true` | 恢复浏览器默认文本选中 | `data-wb-allow-selection` |
+| `customCursor` | `true` | 不覆盖光标 | `data-wb-native-cursor` |
+| `customScrollbar` | `true` | 使用浏览器原生滚动条 | `data-wb-native-scrollbar` |
+| `disableImageDrag` | `true` | 允许图片拖拽/默认选中 | `data-wb-allow-image-drag` |
+
+CSS 使用 `html:not([data-wb-...])` 选择器，所以：
+
+- 只引入 CSS 且不调用 `configure()` 时，默认行为仍然生效
+- 调用 `configure({ style: { customScrollbar: false } })` 会设置对应属性并关闭规则
+- SSR 场景下 `configure()` 不会访问不存在的 `document`，客户端可再次调用 `applyStyleConfig()`
+
+`.select-text` 是显式白名单；输入框、文本域、下拉框始终允许文本选中。`.thin-scroll` 是显式细滚动条类，始终可用。
+
+## 通用类名
+
+| 类名 | 说明 |
+| --- | --- |
+| `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
+| `.thin-scroll` | 4px 细滚动条，悬停颜色加深 |
+| `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
+| `.license-item` / `.license-chevron` | 第三方许可折叠项与箭头旋转 |
+| `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |
+| `.switch` / `.switch-input` / `.is-on` | Switch 开关轨道与隐藏 checkbox，配合 `switchHtml()` |
+| `.progress-overlay` / `.progress-card` / `.progress-track` / `.progress-fill` / `.progress-cancel` | 进度面板及其语义子类 |
+| `.progress-overlay-exclusive` / `.progress-overlay-topbar` | 进度面板两种模式 |
+| `.progress-card-wide` | 宽进度卡片 |
+| `.progress-tone-progress/success/warning/error` | 进度条状态配色 |
+| `#load-bar` / `#load-bar.active` | 顶部加载条 |
+| `.nav-menu-open` / `.nav-menu-closing` | 顶栏下拉菜单出现/收起动画 |
+| `.header-collapse-btn` / `#header-restore` / `.header-shell.header-animating` / `body.header-collapsed` | 矮屏顶栏收起与恢复 |
+| `.spin` | 旋转加载图标 |
+| `.fade-in` | 渐入动画 |
+
+## 设计变量
+
+完整变量定义见 `src/styles/tokens.css`。常用变量：
+
+```css
+--wb-bg
+--wb-surface
+--wb-surface-alt
+--wb-surface-raised
+--wb-input
+--wb-active
+--wb-text
+--wb-sub
+--wb-sub-dim
+--wb-bord / --wb-bord-light / --wb-bord-mid / --wb-bord-strong / --wb-bord-xstrong
+--wb-primary / --wb-primary-solid / --wb-primary-bg / --wb-primary-glow
+--wb-success / --wb-success-bg
+--wb-warning / --wb-warning-bg
+--wb-danger / --wb-danger-bg
+--wb-toast-progress / --wb-toast-progress-bg
+--wb-toast-success / --wb-toast-success-bg
+--wb-toast-error / --wb-toast-error-bg
+--wb-toast-warning / --wb-toast-warning-bg
+--wb-scrim / --wb-scrim-soft
+--radius-card / --radius-control / --radius-chip / --radius-pill
+--shadow-overlay
+```
+
+默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。
+
+### Tailwind 映射
+
+`tokens.css` 通过 Tailwind v4 `@theme` 映射：
+
+```css
+--color-bg: var(--wb-bg);
+--color-surface-alt: var(--wb-surface-alt);
+--color-text: var(--wb-text);
+--color-sub: var(--wb-sub);
+--color-primary: var(--wb-primary);
+--radius-card: 0.75rem;
+--shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+```
+
+如果项目自行使用 Tailwind v4，可在项目主题中参考同样映射，或直接用 `var(--wb-*)` 编写样式。
+
+## 减少动效
+
+样式和 JS 都会遵守 `prefers-reduced-motion: reduce`：
+
+- 禁用 Toast、进度条、Switch、弹窗、加载条、菜单动画等过渡
+- `showModal`、`showLightbox`、`createProgressPanel`、Toast 等通过 `motionDuration()` 缩短或跳过动画
+- 顶栏收起/恢复跳过高度动画
+
+## 样式覆盖建议
+
+- 只覆盖需要的 `--wb-*` 变量，不要直接改组件内部 Tailwind 类名
+- 自定义组件可复用 `--radius-*`、`--shadow-overlay` 和状态色变量，保持与库一致
+- 如果项目有图表库或复杂交互区域，可将 `style.disableSelection`、`style.customCursor`、`style.customScrollbar` 关闭，再按需用 `.select-text` / `.thin-scroll` 局部启用

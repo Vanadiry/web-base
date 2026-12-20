@@ -1,0 +1,349 @@
+# 组件与模块 API
+
+所有模块都从包入口导出：
+
+```ts
+import { showModal, confirmDialog, showSuccess, createProgressPanel } from "@vanadiry/web-base";
+```
+
+## Modal
+
+```ts
+import {
+  showModal,
+  closeModal,
+  confirmDialog,
+  confirmAction,
+  lockScroll,
+  unlockScroll,
+  modalFocusables
+} from "@vanadiry/web-base";
+```
+
+### `showModal(html, wide?, opts?)`
+
+创建居中弹窗，返回遮罩 DOM 元素。
+
+- `html`：弹窗内容 HTML，会作为卡片内部内容插入
+- `wide`：默认 `false`；`true` 时最大宽度约 `800px`
+- `opts.fill`：填充模式，使用更宽更高的卡片（`h-[85vh]`）
+- 支持点击遮罩关闭（按下和松开都落在遮罩上才触发，避免拖选误关）
+- 支持 `Esc` 关闭
+- 自动锁定 `#page-scroll` 滚动
+- 焦点限制在弹窗内，关闭后归还焦点
+- 关闭带 200ms 淡出，减少动效时立即关闭
+
+```ts
+const modal = showModal('<div class="p-4">内容</div>', true);
+modal.querySelector("#cancel")?.addEventListener("click", () => closeModal(modal));
+```
+
+### `closeModal(el)`
+
+关闭指定弹窗，重复调用安全。
+
+### `confirmDialog(msg, cb, opts?)` / `confirmAction(...)`
+
+确认弹窗，返回遮罩元素。点击确认按钮后自动关闭并执行 `cb`。
+
+```ts
+confirmDialog("确定要删除吗？", () => removeItem(), {
+  title: "删除",
+  okText: "删除",
+  danger: true
+});
+```
+
+`opts`：
+
+- `title?: string`：标题
+- `okText?: string`：确认按钮文字，默认 `common.confirm`
+- `danger?: boolean`：使用危险色确认按钮
+
+### 其他导出
+
+- `lockScroll()` / `unlockScroll()`：引用计数式锁定 `#page-scroll` 滚动
+- `modalFocusables(root)`：获取容器内可聚焦且可见的元素列表
+
+## Toast
+
+```ts
+import {
+  createToast,
+  showError,
+  showWarn,
+  showInfo,
+  showSuccess,
+  showLoading
+} from "@vanadiry/web-base";
+```
+
+### 快捷函数
+
+| 函数 | 标题 key | 默认时长 | 行为 |
+| --- | --- | --- | --- |
+| `showError(msg)` | `common.error` | 常驻（`0`） | `replace: false`、`merge: true` |
+| `showWarn(msg)` | `common.warning` | 8 秒 | `replace: false`、`merge: true` |
+| `showInfo(msg)` | `common.info` | 5 秒 | `replace: false` |
+| `showSuccess(msg)` | `common.success` | 5 秒 | 默认替换当前 Toast |
+| `showLoading(title?, body?)` | `common.loading` | 常驻（`0`） | 适合再调用 `done()` |
+
+### `createToast(options)`
+
+```ts
+const toast = createToast({
+  title: "同步中",
+  body: "正在处理数据…",
+  titleClass: "bg-toast-progress",
+  bodyClass: "bg-toast-progress/80",
+  duration: 0,
+  replace: false,
+  closable: true,
+  merge: false
+});
+```
+
+`ToastOptions`：
+
+- `title: string`：标题
+- `body?: string`：内容，支持 HTML
+- `titleClass?: string`：标题栏背景，默认 `bg-toast-progress`
+- `bodyClass?: string`：内容区背景，默认 `bg-toast-progress/80`
+- `duration?: number`：自动关闭秒数，`0` 常驻；默认使用 `toast.defaultDuration / 1000`
+- `replace?: boolean`：默认 `true`，创建时关闭当前 Toast
+- `closable?: boolean`：默认 `true`，是否显示关闭按钮
+- `merge?: boolean`：相同标题/内容/样式的 Toast 合并计数
+
+同时显示的 Toast 数量受 `toast.maxVisible` 限制；超出时关闭最早的 Toast。
+
+### `ToastHandle`
+
+```ts
+toast.update({ title: "新标题", body: "新内容" });
+toast.setProgress(35, 100); // 进度条
+toast.startCountdown(5, () => console.log("done"));
+toast.setAutoClose(10); // 0 表示取消自动关闭
+toast.setVisible(false); // 暂停/继续倒计时
+toast.addClose(); // 动态添加关闭按钮
+toast.done("导入完成", "success", 4, "成功");
+toast.close();
+toast.closed();
+```
+
+- `setProgress(done, total?)`：进度模式，支持百分比或 `done / total`
+- `startCountdown(secs, onDone?)`：倒计时进度条，结束时自动关闭并执行回调
+- `setAutoClose(secs)`：动态修改自动关闭时间
+- `setVisible(visible)`：暂停/恢复倒计时（滚动到不可见或页面隐藏时自动刷新）
+- `done(body?, level?, ttl?, title?)`：把 loading Toast 切换为结果状态
+  - `level`：`ok` / `success` / `warn` / `warning` / `err` / `error` / `info` / `progress`
+  - 传布尔值：`true` 等价 `error`，`false` 等价 `ok`
+  - 可用名称或默认标题 key；`ttl` 为自动关闭秒数，未传时按状态默认
+  - 若原 Toast 已关闭，会新建对应状态的 Toast
+- `bump()`：手动触发合并计数 +1
+- `el` / `key`：DOM 元素与合并 key
+
+Toast 支持悬浮/聚焦暂停倒计时、页面隐藏暂停、多条堆叠、内部滚动、成功 Toast 点击关闭、减少动效。
+
+## 链接与外部链接弹窗
+
+```ts
+import {
+  copyButton,
+  highlightLinkHost,
+  externalUrlModal,
+  openExternalUrl
+} from "@vanadiry/web-base";
+```
+
+- `copyButton(btn, text?)`：复制到剪贴板，按钮文字短暂显示 `common.copied` / `common.copyFailed`；`text` 未传时读取 `btn.dataset.url`
+- `highlightLinkHost(text)`：返回转义后的 HTML，高亮 URL 主机名
+- `externalUrlModal(url, { text? })`：创建外部链接弹窗，显示复制和打开按钮；只允许 http/https
+- `openExternalUrl(url)`：调用 `externalUrlModal`，提示文案使用 `links.hint`
+- 打开行为使用 `configure().openUrl`
+
+## 第三方许可
+
+```ts
+import {
+  loadLicenses,
+  clearLicensesCache,
+  openLicensesModal
+} from "@vanadiry/web-base";
+```
+
+从 `${assetsBase}/licenses.json` 读取许可信息，`openLicensesModal()` 打开折叠式许可弹窗，支持查看正文和跳转来源链接。
+
+许可文件格式：
+
+```json
+{
+  "licenses": [
+    {
+      "name": "Example",
+      "author": "Author",
+      "license": "MIT",
+      "source": "https://example.com",
+      "subline": "Optional note",
+      "licenseText": ["example"]
+    }
+  ],
+  "texts": {
+    "example": "Full license text..."
+  }
+}
+```
+
+- `loadLicenses()` 带缓存，失败会清除缓存
+- `clearLicensesCache()` 手动清除缓存
+- 加载失败时调用 `showError(links.licenseLoadFailed)`
+- 标题使用 `settings.thirdPartyLicenses`，副标题使用 `links.licensesSubtitle`
+
+## 图片预览 Lightbox
+
+```ts
+import { showLightbox } from "@vanadiry/web-base";
+showLightbox("/image.png");
+```
+
+- 全屏预览，关闭按钮位于左上角
+- 支持滚轮缩放、触屏双指缩放、双击/双击复位、放大后拖拽平移
+- 自动锁定滚动并归还焦点
+- 使用 `zIndex.lightbox`，无障碍标签使用 `links.imagePreview`
+
+## Tooltip
+
+```ts
+import { showTooltip, hideTooltip } from "@vanadiry/web-base";
+
+el.addEventListener("mouseenter", (e) => showTooltip(e));
+el.addEventListener("mouseleave", hideTooltip);
+```
+
+- `showTooltip(event, html?)`：有 `html` 时使用指定内容；否则从目标最近的 `[data-tip]` 读取
+- 自动判断上方/下方位置并限制在视口内，长内容自动换行
+- `hideTooltip()`：淡出隐藏
+- 层级使用 `zIndex.tooltip`
+
+## Switch
+
+```ts
+import { switchHtml } from "@vanadiry/web-base";
+```
+
+```html
+<label class="demo-switch">
+  <!-- 将 switchHtml 返回值放到这里 -->
+</label>
+```
+
+```ts
+container.innerHTML = switchHtml("demo-switch", true, {
+  disabled: false,
+  ariaLabel: "启用功能",
+  radius: "0.5rem",
+  thumbRadius: "0.35rem"
+});
+```
+
+返回隐藏 checkbox（`.switch-input`）和轨道（`.switch`，选中时带 `.is-on`）。圆角通过 `--wb-switch-radius` / `--wb-switch-thumb-radius` 控制，默认胶囊圆角。
+
+## 进度面板
+
+```ts
+import { createProgressPanel } from "@vanadiry/web-base";
+
+const panel = createProgressPanel({
+  title: "导入数据",
+  mode: "topbar",
+  percent: 0,
+  status: "准备中…",
+  detail: "",
+  cancel: () => {
+    // 项目自行发送取消请求
+  },
+  cancelText: "中止任务"
+});
+
+panel.setStatus("正在导入");
+panel.setProgress(45, "已处理 45%");
+panel.setTone("success");
+panel.close();
+```
+
+`ProgressPanelOptions`：
+
+- `title: string`：标题
+- `mode?: "exclusive" | "topbar"`：默认 `exclusive`
+  - `exclusive`：全屏独占，遮罩覆盖整个视口，背景节点全部设为 `inert`，Tab 焦点限制在面板内
+  - `topbar`：半独占，遮罩从 `topOffset` 开始，默认只把 `#page-scroll` 设为 `inert`，顶栏保持可操作
+- `topOffset?: string`：`topbar` 模式顶部偏移，默认 `var(--topbar-h, 0px)`
+- `percent?: number`：初始百分比
+- `status?: string`、`detail?: string`：状态与详情文本
+- `tone?: "progress" | "success" | "warning" | "error"`：进度条配色，默认 `progress`
+- `cancel?: () => void | Promise<void> | null`：传入时显示终止按钮；点击后按钮禁用，Promise reject 会恢复
+- `cancelText?: string`：终止按钮文字，默认 `common.cancel`
+- `wide?: boolean`：宽卡片
+- `zIndex?: number`：覆盖 `zIndex.progress`
+- `inertTarget?: HTMLElement | string | null`：`topbar` 模式的内容区；默认 `#page-scroll`，传 `null` 禁用
+- `onClose?: () => void`：关闭时回调
+
+返回 `ProgressHandle`：
+
+- `el`：遮罩 DOM 元素
+- `setTitle(text)`
+- `setStatus(text)`
+- `setDetail(text)`
+- `setPercent(percent)`：限制在 0–100
+- `setProgress(percent, detail?)`
+- `setTone(tone)`
+- `setColor(color)`：直接设置进度条 CSS 颜色，传入空串恢复 tone
+- `close()` / `closed()`
+
+进度面板只负责展示，不内置 SSE、槽位列表、耗时统计或后端取消协议。
+
+## 顶栏交互
+
+```ts
+import { initTopbarBehavior } from "@vanadiry/web-base";
+initTopbarBehavior();
+```
+
+要求页面存在 `#topbar`，可选元素和默认 ID：
+
+- 菜单按钮 `#nav-menu-btn`
+- 下拉菜单 `#nav-menu`
+- 箭头 `#nav-menu-chevron`
+- 矮屏收起按钮 `#header-collapse-btn`（默认只在高度 `<= 599px` 显示）
+- 恢复按钮 `#header-restore`（自动创建）
+
+功能：
+
+- 点击菜单按钮展开/收起，外部点击、`Esc`、窗口变宽到 `mobileBreakpoint` 时关闭
+- 菜单开关通过事件互斥，默认事件名 `web-base-menu`，可通过 `eventName` 覆盖
+- 高度不足时手动收起顶栏，动画收起到 14px；`Esc` 或窗口高度恢复到 `collapseHeight` 时展开
+- 顶栏收起时设置 `--topbar-h: 0px`，自动创建恢复按钮
+- 减少动效时跳过高度动画
+
+`TopbarOptions` 支持覆盖所有 ID、`eventName`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`）。
+
+## 加载条
+
+```ts
+import { initLoadBar, beginLoading, endLoading, withLoading } from "@vanadiry/web-base";
+```
+
+- `initLoadBar()`：创建 `#load-bar`（延迟 200ms 才显示）
+- `beginLoading()` / `endLoading()`：支持并发计数
+- `withLoading(task)`：自动包裹 Promise，开始和结束计数
+
+```ts
+await withLoading(fetch("/api/data"));
+```
+
+## 图标
+
+```ts
+import { iconSrc } from "@vanadiry/web-base";
+```
+
+`iconSrc(name, fallback?)` 根据 `configure().icons`、`assetsBase` 解析路径或返回绝对 URL。解析规则见 [配置项](./config.md#图标路径解析)。
