@@ -1,0 +1,189 @@
+/* 基础设计变量，默认主题为简洁黑白灰 */
+:root {
+  --wb-bg: #1d1d1d;
+  --wb-surface: #202020;
+  --wb-surface-alt: #2a2a2a;
+  --wb-surface-raised: #1c1c1c;
+  --wb-input: #151515;
+  --wb-active: #303030;
+  --wb-text: rgba(255, 255, 255, 0.88);
+  --wb-sub: rgba(255, 255, 255, 0.52);
+  --wb-sub-dim: rgba(255, 255, 255, 0.3);
+  --wb-bord: rgba(255, 255, 255, 0.12);
+  --wb-bord-light: rgba(255, 255, 255, 0.06);
+  --wb-bord-mid: rgba(255, 255, 255, 0.08);
+  --wb-bord-strong: rgba(255, 255, 255, 0.15);
+  --wb-bord-xstrong: rgba(255, 255, 255, 0.4);
+  --wb-primary: #d4d4d4;
+  --wb-primary-solid: #525252;
+  --wb-primary-bg: #2e2e2e;
+  --wb-primary-glow: rgba(255, 255, 255, 0.18);
+  --wb-success: #68a868;
+  --wb-success-bg: #243624;
+  --wb-warning: #e8a040;
+  --wb-warning-bg: #451a03;
+  --wb-danger: #dc2626;
+  --wb-danger-bg: #3a1a1a;
+  --wb-toast-progress: #5c8eb0;
+  --wb-toast-progress-bg: #1a2833;
+  --wb-toast-success: #68a868;
+  --wb-toast-success-bg: #243624;
+  --wb-toast-error: #dc2626;
+  --wb-toast-error-bg: #3a1a1a;
+  --wb-toast-warning: #e8a040;
+  --wb-toast-warning-bg: #451a03;
+  --wb-scrim: rgba(0, 0, 0, 0.45);
+  --wb-scrim-soft: rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+html.light {
+  --wb-bg: #f5f5f5;
+  --wb-surface: #ffffff;
+  --wb-surface-alt: #f0f0f0;
+  --wb-surface-raised: #e8e8e8;
+  --wb-input: #e8e8e8;
+  --wb-active: #e0e0e0;
+  --wb-text: rgba(0, 0, 0, 0.85);
+  --wb-sub: rgba(0, 0, 0, 0.58);
+  --wb-sub-dim: rgba(0, 0, 0, 0.3);
+  --wb-bord: rgba(0, 0, 0, 0.1);
+  --wb-bord-light: rgba(0, 0, 0, 0.05);
+  --wb-bord-mid: rgba(0, 0, 0, 0.07);
+  --wb-bord-strong: rgba(0, 0, 0, 0.13);
+  --wb-bord-xstrong: rgba(0, 0, 0, 0.25);
+  --wb-primary: #262626;
+  --wb-primary-solid: #262626;
+  --wb-primary-bg: #e5e5e5;
+  --wb-primary-glow: rgba(0, 0, 0, 0.15);
+  --wb-success: #4a9a4a;
+  --wb-success-bg: #e6f5e6;
+  --wb-warning: #d88810;
+  --wb-warning-bg: #fef3c7;
+  --wb-danger: #dc2626;
+  --wb-danger-bg: #fee2e2;
+  --wb-toast-progress: #3a6d99;
+  --wb-toast-progress-bg: #e8f0f8;
+  --wb-toast-success: #4a9a4a;
+  --wb-toast-success-bg: #e6f5e6;
+  --wb-toast-error: #dc2626;
+  --wb-toast-error-bg: #fee2e2;
+  --wb-toast-warning: #d88810;
+  --wb-toast-warning-bg: #fef3c7;
+  --wb-scrim: rgba(0, 0, 0, 0.18);
+  --wb-scrim-soft: rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}
+
+/* 主题色：粉色 */
+:root[data-theme-color="pink"] {
+  --wb-bg: #1b191b;
+  --wb-surface: #221f22;
+  --wb-surface-alt: #292429;
+  --wb-surface-raised: #191719;
+  --wb-input: #151315;
+  --wb-active: #342c32;
+  --wb-bord: rgba(255, 228, 236, 0.12);
+  --wb-bord-light: rgba(255, 228, 236, 0.06);
+  --wb-bord-mid: rgba(255, 228, 236, 0.08);
+  --wb-bord-strong: rgba(255, 228, 236, 0.16);
+  --wb-bord-xstrong: rgba(255, 228, 236, 0.4);
+  --wb-primary: #fb7299;
+  --wb-primary-solid: #fb7299;
+  --wb-primary-bg: #3f3037;
+  --wb-primary-glow: rgba(251, 114, 153, 0.42);
+}
+
+html.light[data-theme-color="pink"] {
+  --wb-bg: #faf7f8;
+  --wb-surface: #fffdfd;
+  --wb-surface-alt: #f6f0f2;
+  --wb-surface-raised: #f0e8eb;
+  --wb-input: #f0e8ea;
+  --wb-active: #e9dde1;
+  --wb-bord: rgba(120, 40, 65, 0.12);
+  --wb-bord-light: rgba(120, 40, 65, 0.06);
+  --wb-bord-mid: rgba(120, 40, 65, 0.08);
+  --wb-bord-strong: rgba(120, 40, 65, 0.16);
+  --wb-bord-xstrong: rgba(120, 40, 65, 0.3);
+  --wb-primary: #fb7299;
+  --wb-primary-solid: #fb7299;
+  --wb-primary-bg: #fde8ef;
+  --wb-primary-glow: rgba(251, 114, 153, 0.3);
+}
+
+/* 主题色：葱绿（Miku Green） */
+:root[data-theme-color="miku"] {
+  --wb-primary: #39c5bb;
+  --wb-primary-solid: #39c5bb;
+  --wb-primary-bg: #243b3a;
+  --wb-primary-glow: rgba(57, 197, 187, 0.4);
+  --wb-bg: #171c1c;
+  --wb-surface: #1c2424;
+  --wb-surface-alt: #222d2c;
+  --wb-surface-raised: #151a1a;
+  --wb-input: #111616;
+  --wb-active: #2c3b3a;
+  --wb-bord: rgba(220, 255, 252, 0.12);
+  --wb-bord-light: rgba(220, 255, 252, 0.06);
+  --wb-bord-mid: rgba(220, 255, 252, 0.08);
+  --wb-bord-strong: rgba(220, 255, 252, 0.16);
+  --wb-bord-xstrong: rgba(220, 255, 252, 0.4);
+}
+
+html.light[data-theme-color="miku"] {
+  --wb-primary: #39c5bb;
+  --wb-primary-solid: #39c5bb;
+  --wb-primary-bg: #e3f7f5;
+  --wb-primary-glow: rgba(57, 197, 187, 0.3);
+  --wb-bg: #f3f9f8;
+  --wb-surface: #fcffff;
+  --wb-surface-alt: #edf5f4;
+  --wb-surface-raised: #e3efee;
+  --wb-input: #e2eded;
+  --wb-active: #d7e8e6;
+  --wb-bord: rgba(20, 95, 90, 0.12);
+  --wb-bord-light: rgba(20, 95, 90, 0.06);
+  --wb-bord-mid: rgba(20, 95, 90, 0.08);
+  --wb-bord-strong: rgba(20, 95, 90, 0.16);
+  --wb-bord-xstrong: rgba(20, 95, 90, 0.3);
+}
+
+@theme {
+  --breakpoint-md: 800px;
+  --color-bg: var(--wb-bg);
+  --color-surface: var(--wb-surface);
+  --color-surface-alt: var(--wb-surface-alt);
+  --color-surface-raised: var(--wb-surface-raised);
+  --color-input: var(--wb-input);
+  --color-active: var(--wb-active);
+  --color-text: var(--wb-text);
+  --color-sub: var(--wb-sub);
+  --color-sub-dim: var(--wb-sub-dim);
+  --color-bord: var(--wb-bord);
+  --color-bord-light: var(--wb-bord-light);
+  --color-bord-mid: var(--wb-bord-mid);
+  --color-bord-strong: var(--wb-bord-strong);
+  --color-bord-xstrong: var(--wb-bord-xstrong);
+  --color-primary: var(--wb-primary);
+  --color-primary-solid: var(--wb-primary-solid);
+  --color-primary-bg: var(--wb-primary-bg);
+  --color-success: var(--wb-success);
+  --color-warning: var(--wb-warning);
+  --color-danger: var(--wb-danger);
+  --color-toast-progress: var(--wb-toast-progress);
+  --color-toast-progress-bg: var(--wb-toast-progress-bg);
+  --color-toast-success: var(--wb-toast-success);
+  --color-toast-success-bg: var(--wb-toast-success-bg);
+  --color-toast-error: var(--wb-toast-error);
+  --color-toast-error-bg: var(--wb-toast-error-bg);
+  --color-toast-warning: var(--wb-toast-warning);
+  --color-toast-warning-bg: var(--wb-toast-warning-bg);
+  --color-scrim: var(--wb-scrim);
+  --color-scrim-soft: var(--wb-scrim-soft);
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-chip: 0.375rem;
+  --radius-pill: 9999px;
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}

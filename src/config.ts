@@ -49,7 +49,7 @@ export const defaultConfig: WebBaseConfig = {
     colorStorageKey: "theme_color",
     defaultMode: "auto",
     defaultColor: "default",
-    colors: ["default"]
+    colors: ["default", "pink", "miku"]
   },
   toast: {
     maxVisible: 5,

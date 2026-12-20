@@ -67,7 +67,7 @@ export function confirmDialog(
   const okText = opts.okText || t("common.confirm");
   const okClass = opts.danger
     ? "bg-danger hover:opacity-90"
-    : "bg-primary hover:opacity-90";
+    : "bg-primary-solid hover:opacity-90";
   const el = showModal(
     "<div>" +
       title +

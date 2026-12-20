@@ -86,7 +86,7 @@ export function externalUrlModal(
       '" data-autofocus data-external-copy class="flex-1 px-4 py-1.5 rounded-control border border-bord bg-transparent text-sub text-sm cursor-pointer hover:bg-active hover:text-text">' +
       escapeHtml(t("common.copy")) +
       "</button>" +
-      '<button type="button" data-external-open class="flex-1 px-4 py-1.5 rounded-control bg-primary text-white text-sm font-semibold cursor-pointer border-0 hover:opacity-90">' +
+      '<button type="button" data-external-open class="flex-1 px-4 py-1.5 rounded-control bg-primary-solid text-white text-sm font-semibold cursor-pointer border-0 hover:opacity-90">' +
       escapeHtml(t("common.open")) +
       "</button>" +
       "</div>" +
