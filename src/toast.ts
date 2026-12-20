@@ -216,17 +216,15 @@ function lockToastRegionSize(region: ToastRegionElement): void {
   }, 350);
 }
 
-function toastAnimateOut(el: ToastElement): void {
+function collectToastMovePositions(
+  skipEl?: ToastElement
+): Array<{ el: ToastElement; top: number }> {
   const stack = toastStackEl;
-  if (!stack) return;
-  const region = toastRegion;
-  if (region && region.scrollHeight <= region.clientHeight + 1) {
-    lockToastRegionSize(region);
-  }
   const moving: Array<{ el: ToastElement; top: number }> = [];
+  if (!stack) return moving;
   toastStack.forEach(function (item) {
     const itemEl = item.el as ToastElement;
-    if (itemEl === el || item.closed()) return;
+    if (itemEl === skipEl || item.closed()) return;
     if (itemEl.parentNode !== stack) return;
     const top = itemEl.getBoundingClientRect().top;
     if (itemEl._toastMoveAnim) {
@@ -235,6 +233,45 @@ function toastAnimateOut(el: ToastElement): void {
     }
     moving.push({ el: itemEl, top: top });
   });
+  return moving;
+}
+
+function animateToastMove(
+  moving: Array<{ el: ToastElement; top: number }>
+): void {
+  if (!moving.length || prefersReducedMotion()) return;
+  moving.forEach(function (item) {
+    const newTop = item.el.getBoundingClientRect().top;
+    const delta = item.top - newTop;
+    if (Math.abs(delta) < 0.5) return;
+    const anim = item.el.animate(
+      [
+        { transform: "translateY(" + delta + "px)" },
+        { transform: "translateY(0)" }
+      ],
+      {
+        duration: 300,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    );
+    item.el._toastMoveAnim = anim;
+    anim.onfinish = function () {
+      if (item.el._toastMoveAnim === anim) item.el._toastMoveAnim = null;
+    };
+    anim.oncancel = function () {
+      if (item.el._toastMoveAnim === anim) item.el._toastMoveAnim = null;
+    };
+  });
+}
+
+function toastAnimateOut(el: ToastElement): void {
+  const stack = toastStackEl;
+  if (!stack) return;
+  const region = toastRegion;
+  if (region && region.scrollHeight <= region.clientHeight + 1) {
+    lockToastRegionSize(region);
+  }
+  const moving = collectToastMovePositions(el);
   const rect = el.getBoundingClientRect();
   if (el._toastMoveAnim) {
     el._toastMoveAnim.cancel();
@@ -259,28 +296,7 @@ function toastAnimateOut(el: ToastElement): void {
   el.style.opacity = "0";
   el.style.transform = "translateY(8px)";
 
-  moving.forEach(function (item) {
-    const newTop = item.el.getBoundingClientRect().top;
-    const delta = item.top - newTop;
-    if (reduceMotion || Math.abs(delta) < 0.5) return;
-    const anim = item.el.animate(
-      [
-        { transform: "translateY(" + delta + "px)" },
-        { transform: "translateY(0)" }
-      ],
-      {
-        duration: 300,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)"
-      }
-    );
-    item.el._toastMoveAnim = anim;
-    anim.onfinish = function () {
-      if (item.el._toastMoveAnim === anim) item.el._toastMoveAnim = null;
-    };
-    anim.oncancel = function () {
-      if (item.el._toastMoveAnim === anim) item.el._toastMoveAnim = null;
-    };
-  });
+  animateToastMove(moving);
 }
 
 export function createToast(options: ToastOptions): ToastHandle {
@@ -369,10 +385,13 @@ export function createToast(options: ToastOptions): ToastHandle {
         options.body +
         "</div>"
       : "");
+  // 记录插入前其他 Toast 的位置，插入后让它们平滑上移让位
+  const moving = reduceMotion ? [] : collectToastMovePositions();
   toastStackEl!.appendChild(el);
   if (!reduceMotion) {
     // 先提交初始状态，确保后续 rAF 修改能触发入场过渡
     void el.offsetWidth;
+    animateToastMove(moving);
     requestAnimationFrame(function () {
       el.style.opacity = "1";
       el.style.transform = "translateY(0) scale(1)";
