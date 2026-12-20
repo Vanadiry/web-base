@@ -84,6 +84,7 @@ releaseLayer(popover);
 - 仅适用于定位元素或 flex/grid item，`position: static` 元素设置 z-index 无效
 - 动态层级不能突破 `transform` / `filter` / `opacity` / `isolation` 形成的 stacking context
 - 在元素显示时调用 `markLayer`，不要只在初始化时调用
+- 动态层级默认开启；需要退回固定层级时调用 `configure({ dynamicZIndex: false })`
 
 ## 图标
 

@@ -33,6 +33,7 @@ configure({
     customScrollbar: true,
     disableImageDrag: true
   },
+  dynamicZIndex: true,
   zIndex: {
     toast: 300,
     progress: 250,
@@ -60,6 +61,7 @@ configure({
 | `theme` | `ThemeConfig` | 见下 | 主题模式和主题色配置 |
 | `toast` | `ToastConfig` | 见下 | Toast 显示数量与默认时长 |
 | `style` | `StyleConfig` | 见下 | 全局基础样式开关 |
+| `dynamicZIndex` | `boolean` | `true` | 是否启用浮层动态层级；关闭后所有浮层直接使用 `zIndex` 基础值 |
 | `zIndex` | `ZIndexConfig` | 见下 | 各浮层的默认层级 |
 | `openUrl` | `(url: string) => void` | `window.open(..., "_blank", "noopener")` | 外部链接打开方式 |
 | `t` | `(key, params?) => string` | 返回 key | 未加载语言包时的回退翻译函数 |
@@ -120,7 +122,15 @@ applyStyleConfig(getConfig().style);
 | `lightbox` | `400` | 图片预览 |
 | `tooltip` | `200` | 悬浮提示 |
 
-以上为基础层级。实际打开浮层时会动态叠加：新浮层至少高于当前最高可见浮层 10 个层级，因此弹窗内触发的 Tooltip / Toast 会自动显示在弹窗之上。
+以上为基础层级。`dynamicZIndex` 默认开启，实际打开浮层时会动态叠加：新浮层至少高于当前最高可见浮层 10 个层级，因此弹窗内触发的 Tooltip / Toast 会自动显示在弹窗之上。
+
+当动态层级出现意外行为时，可关闭：
+
+```ts
+configure({ dynamicZIndex: false });
+```
+
+关闭后（包括省略 `base` 的 `markLayer`）一律使用基础层级，不再扫描页面上的其他浮层。切换配置只影响之后新打开或重新标记的元素。
 
 ## 图标路径解析
 

@@ -155,6 +155,7 @@
 ## 浮层层级与组合
 
 - 浮层打开时按动态层级计算：取基础 z-index 与当前最高可见浮层 + 10 中的较大值
+- 动态层级通过 `configure({ dynamicZIndex: true })` 控制，默认开启；关闭后全部退回基础层级
 - 内置 Modal / Progress / Lightbox / Toast / Tooltip 已自动参与动态层级
 - 任意自定义定位元素都可调用 `markLayer(el, layerName, base?)` 参与动态层级，隐藏/销毁时调用 `releaseLayer(el)` 恢复
 - Tooltip、Toast 等浮层即使从弹窗内触发，也会自动高于当前弹窗

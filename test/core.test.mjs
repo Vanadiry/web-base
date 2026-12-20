@@ -361,8 +361,19 @@ test("configure merges defaults and applies style flags", () => {
 
   const reset = wb.configure({});
   assert.equal(reset.locale, "zh-CN");
+  assert.equal(reset.dynamicZIndex, true);
   assert.equal(dom.attrs.has("data-wb-allow-selection"), false);
   assert.equal(dom.attrs.has("data-wb-native-cursor"), false);
+});
+
+test("dynamicZIndex can be disabled", () => {
+  const dom = makeDocumentStub();
+  wb.configure({ dynamicZIndex: false });
+  assert.equal(wb.getConfig().dynamicZIndex, false);
+  assert.equal(wb.resolveLayerZIndex(300), 300);
+  wb.configure({});
+  assert.equal(wb.getConfig().dynamicZIndex, true);
+  assert.equal(dom.attrs.has("data-wb-allow-selection"), false);
 });
 
 test("i18n flatten / messages / fallback", () => {

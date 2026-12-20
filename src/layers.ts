@@ -1,3 +1,5 @@
+import { getConfig } from "./config";
+
 export type FloatingLayer =
   | "modal"
   | "progress"
@@ -33,6 +35,7 @@ export function resolveLayerZIndex(
   base: number,
   exclude?: Element | null
 ): number {
+  if (!getConfig().dynamicZIndex) return base;
   const top = currentTopZIndex(exclude);
   return top > 0 ? Math.max(base, top + LAYER_GAP) : base;
 }

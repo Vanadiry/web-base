@@ -41,6 +41,8 @@ export interface WebBaseConfig {
   theme: ThemeConfig;
   toast: ToastConfig;
   style: StyleConfig;
+  /** 浮层是否使用动态层级；关闭后直接使用基础 z-index */
+  dynamicZIndex: boolean;
   zIndex: ZIndexConfig;
   openUrl: (url: string) => void;
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -76,6 +78,7 @@ export const defaultConfig: WebBaseConfig = {
     customScrollbar: true,
     disableImageDrag: true
   },
+  dynamicZIndex: true,
   zIndex: {
     toast: 300,
     progress: 250,
