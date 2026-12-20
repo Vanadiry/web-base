@@ -1,6 +1,7 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
 import { iconSrc } from "./icons";
+import { markLayer } from "./layers";
 import { escapeHtml, motionDuration, prefersReducedMotion } from "./utils";
 
 export interface ToastOptions {
@@ -125,13 +126,13 @@ function ensureToastRegion(): ToastRegionElement {
   const region = document.createElement("div") as ToastRegionElement;
   region.id = "toast-region";
   region.className = "toast-region";
-  region.style.zIndex = String(getConfig().zIndex.toast);
   const stack = document.createElement("div");
   stack.id = "toast-stack";
   stack.className = "toast-stack";
   region.appendChild(stack);
   region.addEventListener("scroll", scheduleToastScrollable);
   document.body.appendChild(region);
+  markLayer(region, "toast", getConfig().zIndex.toast);
   toastRegion = region;
   toastStackEl = stack;
   window.addEventListener("resize", refreshToastScrollable);
@@ -300,7 +301,8 @@ function toastAnimateOut(el: ToastElement): void {
 }
 
 export function createToast(options: ToastOptions): ToastHandle {
-  ensureToastRegion();
+  const region = ensureToastRegion();
+  markLayer(region, "toast", getConfig().zIndex.toast);
   const titleClass = options.titleClass || "bg-toast-progress";
   const bodyClass = options.bodyClass || "bg-toast-progress/80";
   let autoCloseSec =

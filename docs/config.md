@@ -120,6 +120,8 @@ applyStyleConfig(getConfig().style);
 | `lightbox` | `400` | 图片预览 |
 | `tooltip` | `200` | 悬浮提示 |
 
+以上为基础层级。实际打开浮层时会动态叠加：新浮层至少高于当前最高可见浮层 10 个层级，因此弹窗内触发的 Tooltip / Toast 会自动显示在弹窗之上。
+
 ## 图标路径解析
 
 `iconSrc(name, fallback?)` 按以下规则解析：

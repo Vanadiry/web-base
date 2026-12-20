@@ -1,5 +1,6 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
+import { markLayer } from "./layers";
 import { lockScroll, modalFocusables, unlockScroll } from "./modal";
 import { escapeHtml, motionDuration, prefersReducedMotion } from "./utils";
 
@@ -86,7 +87,6 @@ export function createProgressPanel(
 
   const overlay = document.createElement("div");
   overlay.className = "progress-overlay progress-overlay-" + mode;
-  overlay.style.zIndex = String(options.zIndex ?? getConfig().zIndex.progress);
   if (mode === "topbar") {
     overlay.style.setProperty(
       "--wb-progress-top",
@@ -164,6 +164,7 @@ export function createProgressPanel(
   const inerted: Element[] = [];
 
   document.body.appendChild(overlay);
+  markLayer(overlay, "progress", options.zIndex ?? getConfig().zIndex.progress);
 
   if (mode === "exclusive") {
     // 独占模式把背景节点全部设为 inert，避免焦点和辅助技术进入下层界面
@@ -171,6 +172,8 @@ export function createProgressPanel(
       document.body.children,
       function (node: Element) {
         if (node === overlay || node.hasAttribute("inert")) return;
+        const layer = (node as HTMLElement).dataset.wbLayer;
+        if (layer === "toast" || layer === "tooltip") return;
         node.setAttribute("inert", "");
         inerted.push(node);
       }

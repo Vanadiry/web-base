@@ -152,6 +152,14 @@
 - 高亮类：`.wb-link-highlight` / `.wb-link-highlight-success`
 - 弹窗链接行、Tooltip 链接行均可复用
 
+## 浮层层级与组合
+
+- 浮层打开时按动态层级计算：取 `configure().zIndex` 基础值与当前最高可见浮层 + 10 中的较大值
+- Tooltip、Toast 等浮层即使从弹窗内触发，也会自动高于当前弹窗，不受默认层级数值限制
+- 多个 Modal / Lightbox / Progress 同时存在时，后打开者自动叠在上方
+- 组件可自由嵌套组合：弹窗 body 可放按钮，按钮可触发 Tooltip；Tooltip 本身挂在 `body` 下，不要求在弹窗 DOM 内
+- 需要从弹窗中弹出 Toast / Tooltip 时，不要再手动写死 `z-index`，交给动态层级处理
+
 ## 动效与可访问性
 
 - 动效只服务于状态反馈和空间连续性；常见时长 150–300ms；必须支持 `prefers-reduced-motion`

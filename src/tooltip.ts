@@ -1,5 +1,6 @@
 import { getConfig } from "./config";
 import { highlightLink, type LinkHighlightOptions } from "./links";
+import { markLayer } from "./layers";
 import { escapeAttr, escapeHtml } from "./utils";
 
 export interface TooltipHeaderOptions {
@@ -60,8 +61,8 @@ function ensureTooltip(): HTMLDivElement {
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";
-  el.style.zIndex = String(getConfig().zIndex.tooltip);
   document.body.appendChild(el);
+  markLayer(el, "tooltip", getConfig().zIndex.tooltip);
   tooltipEl = el;
   return el;
 }
@@ -126,7 +127,9 @@ export function showTooltip(event: Event | null, html?: string): void {
     if (el) content = el.getAttribute("data-tip") || "";
   }
   if (!content || !target) return;
-  ensureTooltip().innerHTML = content;
+  const tip = ensureTooltip();
+  tip.innerHTML = content;
+  markLayer(tip, "tooltip", getConfig().zIndex.tooltip);
   positionTooltip(target);
 }
 

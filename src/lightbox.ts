@@ -1,5 +1,6 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
+import { markLayer } from "./layers";
 import { lockScroll, unlockScroll } from "./modal";
 import { motionDuration, prefersReducedMotion } from "./utils";
 
@@ -21,7 +22,6 @@ export function showLightbox(src: string): void {
   overlay.className =
     "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm" +
     (reduceMotion ? "" : " transition-opacity duration-200");
-  overlay.style.zIndex = String(getConfig().zIndex.lightbox);
   overlay.style.opacity = reduceMotion ? "1" : "0";
 
   const wrap = document.createElement("div");
@@ -51,6 +51,7 @@ export function showLightbox(src: string): void {
   overlay.appendChild(bar);
   overlay.appendChild(wrap);
   document.body.appendChild(overlay);
+  markLayer(overlay, "lightbox", getConfig().zIndex.lightbox);
   overlay.getBoundingClientRect();
   lockScroll();
   closeBtn.focus();

@@ -1,6 +1,7 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
 import { iconSrc } from "./icons";
+import { markLayer } from "./layers";
 import {
   escapeAttr,
   escapeHtml,
@@ -284,7 +285,6 @@ export function showModal(
   const size: ModalSize = opts.size || (wide ? "lg" : "md");
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ModalElement;
-  el.style.zIndex = String(getConfig().zIndex.modal);
   el.className =
     "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm" +
     (reduceMotion ? "" : " transition-opacity duration-200");
@@ -348,6 +348,7 @@ export function showModal(
     html +
     "</div></div>";
   document.body.appendChild(el);
+  markLayer(el, "modal", getConfig().zIndex.modal);
   // 先提交初始样式，确保后续 rAF 修改能触发过渡动画
   el.getBoundingClientRect();
   lockScroll();
