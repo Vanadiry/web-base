@@ -15,6 +15,7 @@ export interface ToastConfig {
 
 export interface ZIndexConfig {
   toast: number;
+  progress: number;
   modal: number;
   lightbox: number;
   tooltip: number;
@@ -58,6 +59,7 @@ export const defaultConfig: WebBaseConfig = {
   },
   zIndex: {
     toast: 300,
+    progress: 250,
     modal: 400,
     lightbox: 400,
     tooltip: 200

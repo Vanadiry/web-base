@@ -340,6 +340,121 @@ body.header-collapsed {
   animation: imgFadeIn 0.35s ease;
 }
 
+/* 通用进度面板 */
+.progress-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--wb-scrim);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.2s ease;
+}
+
+.progress-overlay-exclusive {
+  top: 0;
+}
+
+.progress-overlay-topbar {
+  top: var(--wb-progress-top, var(--topbar-h, 0px));
+}
+
+.progress-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 440px;
+  max-width: 90vw;
+  text-align: center;
+  outline: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.progress-card-wide {
+  width: min(92vw, 960px);
+  max-width: 92vw;
+}
+
+.progress-title {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--wb-text);
+}
+
+.progress-status {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  color: var(--wb-sub);
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--wb-bord);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--wb-toast-progress);
+  transition:
+    width 0.2s linear,
+    background-color 0.2s ease;
+}
+
+.progress-fill.progress-tone-success {
+  background: var(--wb-toast-success);
+}
+
+.progress-fill.progress-tone-warning {
+  background: var(--wb-toast-warning);
+}
+
+.progress-fill.progress-tone-error {
+  background: var(--wb-toast-error);
+}
+
+.progress-detail {
+  min-height: 1em;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--wb-sub);
+}
+
+.progress-cancel {
+  margin-top: 20px;
+  height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid
+    color-mix(in srgb, var(--wb-toast-error) 50%, transparent);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--wb-toast-error);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.progress-cancel:hover:not(:disabled) {
+  background: var(--wb-danger-bg);
+}
+
+.progress-cancel:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .nav-menu-open,
@@ -361,6 +476,10 @@ body.header-collapsed {
   .toast-stack > *,
   .toast-bar,
   .toast-bar-fill,
+  .progress-overlay,
+  .progress-card,
+  .progress-fill,
+  .progress-cancel,
   .modal-close,
   .modal-close img,
   .switch,
