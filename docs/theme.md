@@ -54,6 +54,7 @@ disposeTheme(); // 移除系统主题监听
 - 背景与表面：`--wb-bg`、`--wb-surface`、`--wb-surface-alt`、`--wb-surface-raised`、`--wb-input`、`--wb-active`
 - 文字：`--wb-text`、`--wb-sub`、`--wb-sub-dim`
 - 边框：`--wb-bord`、`--wb-bord-light`、`--wb-bord-mid`、`--wb-bord-strong`、`--wb-bord-xstrong`
+- 语义描边：`--wb-divider`、`--wb-border-subtle`、`--wb-border-floating`、`--wb-border-control`、`--wb-control-bg`
 - 强调色：`--wb-primary`、`--wb-primary-solid`、`--wb-primary-bg`、`--wb-primary-glow`
 - 状态色：`--wb-success`、`--wb-success-bg`、`--wb-warning`、`--wb-warning-bg`、`--wb-danger`、`--wb-danger-bg`（`--wb-danger` 会随主题色调整：默认红色、粉色偏玫红、葱绿偏珊瑚红；`--wb-toast-error` 复用 `--wb-danger`）
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`

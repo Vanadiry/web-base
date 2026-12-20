@@ -14,6 +14,11 @@
   --wb-bord-mid: rgba(255, 255, 255, 0.08);
   --wb-bord-strong: rgba(255, 255, 255, 0.15);
   --wb-bord-xstrong: rgba(255, 255, 255, 0.4);
+  --wb-divider: var(--wb-bord-light);
+  --wb-border-subtle: var(--wb-bord-mid);
+  --wb-border-floating: var(--wb-bord-mid);
+  --wb-border-control: var(--wb-bord-strong);
+  --wb-control-bg: rgba(255, 255, 255, 0.08);
   --wb-primary: #d4d4d4;
   --wb-primary-solid: #525252;
   --wb-primary-bg: #2e2e2e;
@@ -65,6 +70,11 @@ html.light {
   --wb-bord-mid: rgba(0, 0, 0, 0.07);
   --wb-bord-strong: rgba(0, 0, 0, 0.13);
   --wb-bord-xstrong: rgba(0, 0, 0, 0.25);
+  --wb-divider: var(--wb-bord-light);
+  --wb-border-subtle: var(--wb-bord-mid);
+  --wb-border-floating: var(--wb-bord-mid);
+  --wb-border-control: var(--wb-bord-strong);
+  --wb-control-bg: rgba(0, 0, 0, 0.06);
   --wb-primary: #262626;
   --wb-primary-solid: #262626;
   --wb-primary-bg: #e5e5e5;

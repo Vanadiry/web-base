@@ -25,7 +25,7 @@ body {
   top: 0;
   z-index: 50;
   background: var(--wb-surface-raised);
-  border-bottom: 1px solid var(--wb-bord);
+  border-bottom: 1px solid var(--wb-divider);
 }
 .topbar-inner {
   height: var(--topbar-h);
@@ -65,7 +65,7 @@ body {
   width: 1px;
   height: 18px;
   margin: 0 4px;
-  background: var(--wb-bord);
+  background: var(--wb-divider);
   flex-shrink: 0;
 }
 .color-dot {
@@ -158,7 +158,6 @@ body {
 }
 .demo-tip {
   padding: 6px 10px;
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-control);
   background: var(--wb-surface-alt);
   font-size: 13px;
@@ -173,7 +172,6 @@ body {
   flex: 1;
   min-width: 200px;
   height: 88px;
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-control);
   background: var(--wb-input);
 }
@@ -245,7 +243,6 @@ body {
 /* 实时预览 */
 .preview-card {
   padding: var(--wb-card-padding, 1rem);
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-card);
   background: var(--wb-surface);
 }
@@ -253,7 +250,6 @@ body {
   flex: 1;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-card);
   background: var(--wb-surface-alt);
 }
@@ -261,7 +257,6 @@ body {
   flex: 1;
   min-width: 200px;
   height: 84px;
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-control);
   background: var(--wb-input);
 }
@@ -277,9 +272,8 @@ body {
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border: 1px solid var(--wb-bord);
   border-radius: var(--radius-control);
-  background: var(--wb-bg);
+  background: var(--wb-surface-alt);
   color: var(--wb-sub);
   font-size: 12px;
 }

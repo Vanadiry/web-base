@@ -30,7 +30,8 @@ export function showLightbox(src: string): void {
   const img = document.createElement("img");
   img.alt = "";
   img.src = src;
-  img.className = "block border border-bord bg-surface-alt shadow-overlay";
+  img.className =
+    "block border border-bord-light bg-surface-alt shadow-overlay";
   img.style.cssText =
     "max-width:90vw;max-height:90vh;max-height:min(90vh,90dvh);object-fit:contain;opacity:0;transform:scale(.95);" +
     (reduceMotion ? "" : "transition:opacity .25s ease,transform .25s ease");

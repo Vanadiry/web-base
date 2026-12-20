@@ -56,7 +56,7 @@ function ensureTooltip(): HTMLDivElement {
   if (tooltipEl && document.body.contains(tooltipEl)) return tooltipEl;
   const el = document.createElement("div");
   el.className =
-    "wb-tooltip fixed bg-surface-raised border border-bord-strong text-xs text-sub rounded-control px-3 py-2 shadow-overlay pointer-events-none transition-opacity duration-150";
+    "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay pointer-events-none transition-opacity duration-150";
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";

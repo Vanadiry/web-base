@@ -65,7 +65,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 | 类名 | 说明 |
 | --- | --- |
-| `.wb-btn` | 通用中性按钮，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn` | 通用中性按钮，轻微填充、无默认描边，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn-outline` | 明确需要描边的中性按钮 |
 | `.wb-btn-xs` | 小按钮，高度 `--wb-control-height-xs`（`1.5rem`），用于多选、重新抽取等紧凑操作 |
 | `.wb-btn-lg` | 大按钮，高度 `--wb-control-height-lg`（`2.5rem`），用于结束任务、进度面板中止等主操作 |
 | `.wb-btn-ghost` | 无边框透明按钮，用于顶栏文字导航、工具栏按钮 |
@@ -123,6 +124,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-sub
 --wb-sub-dim
 --wb-bord / --wb-bord-light / --wb-bord-mid / --wb-bord-strong / --wb-bord-xstrong
+--wb-divider / --wb-border-subtle / --wb-border-floating / --wb-border-control
+--wb-control-bg
 --wb-primary / --wb-primary-solid / --wb-primary-bg / --wb-primary-glow
 --wb-success / --wb-success-bg
 --wb-warning / --wb-warning-bg
@@ -164,6 +167,26 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 ```
 
 如果项目自行使用 Tailwind v4，可在项目主题中参考同样映射，或直接用 `var(--wb-*)` 编写样式。
+
+## 描边与层级
+
+描边按语义分层，避免所有块共用同一根 1px 线：
+
+| 变量 | 默认映射 | 用途 |
+| --- | --- | --- |
+| `--wb-divider` | `var(--wb-bord-light)` | 列表行、标题栏、底部操作区等分隔线 |
+| `--wb-border-subtle` | `var(--wb-bord-mid)` | 可选的低对比容器边缘 |
+| `--wb-border-floating` | `var(--wb-bord-mid)` | 弹窗、Tooltip 等浮层边缘 |
+| `--wb-border-control` | `var(--wb-bord-strong)` | 明确需要描边的控件，如 `.wb-btn-outline`、危险描边 |
+| `--wb-control-bg` | 深色 `rgba(255,255,255,0.08)` / 浅色 `rgba(0,0,0,0.06)` | 中性按钮的轻微填充背景 |
+
+使用原则：
+
+- 内容分组优先用间距、字号和背景色阶区分，不默认四边框
+- 分隔线只画在内容之间，不包围整个区块
+- 浮层才使用阴影；普通卡片不再默认叠加明显边框
+- 中性按钮默认轻微填充，不用描边；需要描边时使用 `.wb-btn-outline`
+- 强调色、危险色边框只用于焦点、选中、错误、警告等真实状态
 
 ## 嵌套圆角
 
