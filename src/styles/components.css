@@ -351,8 +351,8 @@ body.header-collapsed {
   justify-content: center;
   padding: 24px;
   background: var(--wb-scrim);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   transition: opacity 0.2s ease;
 }
 
