@@ -24,7 +24,7 @@ configure({
     colors: ["default", "pink", "miku"]
   },
   toast: {
-    maxVisible: 5,
+    maxVisible: 100,
     defaultDuration: 5000
   },
   style: {
@@ -80,7 +80,7 @@ configure({
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `maxVisible` | `number` | `5` | 同时保留的最大 Toast 数量；超出时关闭最早的 Toast；`0` 或负数表示不限制 |
+| `maxVisible` | `number` | `100` | 同时保留的最大 Toast 数量；超出时关闭最早的 Toast；`0` 或负数表示不限制 |
 | `defaultDuration` | `number` | `5000` | 未传 `duration` 时的自动关闭时长，单位毫秒 |
 
 ## `style`

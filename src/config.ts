@@ -67,7 +67,7 @@ export const defaultConfig: WebBaseConfig = {
     colors: ["default", "pink", "miku"]
   },
   toast: {
-    maxVisible: 5,
+    maxVisible: 100,
     defaultDuration: 5000
   },
   style: {

@@ -74,7 +74,7 @@ configure({
     defaultColor: "default"
   },
   toast: {
-    maxVisible: 5,
+    maxVisible: 100,
     defaultDuration: 5000
   },
   zIndex: {

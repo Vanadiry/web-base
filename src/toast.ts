@@ -324,10 +324,15 @@ export function createToast(options: ToastOptions): ToastHandle {
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ToastElement;
   el.className =
-    "shrink-0 min-w-[240px] max-w-full rounded-control overflow-hidden shadow-overlay text-sm" +
-    (reduceMotion ? "" : " transition-all duration-300");
+    "shrink-0 min-w-[240px] max-w-full rounded-control overflow-hidden shadow-overlay text-sm";
+  if (!reduceMotion) {
+    el.style.transition =
+      "opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)";
+  }
   el.style.opacity = reduceMotion ? "1" : "0";
-  el.style.transform = reduceMotion ? "translateY(0)" : "translateY(8px)";
+  el.style.transform = reduceMotion
+    ? "translateY(0)"
+    : "translateY(12px) scale(0.96)";
   const countHTML = merge
     ? '<span class="toast-count text-xs font-semibold opacity-80 shrink-0" style="display:none"></span>'
     : "";
@@ -366,9 +371,11 @@ export function createToast(options: ToastOptions): ToastHandle {
       : "");
   toastStackEl!.appendChild(el);
   if (!reduceMotion) {
+    // 先提交初始状态，确保后续 rAF 修改能触发入场过渡
+    void el.offsetWidth;
     requestAnimationFrame(function () {
       el.style.opacity = "1";
-      el.style.transform = "translateY(0)";
+      el.style.transform = "translateY(0) scale(1)";
     });
   }
 

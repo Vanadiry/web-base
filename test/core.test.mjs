@@ -122,6 +122,7 @@ test("configure merges defaults and applies style flags", () => {
   assert.equal(cfg.theme.defaultColor, "default");
   assert.equal(cfg.zIndex.progress, 900);
   assert.equal(cfg.zIndex.toast, 300);
+  assert.equal(cfg.toast.maxVisible, 100);
   assert.equal(cfg.icons.close, "/x.svg");
   assert.equal(dom.attrs.has("data-wb-allow-selection"), true);
   assert.equal(dom.attrs.has("data-wb-native-cursor"), true);
