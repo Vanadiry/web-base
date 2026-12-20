@@ -77,6 +77,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
 | `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |
 | `.wb-tooltip-link-row` / `.wb-tooltip-link` | Tooltip 内普通展示的链接行，无悬浮交互 |
+| `.wb-link-highlight` / `.wb-link-highlight-success` | 链接/命令高亮文本片段，颜色可用 `--wb-link-highlight-color` / `--wb-link-highlight-command-color` 覆盖 |
 | `.wb-section-title` / `.wb-section-bar` / `.wb-section-title-label` | 带主题色竖条的小标题，支持 `--wb-section-*` 变量 |
 | `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |
 | `.scroll-area-frame` | 滚动区域外层圆角/边框裁剪容器，避免自定义滚动条盖住右侧圆角 |
@@ -140,6 +141,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-slider-track-height / --wb-slider-track-radius
 --wb-slider-thumb-size / --wb-slider-thumb-radius
 --wb-slider-fill
+--wb-link-highlight-color / --wb-link-highlight-command-color
 ```
 
 默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。

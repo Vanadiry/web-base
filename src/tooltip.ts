@@ -1,4 +1,5 @@
 import { getConfig } from "./config";
+import { highlightLink, type LinkHighlightOptions } from "./links";
 import { escapeAttr, escapeHtml } from "./utils";
 
 export interface TooltipHeaderOptions {
@@ -33,13 +34,17 @@ export function tooltipDivider(): string {
 }
 
 // tooltip 里的链接仅作普通展示，不提供点击或悬浮效果
-export function tooltipLinkRow(url: string, label?: string): string {
+export function tooltipLinkRow(
+  url: string,
+  label?: string,
+  options: LinkHighlightOptions = {}
+): string {
   return (
     '<div class="wb-tooltip-link-row">' +
     '<span class="wb-tooltip-link select-text" title="' +
     escapeAttr(url) +
     '">' +
-    escapeHtml(label || url) +
+    highlightLink(label || url, options) +
     "</span>" +
     "</div>"
   );

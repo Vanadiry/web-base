@@ -249,11 +249,45 @@ import {
 ```
 
 - `copyButton(btn, text?)`：复制到剪贴板，按钮文字短暂显示 `common.copied` / `common.copyFailed`；`text` 未传时读取 `btn.dataset.url`
-- `highlightLinkHost(text)`：返回转义后的 HTML，高亮 URL 主机名
-- `modalLinkRow(url)`：返回标准弹窗链接行 HTML，可直接放入 `modalBody`
+- `highlightLink(text, options?)`：返回带高亮片段的转义 HTML
+- `highlightLinkHost(text)`：仅高亮 URL 主机名（兼容旧调用）
+- `modalLinkRow(url, options?)`：返回标准弹窗链接行 HTML，可直接放入 `modalBody`
 - `externalUrlModal(url, { text? })`：创建外部链接弹窗，显示复制和打开按钮；只允许 http/https
 - `openExternalUrl(url)`：调用 `externalUrlModal`，提示文案使用 `links.hint`
 - 打开行为使用 `configure().openUrl`
+
+### 链接高亮
+
+```ts
+import { highlightLink } from "@vanadiry/web-base";
+
+highlightLink("https://example.com/a/b/file.zip?x=1#y");
+// 高亮 example.com 和 file.zip
+
+highlightLink("https://example.com/a/b/file.zip", { hostOnly: true });
+// 只高亮 example.com
+
+highlightLink("npm install foo", {
+  kind: "command",
+  tone: "success"
+});
+// 高亮首个单词 npm
+
+highlightLink("/path/to/file.zip", { kind: "path" });
+// 高亮文件名 file.zip
+```
+
+`LinkHighlightOptions`：
+
+- `kind?: "url" | "command" | "path"`：默认 `url`
+  - `url`：高亮域名和路径最后一段文件名，忽略 `?query` / `#hash`
+  - `command`：高亮第一个非空白单词
+  - `path`：高亮 `/` 或 `\` 后的文件名
+- `hostOnly?: boolean`：`url` 模式只高亮域名
+- `filename?: boolean`：`url` 模式是否高亮文件名，默认 `true`
+- `tone?: "primary" | "success"`：高亮颜色语义，默认 `primary`（`success` 可用 `--wb-link-highlight-command-color` 覆盖）
+
+高亮片段使用 `.wb-link-highlight`；命令等需要成功色时使用 `.wb-link-highlight-success`。文本其余部分和所有片段都会做 HTML 转义。`modalLinkRow()` 和 `tooltipLinkRow()` 默认使用 URL 高亮，也接受相同的 `LinkHighlightOptions`。
 
 ## 第三方许可
 
@@ -353,7 +387,7 @@ el.addEventListener("mouseleave", hideTooltip);
 - `tooltipHeader({ title?, subtitle? })`：组合标题与小标题
 - `tooltipBody(content)`：正文区域，支持任意 HTML，并启用 `select-text`
 - `tooltipDivider()`：横跨 Tooltip 左右边缘的分隔线
-- `tooltipLinkRow(url, label?)`：普通展示的链接行，不提供悬浮、点击或下划线效果
+- `tooltipLinkRow(url, label?, options?)`：普通展示的链接行，不提供悬浮、点击或下划线效果；默认高亮域名和文件名，可通过 `options` 设置 `kind` / `hostOnly` / `filename` / `tone`
 - Tooltip 内所有 `<a>` 也会被样式重置为普通文本展示（`color: inherit`、无下划线、无指针效果）
 - `.wb-tooltip-divider` 使用负外边距抵消 Tooltip 内边距，因此分隔线是真正的全宽分隔
 

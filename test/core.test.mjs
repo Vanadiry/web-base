@@ -132,10 +132,73 @@ test("tooltip content blocks", () => {
   const link = wb.tooltipLinkRow("https://example.com/a?b=1");
   assert.match(link, /wb-tooltip-link-row/);
   assert.match(link, /wb-tooltip-link/);
-  assert.match(link, /https:\/\/example\.com\/a\?b=1/);
+  assert.match(link, /wb-link-highlight/);
+  assert.match(link, /<span class="wb-link-highlight">example\.com<\/span>/);
+  assert.match(link, /<span class="wb-link-highlight">a<\/span>\?b=1/);
   const labeled = wb.tooltipLinkRow("https://example.com", "Example & Co");
   assert.match(labeled, /Example &amp; Co/);
   assert.match(labeled, /title="https:\/\/example\.com"/);
+  const command = wb.tooltipLinkRow("npm install foo", undefined, {
+    kind: "command",
+    tone: "success"
+  });
+  assert.match(command, /wb-link-highlight-success/);
+  assert.match(command, />npm<\/span> install foo/);
+});
+
+test("highlightLink modes and escaping", () => {
+  const full = wb.highlightLink("https://example.com:8443/a/b/file.zip?x=1#y");
+  assert.match(
+    full,
+    /<span class="wb-link-highlight">example\.com:8443<\/span>/
+  );
+  assert.match(
+    full,
+    /<span class="wb-link-highlight">file\.zip<\/span>\?x=1#y/
+  );
+
+  const hostOnly = wb.highlightLink("https://example.com/a/file.zip", {
+    hostOnly: true
+  });
+  assert.match(hostOnly, />example\.com<\/span>\/a\/file\.zip/);
+
+  assert.equal(
+    wb.highlightLink("https://example.com/a/"),
+    'https://<span class="wb-link-highlight">example.com</span>/a/'
+  );
+
+  const relative = wb.highlightLink("//cdn.example.com/lib/file.js");
+  assert.match(
+    relative,
+    /^\/\/<span class="wb-link-highlight">cdn\.example\.com<\/span>\//
+  );
+
+  assert.equal(
+    wb.highlightLink('javascript:alert("<x>")'),
+    "javascript:alert(&quot;&lt;x&gt;&quot;)"
+  );
+
+  const command = wb.highlightLink("  git   status", {
+    kind: "command",
+    tone: "success"
+  });
+  assert.match(
+    command,
+    /^  <span class="wb-link-highlight wb-link-highlight-success">git<\/span>/
+  );
+
+  const path = wb.highlightLink("C:\\Program Files\\app\\run.exe", {
+    kind: "path"
+  });
+  assert.match(path, /\\<span class="wb-link-highlight">run\.exe<\/span>$/);
+
+  assert.match(
+    wb.highlightLinkHost("https://example.com/file.zip"),
+    /example\.com<\/span>\/file\.zip/
+  );
+  const row = wb.modalLinkRow("https://example.com/a/file.zip");
+  assert.match(row, /<span class="wb-link-highlight">example\.com<\/span>/);
+  assert.match(row, /<span class="wb-link-highlight">file\.zip<\/span>/);
 });
 
 test("slider html / fill sync / bind", () => {

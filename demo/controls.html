@@ -254,7 +254,12 @@
         }) +
         wb.tooltipBody("这是组合内容，可包含标题、小标题和任意正文。") +
         wb.tooltipDivider() +
-        wb.tooltipLinkRow("https://github.com/Vanadiry/web-base") +
+        wb.tooltipLinkRow("https://github.com/Vanadiry/web-base/a/file.zip") +
+        wb.tooltipDivider() +
+        wb.tooltipLinkRow("npm install foo", undefined, {
+          kind: "command",
+          tone: "success"
+        }) +
         wb.tooltipDivider() +
         wb.tooltipBody(
           '普通链接：<a href="https://example.com">example.com</a>'

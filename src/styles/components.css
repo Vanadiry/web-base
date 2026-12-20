@@ -616,6 +616,15 @@ body.header-collapsed {
   overflow-wrap: anywhere;
 }
 
+.wb-link-highlight {
+  color: var(--wb-link-highlight-color, var(--wb-primary));
+  font-weight: 600;
+}
+
+.wb-link-highlight-success {
+  color: var(--wb-link-highlight-command-color, var(--wb-success));
+}
+
 .wb-tooltip a,
 .wb-tooltip a:visited,
 .wb-tooltip a:hover,
