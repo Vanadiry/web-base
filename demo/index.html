@@ -536,9 +536,15 @@
 
       document.getElementById("btn-modal").onclick = () => {
         const modal = wb.showModal(
-          '<div><div style="font-weight:700;font-size:16px;margin-bottom:8px">演示弹窗</div>' +
-            '<div style="font-size:13px;color:var(--wb-sub);margin-bottom:16px">这是通过 showModal 创建的内容，支持 Esc 或点击遮罩关闭。</div>' +
-            '<button type="button" class="wb-btn" data-demo-modal-close>关闭</button></div>'
+          '<div><div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px">' +
+            '<div style="font-weight:700;font-size:16px">演示弹窗</div>' +
+            '<button type="button" class="modal-close" data-demo-modal-close aria-label="关闭">' +
+            '<img src="' +
+            wb.iconSrc("close", "close.svg") +
+            '" alt="" draggable="false"></button>' +
+            "</div>" +
+            '<div style="font-size:13px;color:var(--wb-sub)">这是通过 showModal 创建的内容，支持 Esc 或点击遮罩关闭。</div>' +
+            "</div>"
         );
         modal.querySelector("[data-demo-modal-close]").onclick = () =>
           wb.closeModal(modal);

@@ -39,9 +39,12 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 ```css
 :root {
+  --wb-control-height-xs: 1.5rem;
   --wb-control-height: 2rem;
-  --wb-control-height-sm: 1.75rem;
+  --wb-control-height-lg: 2.5rem;
+  --wb-control-padding-x-xs: 0.5rem;
   --wb-control-padding-x: 0.625rem;
+  --wb-control-padding-x-lg: 1.25rem;
   --wb-icon-button-size: 2rem;
 }
 ```
@@ -62,11 +65,13 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 | 类名 | 说明 |
 | --- | --- |
-| `.wb-btn` | 通用操作按钮，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn` | 通用中性按钮，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn-xs` | 小按钮，高度 `--wb-control-height-xs`（`1.5rem`），用于多选、重新抽取等紧凑操作 |
+| `.wb-btn-lg` | 大按钮，高度 `--wb-control-height-lg`（`2.5rem`），用于结束任务、进度面板中止等主操作 |
+| `.wb-btn-ghost` | 无边框透明按钮，用于顶栏文字导航、工具栏按钮 |
 | `.wb-btn-primary` | 主要操作按钮，实心强调色 |
 | `.wb-btn-danger` | 危险操作按钮，实心危险色 |
 | `.wb-btn-danger-outline` | 危险操作描边按钮，适合中止、取消任务 |
-| `.wb-btn-sm` | 紧凑按钮，使用 `--wb-control-height-sm`（`1.75rem`） |
 | `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
@@ -113,7 +118,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --shadow-overlay
 --wb-scrollbar-size / --wb-scrollbar-radius
 --wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
---wb-control-height / --wb-control-height-sm / --wb-control-padding-x
+--wb-control-height-xs / --wb-control-height / --wb-control-height-lg
+--wb-control-padding-x-xs / --wb-control-padding-x / --wb-control-padding-x-lg
 --wb-icon-button-size
 ```
 
