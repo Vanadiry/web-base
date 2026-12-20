@@ -27,6 +27,7 @@ export interface WebBaseConfig {
   theme: ThemeConfig;
   toast: ToastConfig;
   zIndex: ZIndexConfig;
+  openUrl: (url: string) => void;
   t: (key: string, params?: Record<string, string | number>) => string;
 }
 
@@ -58,6 +59,9 @@ export const defaultConfig: WebBaseConfig = {
     toast: 300,
     modal: 400,
     lightbox: 400
+  },
+  openUrl: function (url: string) {
+    window.open(url, "_blank", "noopener");
   },
   t: function (key) {
     return key;
