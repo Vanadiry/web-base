@@ -341,6 +341,60 @@ container.innerHTML = switchHtml("demo-switch", true, {
 
 返回隐藏 checkbox（`.switch-input`）和轨道（`.switch`，选中时带 `.is-on`）。圆角通过 `--wb-switch-radius` / `--wb-switch-thumb-radius` 控制，默认胶囊圆角。
 
+## 滑动条
+
+```ts
+import { sliderHtml, syncSlider, bindSlider } from "@vanadiry/web-base";
+```
+
+使用原生 `<input type="range">`，由 `.slider` 提供统一轨道、填充进度和滑块样式：
+
+```ts
+container.innerHTML = sliderHtml("volume", 35, {
+  min: 0,
+  max: 100,
+  step: 1,
+  ariaLabel: "音量"
+});
+
+const unbind = bindSlider(
+  document.getElementById("volume") as HTMLInputElement,
+  (value) => console.log(value)
+);
+
+// 程序修改 value 后同步填充进度
+slider.value = "60";
+syncSlider(slider);
+
+// 销毁时解绑
+unbind();
+```
+
+也可以直接写原生 input：
+
+```html
+<input id="volume" class="slider" type="range" min="0" max="100" value="35" />
+```
+
+`SliderOptions`（`sliderHtml`）：
+
+- `min?` / `max?` / `step?`：范围与步进，默认 `0` / `100` / `1`
+- `value`：初始值
+- `disabled?`、`ariaLabel?`
+- `className?`：附加 class
+- `color?`：覆盖 `--wb-slider-color`
+- `trackHeight?`、`trackRadius?`：覆盖轨道尺寸/圆角
+- `thumbSize?`、`thumbRadius?`：覆盖滑块尺寸/圆角
+
+可用 CSS 变量统一调整：
+
+- `--wb-slider-height`：控件点击高度，默认 `1.25rem`
+- `--wb-slider-track-height` / `--wb-slider-track-radius`
+- `--wb-slider-thumb-size` / `--wb-slider-thumb-radius`
+- `--wb-slider-color`：已填充轨道和滑块颜色，默认 `var(--wb-primary)`
+
+`sliderHtml()` 会写入初始 `--wb-slider-fill`；`bindSlider()` 会在拖动时同步更新，`syncSlider()` 可在程序修改值后手动同步。Firefox 同时使用 `::-moz-range-progress`。
+
 ## 独立滚动区域
 
 ```ts

@@ -91,6 +91,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.license-item` / `.license-chevron` | 第三方许可折叠项与箭头旋转 |
 | `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |
 | `.switch` / `.switch-input` / `.is-on` | Switch 开关轨道与隐藏 checkbox，配合 `switchHtml()` |
+| `.slider` | 原生 range 滑动条，支持 `--wb-slider-*` 变量和填充进度 |
 | `.progress-overlay` / `.progress-card` / `.progress-track` / `.progress-fill` / `.progress-cancel` | 进度面板及其语义子类 |
 | `.progress-overlay-exclusive` / `.progress-overlay-topbar` | 进度面板两种模式 |
 | `.progress-card-wide` | 宽进度卡片 |
@@ -132,6 +133,10 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-control-height-xs / --wb-control-height / --wb-control-height-lg
 --wb-control-padding-x-xs / --wb-control-padding-x / --wb-control-padding-x-lg
 --wb-icon-button-size
+--wb-slider-height / --wb-slider-color
+--wb-slider-track-height / --wb-slider-track-radius
+--wb-slider-thumb-size / --wb-slider-thumb-radius
+--wb-slider-fill
 ```
 
 默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。

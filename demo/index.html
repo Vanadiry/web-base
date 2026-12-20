@@ -159,6 +159,10 @@
         line-height: 1.8;
         color: var(--wb-sub);
       }
+      .demo-slider-wrap {
+        max-width: 280px;
+        padding: 2px 0;
+      }
       .setting-row {
         display: flex;
         align-items: center;
@@ -441,6 +445,25 @@
             </div>
             <div class="demo-hint">
               开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">滑动条</h3>
+            </div>
+            <div class="demo-slider-wrap">
+              <div id="slider-container"></div>
+            </div>
+            <div class="demo-hint" style="margin-top: 4px">
+              默认样式：<span id="slider-value">35</span>
+            </div>
+            <div class="demo-slider-wrap" style="margin-top: 12px">
+              <div id="slider-custom-container"></div>
+            </div>
+            <div class="demo-hint" style="margin-top: 4px">
+              自定义轨道/滑块：<span id="slider-custom-value">60</span>
             </div>
           </section>
 
@@ -871,6 +894,41 @@
           document.getElementById("switch-state").textContent =
             "开关状态：" + (e.currentTarget.checked ? "开" : "关");
         });
+
+      const sliderContainer = document.getElementById("slider-container");
+      sliderContainer.innerHTML = wb.sliderHtml("demo-slider", 35, {
+        min: 0,
+        max: 100,
+        step: 1,
+        ariaLabel: "演示滑动条"
+      });
+      wb.bindSlider(document.getElementById("demo-slider"), function (value) {
+        document.getElementById("slider-value").textContent = String(value);
+      });
+
+      const sliderCustomContainer = document.getElementById(
+        "slider-custom-container"
+      );
+      sliderCustomContainer.innerHTML = wb.sliderHtml(
+        "demo-slider-custom",
+        60,
+        {
+          min: 0,
+          max: 100,
+          step: 5,
+          ariaLabel: "自定义样式滑动条",
+          trackHeight: "6px",
+          thumbSize: "18px",
+          thumbRadius: "6px"
+        }
+      );
+      wb.bindSlider(
+        document.getElementById("demo-slider-custom"),
+        function (value) {
+          document.getElementById("slider-custom-value").textContent =
+            String(value);
+        }
+      );
 
       let demoProgress = null;
       let demoTimer = 0;

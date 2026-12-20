@@ -14,5 +14,6 @@ export * from "./progress";
 export * from "./topbar";
 export * from "./tooltip";
 export * from "./switch";
+export * from "./slider";
 export * from "./scroll-area";
 export * from "./section-title";

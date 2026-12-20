@@ -108,6 +108,63 @@ test("switchHtml relies on checkbox checked state", () => {
   assert.equal(unchecked.includes("is-on"), false);
 });
 
+test("slider html / fill sync / bind", () => {
+  const html = wb.sliderHtml("vol", 25, {
+    min: 0,
+    max: 100,
+    step: 5,
+    ariaLabel: "音量",
+    disabled: true,
+    color: "red",
+    trackHeight: "6px",
+    trackRadius: "2px",
+    thumbSize: "18px",
+    thumbRadius: "4px"
+  });
+  assert.match(html, /id="vol"/);
+  assert.match(html, /type="range"/);
+  assert.match(html, /aria-label="音量"/);
+  assert.match(html, /\bdisabled\b/);
+  assert.match(html, /--wb-slider-fill:25%/);
+  assert.match(html, /--wb-slider-thumb-size:18px/);
+  assert.match(html, /--wb-slider-track-height:6px/);
+  assert.match(html, /--wb-slider-color:red/);
+
+  const styleProps = new Map();
+  const listeners = new Map();
+  const input = {
+    min: "0",
+    max: "100",
+    value: "25",
+    style: {
+      setProperty(name, value) {
+        styleProps.set(name, value);
+      }
+    },
+    addEventListener(type, fn) {
+      listeners.set(type, fn);
+    },
+    removeEventListener(type, fn) {
+      if (listeners.get(type) === fn) listeners.delete(type);
+    }
+  };
+  const changes = [];
+  const unbind = wb.bindSlider(input, (value) => changes.push(value));
+  assert.equal(styleProps.get("--wb-slider-fill"), "25%");
+  input.value = "80";
+  listeners.get("input")();
+  assert.equal(styleProps.get("--wb-slider-fill"), "80%");
+  assert.deepEqual(changes, [80]);
+  unbind();
+  assert.equal(listeners.has("input"), false);
+
+  input.min = "-50";
+  input.max = "50";
+  input.value = "0";
+  wb.syncSlider(input);
+  assert.equal(styleProps.get("--wb-slider-fill"), "50%");
+});
+
 test("sectionTitle helper", () => {
   const html = wb.sectionTitle("A&B", {
     extra: '<span class="count">3</span>',

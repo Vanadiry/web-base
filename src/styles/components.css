@@ -643,6 +643,83 @@ body.header-collapsed {
   opacity: 0.5;
 }
 
+/* 通用 range 滑动条 */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--wb-slider-height, 1.25rem);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: var(--wb-slider-track-height, 4px);
+  border-radius: var(--wb-slider-track-radius, 9999px);
+  background: linear-gradient(
+    to right,
+    var(--wb-slider-color, var(--wb-primary)) 0 var(--wb-slider-fill, 0%),
+    var(--wb-bord-strong) var(--wb-slider-fill, 0%) 100%
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--wb-slider-thumb-size, 14px);
+  height: var(--wb-slider-thumb-size, 14px);
+  margin-top: calc(
+    (var(--wb-slider-track-height, 4px) - var(--wb-slider-thumb-size, 14px)) / 2
+  );
+  border: 0;
+  border-radius: var(--wb-slider-thumb-radius, 9999px);
+  background: var(--wb-slider-color, var(--wb-primary));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s ease;
+}
+
+.slider::-moz-range-track {
+  height: var(--wb-slider-track-height, 4px);
+  border-radius: var(--wb-slider-track-radius, 9999px);
+  background: var(--wb-bord-strong);
+}
+
+.slider::-moz-range-progress {
+  height: var(--wb-slider-track-height, 4px);
+  border-radius: var(--wb-slider-track-radius, 9999px);
+  background: var(--wb-slider-color, var(--wb-primary));
+}
+
+.slider::-moz-range-thumb {
+  width: var(--wb-slider-thumb-size, 14px);
+  height: var(--wb-slider-thumb-size, 14px);
+  border: 0;
+  border-radius: var(--wb-slider-thumb-radius, 9999px);
+  background: var(--wb-slider-color, var(--wb-primary));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s ease;
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--wb-slider-color, var(--wb-primary));
+  outline-offset: 2px;
+}
+
+.slider:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.slider:disabled::-webkit-slider-thumb {
+  box-shadow: none;
+}
+
+.slider:disabled::-moz-range-thumb {
+  box-shadow: none;
+}
+
 /* 加载动画与渐入 */
 .spin {
   display: inline-block;
@@ -802,7 +879,9 @@ body.header-collapsed {
   .modal-close,
   .modal-close img,
   .switch,
-  .switch::after {
+  .switch::after,
+  .slider::-webkit-slider-thumb,
+  .slider::-moz-range-thumb {
     transition: none !important;
   }
 }
