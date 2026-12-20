@@ -117,7 +117,8 @@ if (tabs) {
   const pages = [
     { id: "appearance", href: "./index.html", label: "外观与变量" },
     { id: "controls", href: "./controls.html", label: "控件与反馈" },
-    { id: "overlays", href: "./overlays.html", label: "弹窗与浮层" }
+    { id: "overlays", href: "./overlays.html", label: "弹窗与浮层" },
+    { id: "allinone", href: "./allinone.html", label: "All in One" }
   ];
   const current = document.body.dataset.page || "appearance";
   tabs.innerHTML = pages

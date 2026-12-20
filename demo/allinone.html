@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>web-base demo · All in One 嵌套压力测试</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body class="app-shell" data-page="allinone">
+    <header id="topbar"></header>
+
+    <main id="page-scroll">
+      <div class="page">
+        <h2 class="page-title">All in One 嵌套压力测试</h2>
+        <p class="page-desc">
+          这里不追求美观，只把组件、卡片、滚动区、开关、滑条、弹窗、Tooltip、Toasts
+          等尽量多层嵌套，用于检查层级、圆角、滚动、焦点和事件委托是否稳定。
+        </p>
+        <nav id="demo-tabs" class="demo-tabs"></nav>
+
+        <div class="page-grid">
+          <section class="demo-section wide">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">第 1 层：页面卡片</h3>
+            </div>
+
+            <div
+              class="preview-card wb-concentric"
+              style="display: grid; gap: 12px"
+            >
+              <div class="wb-section-title">
+                <span class="wb-section-bar" aria-hidden="true"></span>
+                <h4 class="wb-section-title-label">第 2 层：卡片面板</h4>
+              </div>
+
+              <div class="preview-panel wb-concentric">
+                <div class="demo-hint" style="margin-top: 0">
+                  第 3 层：嵌套面板中的按钮、Tooltip 与反馈
+                </div>
+
+                <div class="demo-row" style="margin-top: 8px">
+                  <button class="wb-btn wb-btn-xs" type="button">
+                    第 4 层按钮
+                  </button>
+                  <button
+                    class="wb-btn"
+                    type="button"
+                    data-rich-tip
+                    data-tip-title="嵌套 Tooltip"
+                  >
+                    悬浮组合 Tooltip
+                  </button>
+                  <button
+                    class="wb-btn"
+                    type="button"
+                    data-action="modal"
+                    data-depth="1"
+                  >
+                    打开嵌套弹窗
+                  </button>
+                  <button class="wb-btn" type="button" data-action="toast">
+                    Toast
+                  </button>
+                  <button class="wb-btn" type="button" data-action="confirm">
+                    确认弹窗
+                  </button>
+                  <button class="wb-btn" type="button" data-action="external">
+                    外部链接
+                  </button>
+                  <button class="wb-btn" type="button" data-action="licenses">
+                    第三方许可
+                  </button>
+                  <button class="wb-btn" type="button" data-action="lightbox">
+                    图片预览
+                  </button>
+                  <button class="wb-btn" type="button" data-action="progress">
+                    进度面板
+                  </button>
+                </div>
+
+                <div
+                  class="preview-card wb-concentric"
+                  style="margin-top: 12px"
+                >
+                  <div class="wb-section-title" style="margin-bottom: 8px">
+                    <span class="wb-section-bar" aria-hidden="true"></span>
+                    <h4 class="wb-section-title-label">
+                      第 4 层：嵌套卡片 + 控件
+                    </h4>
+                  </div>
+
+                  <div class="demo-row">
+                    <label class="demo-switch">
+                      <span id="aio-switch-static"></span>
+                    </label>
+                    <div class="demo-slider-wrap" style="flex: 1">
+                      <div id="aio-slider-static"></div>
+                    </div>
+                    <button
+                      class="wb-btn wb-btn-outline"
+                      type="button"
+                      id="aio-copy"
+                      data-url="https://github.com/Vanadiry/web-base"
+                    >
+                      复制链接
+                    </button>
+                    <button class="wb-btn" type="button" id="aio-loading">
+                      加载条
+                    </button>
+                  </div>
+
+                  <div
+                    class="preview-panel wb-concentric"
+                    style="margin-top: 12px"
+                  >
+                    <div class="wb-section-title" style="margin-bottom: 8px">
+                      <span class="wb-section-bar" aria-hidden="true"></span>
+                      <h4 class="wb-section-title-label">
+                        第 5 层：嵌套滚动区域
+                      </h4>
+                    </div>
+
+                    <div
+                      class="demo-scroll-box scroll-area-frame"
+                      style="height: 150px; background: var(--wb-input)"
+                    >
+                      <div
+                        class="scroll-area scroll-area-thin demo-scroll-inner"
+                      >
+                        外层滚动区域
+                        <div
+                          class="preview-card wb-concentric"
+                          style="
+                            margin-top: 8px;
+                            padding: 10px;
+                            background: var(--wb-surface-alt);
+                          "
+                        >
+                          第 6 层卡片：卡片套卡片套滚动区
+                          <div
+                            class="preview-panel"
+                            style="margin-top: 8px; padding: 8px"
+                          >
+                            第 7 层面板：内部还有开关和滑条
+                            <div class="demo-row" style="margin-top: 6px">
+                              <label class="demo-switch">
+                                <span id="aio-switch-deep-host"></span>
+                              </label>
+                              <div
+                                class="demo-slider-wrap"
+                                style="flex: 1; min-width: 120px"
+                              >
+                                <div id="aio-slider-deep-host"></div>
+                              </div>
+                            </div>
+                            <div
+                              class="demo-scroll-box scroll-area-frame"
+                              style="
+                                height: 78px;
+                                margin-top: 8px;
+                                background: var(--wb-bg);
+                              "
+                            >
+                              <div
+                                class="scroll-area scroll-area-hidden demo-scroll-inner"
+                              >
+                                第 8 层：滚动区里的滚动区<br />
+                                多行内容 1<br />
+                                多行内容 2<br />
+                                多行内容 3<br />
+                                多行内容 4<br />
+                                多行内容 5
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        外层滚动内容继续<br />
+                        外层滚动内容继续<br />
+                        外层滚动内容继续<br />
+                        外层滚动内容继续<br />
+                        外层滚动内容继续
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="demo-hint">
+                    第 9 层：提示文字里也可以放链接行（只展示，不响应）：<br />
+                    <span class="wb-modal-link-row">
+                      https://github.com/Vanadiry/web-base/tree/main/src
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section wide">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">程序化深层嵌套</h3>
+            </div>
+            <div id="aio-auto-nest"></div>
+            <div class="demo-hint">
+              下面由脚本生成多层面板，每层都包含卡片、小标题、按钮、开关、滑条和滚动区。
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { wb } from "./demo.js";
+
+      const richTooltip =
+        wb.tooltipHeader({
+          title: "第 01 集",
+          subtitle: "嵌套提示 · 24 分钟"
+        }) +
+        wb.tooltipBody(
+          "Tooltip 可以出现在任意嵌套层级，层级由动态层级自动保证。"
+        ) +
+        wb.tooltipDivider() +
+        wb.tooltipLinkRow("https://github.com/Vanadiry/web-base/a/file.zip") +
+        wb.tooltipDivider() +
+        wb.tooltipLinkRow("npm install @vanadiry/web-base", undefined, {
+          kind: "command",
+          tone: "success"
+        });
+
+      function mountStaticControls() {
+        const switchHost = document.getElementById("aio-switch-static");
+        if (switchHost) {
+          switchHost.innerHTML = wb.switchHtml("aio-switch", true, {
+            ariaLabel: "静态嵌套开关"
+          });
+        }
+        const deepSwitchHost = document.getElementById("aio-switch-deep-host");
+        if (deepSwitchHost) {
+          deepSwitchHost.innerHTML = wb.switchHtml("aio-switch-deep", false, {
+            ariaLabel: "深层嵌套开关"
+          });
+        }
+
+        const sliderHost = document.getElementById("aio-slider-static");
+        if (sliderHost) {
+          sliderHost.innerHTML = wb.sliderHtml("aio-slider", 40, {
+            min: 0,
+            max: 100,
+            ariaLabel: "静态嵌套滑条"
+          });
+          wb.bindSlider(document.getElementById("aio-slider"));
+        }
+        const deepSliderHost = document.getElementById("aio-slider-deep-host");
+        if (deepSliderHost) {
+          deepSliderHost.innerHTML = wb.sliderHtml("aio-slider-deep", 70, {
+            min: 0,
+            max: 100,
+            ariaLabel: "深层嵌套滑条"
+          });
+          wb.bindSlider(document.getElementById("aio-slider-deep"));
+        }
+
+        const copyBtn = document.getElementById("aio-copy");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            wb.copyButton(copyBtn);
+          });
+        }
+        const loadingBtn = document.getElementById("aio-loading");
+        if (loadingBtn) {
+          loadingBtn.addEventListener("click", function () {
+            wb.beginLoading();
+            setTimeout(() => wb.endLoading(), 1500);
+          });
+        }
+      }
+
+      function buildAutoNest(container, depth) {
+        let html = "";
+        for (let i = 0; i < depth; i++) {
+          html +=
+            '<div class="preview-card wb-concentric" style="margin-top: ' +
+            (i === 0 ? 0 : 8) +
+            "px; padding: " +
+            (10 + i * 2) +
+            "px; background: var(--wb-" +
+            (i % 2 === 0 ? "surface" : "surface-alt") +
+            ')">' +
+            wb.sectionTitle("第 " + (i + 1) + " 层嵌套", {
+              as: "h4"
+            }) +
+            '<div class="demo-row" style="margin-top: 6px">' +
+            '<button class="wb-btn wb-btn-xs" type="button">层 ' +
+            (i + 1) +
+            " 按钮</button>" +
+            '<label class="demo-switch">' +
+            wb.switchHtml("aio-auto-switch-" + i, i % 2 === 0, {
+              ariaLabel: "自动嵌套开关 " + (i + 1)
+            }) +
+            "</label>" +
+            '<div class="demo-slider-wrap" style="flex: 1; min-width: 100px">' +
+            wb.sliderHtml("aio-auto-slider-" + i, 20 + i * 10, {
+              min: 0,
+              max: 100,
+              ariaLabel: "自动嵌套滑条 " + (i + 1)
+            }) +
+            "</div>" +
+            "</div>";
+        }
+        for (let i = 0; i < depth; i++) html += "</div>";
+        container.innerHTML = html;
+        for (let i = 0; i < depth; i++) {
+          const slider = document.getElementById("aio-auto-slider-" + i);
+          if (slider) wb.bindSlider(slider);
+        }
+      }
+
+      function bindModalControls(modal) {
+        modal.querySelectorAll("input.slider").forEach(function (input) {
+          wb.bindSlider(input);
+        });
+
+        modal.querySelectorAll("[data-modal-action]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const action = btn.getAttribute("data-modal-action");
+            if (action === "nested") {
+              openNestedModal(Number(btn.getAttribute("data-depth")) || 1);
+            } else if (action === "toast") {
+              wb.showInfo(
+                "来自第 " + btn.getAttribute("data-depth") + " 层弹窗"
+              );
+            } else if (action === "confirm") {
+              wb.confirmDialog(
+                "第 " + btn.getAttribute("data-depth") + " 层确认弹窗？",
+                () => wb.showSuccess("已确认"),
+                { title: "嵌套确认" }
+              );
+            } else if (action === "progress") {
+              const handle = wb.createProgressPanel({
+                title: "嵌套进度面板",
+                status: "准备中…",
+                detail: "来自弹窗内部",
+                percent: 10
+              });
+              setTimeout(() => handle.setProgress(55, "处理中"), 400);
+              setTimeout(() => {
+                handle.setProgress(100, "完成");
+                handle.setTone("success");
+                setTimeout(() => handle.close(), 700);
+              }, 900);
+            } else if (action === "licenses") {
+              wb.openLicensesModal();
+            } else if (action === "lightbox") {
+              wb.showLightbox(
+                "data:image/svg+xml," +
+                  encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">' +
+                      '<rect width="360" height="200" fill="#2a2a2a"/>' +
+                      '<text x="180" y="105" font-size="20" text-anchor="middle" fill="#d4d4d4">Nested Lightbox</text>' +
+                      "</svg>"
+                  )
+              );
+            } else if (action === "close") {
+              const root = btn.closest(".wb-modal");
+              const overlay = root ? root.parentElement : null;
+              if (overlay) wb.closeModal(overlay);
+            }
+          });
+        });
+      }
+
+      function openNestedModal(depth) {
+        const safeDepth = Math.max(1, Math.min(depth, 12));
+        const nestedBody =
+          '<div class="preview-card wb-concentric" style="display: grid; gap: 10px">' +
+          wb.sectionTitle("弹窗内第 " + safeDepth + " 层卡片", {
+            as: "h4"
+          }) +
+          '<div class="preview-panel wb-concentric">' +
+          '<div class="demo-hint" style="margin-top: 0">' +
+          "弹窗内容中嵌套面板、按钮、开关、滑条和滚动区。" +
+          "</div>" +
+          '<div class="demo-row" style="margin-top: 8px">' +
+          '<button class="wb-btn" type="button" data-rich-tip>悬浮 Tooltip</button>' +
+          '<button class="wb-btn" type="button" data-modal-action="nested" data-depth="' +
+          (safeDepth + 1) +
+          '"' +
+          (safeDepth >= 12 ? " disabled" : "") +
+          ">再开一层弹窗" +
+          "</button>" +
+          '<button class="wb-btn" type="button" data-modal-action="toast" data-depth="' +
+          safeDepth +
+          '">Toast</button>' +
+          '<button class="wb-btn" type="button" data-modal-action="confirm" data-depth="' +
+          safeDepth +
+          '">确认弹窗</button>' +
+          '<button class="wb-btn" type="button" data-modal-action="progress" data-depth="' +
+          safeDepth +
+          '">进度面板</button>' +
+          '<button class="wb-btn" type="button" data-modal-action="licenses">第三方许可</button>' +
+          '<button class="wb-btn" type="button" data-modal-action="lightbox">图片预览</button>' +
+          "</div>" +
+          '<div class="demo-row" style="margin-top: 8px">' +
+          '<label class="demo-switch">' +
+          wb.switchHtml("aio-modal-switch-" + safeDepth, true, {
+            ariaLabel: "弹窗开关 " + safeDepth
+          }) +
+          "</label>" +
+          '<div class="demo-slider-wrap" style="flex: 1">' +
+          wb.sliderHtml("aio-modal-slider-" + safeDepth, 30 + safeDepth * 5, {
+            min: 0,
+            max: 100,
+            ariaLabel: "弹窗滑条 " + safeDepth
+          }) +
+          "</div>" +
+          "</div>" +
+          '<div class="demo-scroll-box scroll-area-frame" style="height: 90px; margin-top: 8px; background: var(--wb-bg)">' +
+          '<div class="scroll-area scroll-area-thin demo-scroll-inner">' +
+          "弹窗内的滚动区<br />第 1 行<br />第 2 行<br />第 3 行<br />第 4 行<br />第 5 行<br />第 6 行" +
+          "</div>" +
+          "</div>" +
+          wb.modalDivider() +
+          wb.modalLinkRow("https://github.com/Vanadiry/web-base/a/file.zip") +
+          "</div>" +
+          "</div>";
+
+        const modal = wb.createModal({
+          title: "嵌套弹窗 · 第 " + safeDepth + " 层",
+          subtitle:
+            safeDepth < 12
+              ? "可以继续在弹窗里再打开弹窗"
+              : "已达到演示最大层数",
+          size: safeDepth % 3 === 0 ? "lg" : "md",
+          headerDivider: safeDepth % 2 === 0,
+          footerDivider: true,
+          body: nestedBody,
+          footer:
+            '<button type="button" class="wb-btn wb-btn-danger-outline flex-1" data-modal-action="close">关闭这一层</button>' +
+            '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-action="nested" data-depth="' +
+            (safeDepth + 1) +
+            '"' +
+            (safeDepth >= 12 ? " disabled" : "") +
+            ">再套一层</button>"
+        });
+        bindModalControls(modal);
+      }
+
+      document.addEventListener("click", function (event) {
+        const target = event.target.closest("[data-action]");
+        if (!target) return;
+        const action = target.getAttribute("data-action");
+        if (action === "modal") {
+          openNestedModal(Number(target.getAttribute("data-depth")) || 1);
+        } else if (action === "toast") {
+          wb.showInfo("页面最外层触发的 Toast");
+        } else if (action === "confirm") {
+          wb.confirmDialog("确认执行 All in One 操作？", () =>
+            wb.showSuccess("已确认")
+          );
+        } else if (action === "external") {
+          wb.openExternalUrl("https://github.com/Vanadiry/web-base");
+        } else if (action === "licenses") {
+          wb.openLicensesModal();
+        } else if (action === "lightbox") {
+          wb.showLightbox(
+            "data:image/svg+xml," +
+              encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">' +
+                  '<rect width="360" height="200" fill="#2a2a2a"/>' +
+                  '<text x="180" y="105" font-size="20" text-anchor="middle" fill="#d4d4d4">All in One Lightbox</text>' +
+                  "</svg>"
+              )
+          );
+        } else if (action === "progress") {
+          const handle = wb.createProgressPanel({
+            title: "All in One 进度面板",
+            mode: "topbar",
+            status: "准备中…",
+            detail: "由嵌套页面触发",
+            percent: 5
+          });
+          setTimeout(() => handle.setProgress(50, "处理中"), 400);
+          setTimeout(() => {
+            handle.setProgress(100, "完成");
+            handle.setTone("success");
+            setTimeout(() => handle.close(), 700);
+          }, 900);
+        }
+      });
+
+      document.addEventListener("mouseover", function (event) {
+        const target = event.target.closest("[data-rich-tip]");
+        if (!target) return;
+        wb.showTooltip(event, richTooltip);
+      });
+      document.addEventListener("mouseout", function (event) {
+        const target = event.target.closest("[data-rich-tip]");
+        if (!target) return;
+        if (target.contains(event.relatedTarget)) return;
+        wb.hideTooltip();
+      });
+
+      mountStaticControls();
+      buildAutoNest(document.getElementById("aio-auto-nest"), 8);
+    </script>
+  </body>
+</html>
