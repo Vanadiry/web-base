@@ -1,5 +1,6 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
+import { iconSrc } from "./icons";
 import { externalUrlModal } from "./links";
 import { closeModal, showModal } from "./modal";
 import { showError } from "./toast";
@@ -21,12 +22,6 @@ export interface LicensesData {
 }
 
 let licensesPromise: Promise<LicensesData> | null = null;
-
-function closeIconSrc(): string {
-  const cfg = getConfig();
-  if (cfg.icons.close) return cfg.icons.close;
-  return cfg.assetsBase.replace(/\/$/, "") + "/svg/close.svg";
-}
 
 function licensesUrl(): string {
   return getConfig().assetsBase.replace(/\/$/, "") + "/licenses.json";
@@ -147,7 +142,7 @@ export async function openLicensesModal(): Promise<void> {
       '<button type="button" data-license-close aria-label="' +
       escapeAttr(t("common.close")) +
       '" class="modal-close"><img src="' +
-      escapeAttr(closeIconSrc()) +
+      escapeAttr(iconSrc("close", "svg/close.svg")) +
       '" alt="" draggable="false"></button>' +
       "</div>" +
       '<div class="flex-1 min-h-0 overflow-y-auto">' +

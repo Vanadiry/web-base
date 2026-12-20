@@ -1,16 +1,11 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
+import { iconSrc } from "./icons";
 import { closeModal, showModal } from "./modal";
 import { copyToClipboard, escapeAttr, escapeHtml } from "./utils";
 
 export interface ExternalUrlOptions {
   text?: string;
-}
-
-function closeIconSrc(): string {
-  const cfg = getConfig();
-  if (cfg.icons.close) return cfg.icons.close;
-  return cfg.assetsBase.replace(/\/$/, "") + "/svg/close.svg";
 }
 
 export function copyButton(btn: HTMLElement, text?: string): void {
@@ -75,7 +70,7 @@ export function externalUrlModal(
       '<button type="button" data-external-close aria-label="' +
       escapeAttr(t("common.close")) +
       '" class="modal-close"><img src="' +
-      escapeAttr(closeIconSrc()) +
+      escapeAttr(iconSrc("close", "svg/close.svg")) +
       '" alt="" draggable="false"></button>' +
       "</div>" +
       '<div class="flex items-center gap-2 min-w-0 rounded-control px-2 py-1.5 hover:bg-active transition-colors">' +

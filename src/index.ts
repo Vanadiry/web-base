@@ -1,4 +1,5 @@
 export * from "./config";
+export * from "./icons";
 export * from "./utils";
 export * from "./theme";
 export * from "./i18n";

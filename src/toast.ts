@@ -1,5 +1,6 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
+import { iconSrc } from "./icons";
 import { escapeHtml, motionDuration, prefersReducedMotion } from "./utils";
 
 export interface ToastOptions {
@@ -46,12 +47,6 @@ let currentToast: ToastHandle | null = null;
 let toastRegion: ToastRegionElement | null = null;
 let toastStackEl: HTMLDivElement | null = null;
 let toastScrollRaf = 0;
-
-function closeIconSrc(): string {
-  const cfg = getConfig();
-  if (cfg.icons.close) return cfg.icons.close;
-  return cfg.assetsBase.replace(/\/$/, "") + "/svg/close.svg";
-}
 
 function ensureToastRegion(): ToastRegionElement {
   if (toastRegion && document.body.contains(toastRegion)) return toastRegion;
@@ -236,7 +231,7 @@ export function createToast(options: ToastOptions): ToastHandle {
     ? '<button type="button" data-toast-close aria-label="' +
       escapeHtml(t("common.close")) +
       '" class="cursor-pointer text-white opacity-60 hover:opacity-100 border-0 bg-transparent p-0 shrink-0 w-6 h-6 -my-1 flex items-center justify-center"><img src="' +
-      escapeHtml(closeIconSrc()) +
+      escapeHtml(iconSrc("close", "svg/close.svg")) +
       '" alt="" draggable="false" class="block w-4 h-4"></button>'
     : "";
   const rightHTML =
@@ -561,7 +556,7 @@ export function createToast(options: ToastOptions): ToastHandle {
           "cursor-pointer text-white opacity-60 hover:opacity-100 border-0 bg-transparent p-0 shrink-0 w-6 h-6 -my-1 flex items-center justify-center";
         xBtn.innerHTML =
           '<img src="' +
-          escapeHtml(closeIconSrc()) +
+          escapeHtml(iconSrc("close", "svg/close.svg")) +
           '" alt="" draggable="false" class="block w-4 h-4">';
         xBtn.onclick = function (e) {
           e.stopPropagation();
