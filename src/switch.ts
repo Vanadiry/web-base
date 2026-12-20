@@ -42,9 +42,7 @@ export function switchHtml(
   return (
     "<input " +
     inputAttrs.join(" ") +
-    '><span class="switch' +
-    (checked ? " is-on" : "") +
-    '" aria-hidden="true"' +
+    '><span class="switch" aria-hidden="true"' +
     style +
     "></span>"
   );

@@ -89,6 +89,25 @@ test("URL helpers", () => {
   assert.equal(wb.isAllowedUrl("data:text/html,x"), false);
 });
 
+test("switchHtml relies on checkbox checked state", () => {
+  const checked = wb.switchHtml("demo-switch", true, {
+    radius: "0.5rem",
+    thumbRadius: "0.35rem",
+    ariaLabel: "演示开关"
+  });
+  assert.match(checked, /\bchecked\b/);
+  assert.match(checked, /--wb-switch-radius:0\.5rem/);
+  assert.match(checked, /--wb-switch-thumb-radius:0\.35rem/);
+  assert.equal(checked.includes("is-on"), false);
+
+  const unchecked = wb.switchHtml("demo-switch-2", false, {
+    disabled: true
+  });
+  assert.match(unchecked, /\bdisabled\b/);
+  assert.equal(unchecked.includes("checked"), false);
+  assert.equal(unchecked.includes("is-on"), false);
+});
+
 test("configure merges defaults and applies style flags", () => {
   const dom = makeDocumentStub();
   const cfg = wb.configure({
