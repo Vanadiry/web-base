@@ -61,7 +61,7 @@ const modal = createModal({
 - `ariaLabel?`：无标题时的无障碍标签
 - `headerDivider?` / `footerDivider?`：是否显示标题栏底部 / 底部操作区顶部分隔线，默认均为 `false`
 
-弹窗卡片会自动带上 `.wb-concentric`，内部使用 `--radius-control` 的按钮、关闭按钮、链接行、许可行等会根据 `max(--radius-nested-min, --radius-card - --wb-card-padding)` 计算同心圆角。
+弹窗卡片会自动带上 `.wb-concentric`，内部使用 `--radius-control` 的按钮、关闭按钮、链接行、许可行等会根据 `max(--radius-nested-min, --radius-modal - --wb-card-padding)` 计算同心圆角。`--radius-modal` 默认 `0.875rem`（14px），普通卡片仍使用 `--radius-card`（默认 `12px`）。
 
 分隔线默认不显示。可以按需开关，也可以把分隔线当成独立内容块插入：
 

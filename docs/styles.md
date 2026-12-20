@@ -132,7 +132,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-toast-error / --wb-toast-error-bg
 --wb-toast-warning / --wb-toast-warning-bg
 --wb-scrim / --wb-scrim-soft
---radius-card / --radius-control / --radius-chip / --radius-nested-min / --radius-pill
+--radius-card / --radius-modal / --radius-control / --radius-chip / --radius-nested-min / --radius-pill
 --wb-card-padding
 --shadow-overlay
 --wb-scrollbar-size / --wb-scrollbar-radius
@@ -176,11 +176,12 @@ r = max(最小圆角, R - p)
 `web-base` 提供：
 
 - `.wb-concentric`：加在卡片/容器上，让内部使用 `--radius-control` 的控件、行背景、子框自动改为同心圆角
-- `--radius-nested`：由容器计算出的嵌套圆角（`max(--radius-nested-min, --radius-card - --wb-card-padding)`）
+- `--radius-nested`：由容器计算出的嵌套圆角（普通卡片用 `max(--radius-nested-min, --radius-card - --wb-card-padding)`，弹窗用 `--radius-modal` 作为外层圆角）
+- `--radius-modal`：弹窗圆角，默认 `0.875rem`（14px）
 - `--radius-nested-min`：计算结果过小时的最小圆角兜底，默认 `0.375rem`
 - `--wb-card-padding`：容器内边距，默认 `1rem`，参与计算
 
-`.wb-modal` 已自动应用 `.wb-concentric`，所以弹窗内按钮、关闭按钮、链接行、许可悬浮行和正文框会使用 `--radius-nested`，而不是和弹窗圆角相同；独立放在页面上的控件仍使用 `--radius-control`。
+`.wb-modal` 已自动应用 `.wb-concentric`，所以弹窗内按钮、关闭按钮、链接行、许可悬浮行和正文框会使用基于 `--radius-modal` 的嵌套圆角，而不是和弹窗圆角相同；独立放在页面上的控件仍使用 `--radius-control`。
 
 自定义卡片可以使用同样的变量组合：
 

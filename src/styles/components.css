@@ -234,15 +234,17 @@
 
 /* 同心圆角上下文：内部嵌套控件/面板按 外层圆角 - 内边距 计算，并带最小圆角兜底 */
 .wb-concentric {
+  --wb-concentric-outer-radius: var(--radius-card, 0.75rem);
   --radius-nested: max(
     var(--radius-nested-min, 0.375rem),
-    calc(var(--radius-card, 0.75rem) - var(--wb-card-padding, 1rem))
+    calc(var(--wb-concentric-outer-radius) - var(--wb-card-padding, 1rem))
   );
   --radius-control: var(--radius-nested);
 }
 
 /* 标准模态弹窗结构 */
 .wb-modal {
+  --wb-concentric-outer-radius: var(--radius-modal, 0.875rem);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -251,7 +253,7 @@
   padding: var(--wb-card-padding, 1rem);
   overflow: hidden;
   border: 1px solid var(--wb-bord);
-  border-radius: var(--radius-card, 0.75rem);
+  border-radius: var(--radius-modal, 0.875rem);
   background: var(--wb-surface-alt);
   box-shadow: var(--shadow-overlay);
 }

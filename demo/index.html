@@ -276,13 +276,24 @@
       function updateRadiusFormula() {
         const hint = document.getElementById("radius-formula");
         if (!hint) return;
+        const modal = adjusterValue("--radius-modal");
         const card = adjusterValue("--radius-card");
         const padding = adjusterValue("--wb-card-padding");
         const min = adjusterValue("--radius-nested-min");
-        const nested = Math.max(min, card - padding);
+        const modalNested = Math.max(min, modal - padding);
+        const cardNested = Math.max(min, card - padding);
         hint.textContent =
-          "当前容器内嵌套圆角：" +
-          nested +
+          "弹窗内嵌套圆角 " +
+          modalNested +
+          "px = max(" +
+          min +
+          ", " +
+          modal +
+          " - " +
+          padding +
+          ")" +
+          " · 卡片内嵌套圆角 " +
+          cardNested +
           "px = max(" +
           min +
           ", " +
@@ -294,8 +305,15 @@
 
       buildAdjusters("adjust-radius", [
         {
+          key: "--radius-modal",
+          label: "弹窗圆角",
+          min: 0,
+          max: 32,
+          value: 14
+        },
+        {
           key: "--radius-card",
-          label: "卡片 / 弹窗圆角",
+          label: "卡片圆角",
           min: 0,
           max: 32,
           value: 12
@@ -491,7 +509,7 @@
           title: "变量预览弹窗",
           subtitle: "调整圆角与控件高度变量后查看效果",
           body:
-            '<p class="wb-modal-message">弹窗圆角由 --radius-card 控制，按钮高度由 --wb-control-height 控制。</p>' +
+            '<p class="wb-modal-message">弹窗圆角由 --radius-modal 控制，内部控件圆角按同心规则计算，按钮高度由 --wb-control-height 控制。</p>' +
             wb.modalDivider() +
             '<p class="wb-modal-message">分隔线也可以作为独立元素组合进来。</p>',
           footer:

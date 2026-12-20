@@ -203,6 +203,7 @@ html.light[data-theme-color="miku"] {
   --color-scrim: var(--wb-scrim);
   --color-scrim-soft: var(--wb-scrim-soft);
   --radius-card: 0.75rem;
+  --radius-modal: 0.875rem;
   --radius-control: 0.5rem;
   --radius-chip: 0.375rem;
   --radius-nested-min: 0.375rem;
