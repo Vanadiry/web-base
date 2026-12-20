@@ -103,13 +103,14 @@
               >
                 悬浮查看提示
               </span>
+              <span class="demo-tip" id="tooltip-rich"> 悬浮查看组合提示 </span>
               <label class="demo-switch">
                 <span id="switch-container"></span>
               </label>
               <span id="switch-state" class="topbar-meta">开关状态：开</span>
             </div>
             <div class="demo-hint">
-              开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
+              组合提示包含标题、小标题、正文、全宽分隔线和链接行；链接仅作普通展示，不响应悬浮或点击。
             </div>
           </section>
 
@@ -245,6 +246,24 @@
         );
         el.addEventListener("mouseleave", wb.hideTooltip);
       });
+
+      const richTooltip =
+        wb.tooltipHeader({
+          title: "第 01 集",
+          subtitle: "正片 · 24 分钟"
+        }) +
+        wb.tooltipBody("这是组合内容，可包含标题、小标题和任意正文。") +
+        wb.tooltipDivider() +
+        wb.tooltipLinkRow("https://github.com/Vanadiry/web-base") +
+        wb.tooltipDivider() +
+        wb.tooltipBody(
+          '普通链接：<a href="https://example.com">example.com</a>'
+        );
+      const richTooltipTrigger = document.getElementById("tooltip-rich");
+      richTooltipTrigger.addEventListener("mouseenter", (e) =>
+        wb.showTooltip(e, richTooltip)
+      );
+      richTooltipTrigger.addEventListener("mouseleave", wb.hideTooltip);
 
       const switchContainer = document.getElementById("switch-container");
       switchContainer.innerHTML = wb.switchHtml("demo-switch", true, {

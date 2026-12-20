@@ -307,16 +307,55 @@ showLightbox("/image.png");
 ## Tooltip
 
 ```ts
-import { showTooltip, hideTooltip } from "@vanadiry/web-base";
+import {
+  showTooltip,
+  hideTooltip,
+  tooltipHeader,
+  tooltipTitle,
+  tooltipSubtitle,
+  tooltipBody,
+  tooltipDivider,
+  tooltipLinkRow
+} from "@vanadiry/web-base";
 
 el.addEventListener("mouseenter", (e) => showTooltip(e));
 el.addEventListener("mouseleave", hideTooltip);
 ```
 
+基础用法：
+
 - `showTooltip(event, html?)`：有 `html` 时使用指定内容；否则从目标最近的 `[data-tip]` 读取
 - 自动判断上方/下方位置并限制在视口内，长内容自动换行
 - `hideTooltip()`：淡出隐藏
 - 层级使用 `zIndex.tooltip`
+
+### 组合内容块
+
+类似弹窗，Tooltip 也可以用小内容块组合复杂提示：
+
+```ts
+const html =
+  tooltipHeader({
+    title: "第 01 集",
+    subtitle: "正片 · 24 分钟"
+  }) +
+  tooltipBody("这是正文内容。") +
+  tooltipDivider() +
+  tooltipLinkRow("https://github.com/Vanadiry/web-base") +
+  tooltipDivider() +
+  tooltipBody("链接在 Tooltip 中只作普通展示，不响应悬浮或点击。");
+
+el.addEventListener("mouseenter", (e) => showTooltip(e, html));
+el.addEventListener("mouseleave", hideTooltip);
+```
+
+- `tooltipTitle(text)` / `tooltipSubtitle(text)`：单独的标题或小标题文本块
+- `tooltipHeader({ title?, subtitle? })`：组合标题与小标题
+- `tooltipBody(content)`：正文区域，支持任意 HTML，并启用 `select-text`
+- `tooltipDivider()`：横跨 Tooltip 左右边缘的分隔线
+- `tooltipLinkRow(url, label?)`：普通展示的链接行，不提供悬浮、点击或下划线效果
+- Tooltip 内所有 `<a>` 也会被样式重置为普通文本展示（`color: inherit`、无下划线、无指针效果）
+- `.wb-tooltip-divider` 使用负外边距抵消 Tooltip 内边距，因此分隔线是真正的全宽分隔
 
 ## Switch
 

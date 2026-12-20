@@ -74,6 +74,9 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-btn-danger-outline` | 危险操作描边按钮，适合中止、取消任务 |
 | `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
+| `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
+| `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |
+| `.wb-tooltip-link-row` / `.wb-tooltip-link` | Tooltip 内普通展示的链接行，无悬浮交互 |
 | `.wb-section-title` / `.wb-section-bar` / `.wb-section-title-label` | 带主题色竖条的小标题，支持 `--wb-section-*` 变量 |
 | `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |
 | `.scroll-area-frame` | 滚动区域外层圆角/边框裁剪容器，避免自定义滚动条盖住右侧圆角 |

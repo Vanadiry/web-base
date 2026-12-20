@@ -28,7 +28,7 @@
 | Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
 | 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |
 | 顶栏 | `src/topbar.ts` | 窄屏菜单开合、矮屏顶栏收起与恢复 |
-| Tooltip | `src/tooltip.ts` | 悬浮提示定位与边界处理 |
+| Tooltip | `src/tooltip.ts` | 悬浮提示定位、边界处理与内容块组合 |
 | Switch | `src/switch.ts` | 通用开关 HTML 与圆角配置 |
 | Slider | `src/slider.ts` | range 滑动条 HTML、填充进度同步与事件绑定 |
 | 滚动区域 | `src/scroll-area.ts` | 独立滚动容器 class / DOM 创建辅助 |

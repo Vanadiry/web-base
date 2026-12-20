@@ -1,4 +1,49 @@
 import { getConfig } from "./config";
+import { escapeAttr, escapeHtml } from "./utils";
+
+export interface TooltipHeaderOptions {
+  title?: string;
+  subtitle?: string;
+}
+
+export function tooltipTitle(text: string): string {
+  return text
+    ? '<div class="wb-tooltip-title">' + escapeHtml(text) + "</div>"
+    : "";
+}
+
+export function tooltipSubtitle(text: string): string {
+  return text
+    ? '<div class="wb-tooltip-subtitle">' + escapeHtml(text) + "</div>"
+    : "";
+}
+
+export function tooltipHeader(options: TooltipHeaderOptions = {}): string {
+  const content =
+    tooltipTitle(options.title || "") + tooltipSubtitle(options.subtitle || "");
+  return content ? '<div class="wb-tooltip-header">' + content + "</div>" : "";
+}
+
+export function tooltipBody(content: string): string {
+  return '<div class="wb-tooltip-body select-text">' + content + "</div>";
+}
+
+export function tooltipDivider(): string {
+  return '<div class="wb-tooltip-divider" role="separator"></div>';
+}
+
+// tooltip 里的链接仅作普通展示，不提供点击或悬浮效果
+export function tooltipLinkRow(url: string, label?: string): string {
+  return (
+    '<div class="wb-tooltip-link-row">' +
+    '<span class="wb-tooltip-link select-text" title="' +
+    escapeAttr(url) +
+    '">' +
+    escapeHtml(label || url) +
+    "</span>" +
+    "</div>"
+  );
+}
 
 let tooltipEl: HTMLDivElement | null = null;
 
@@ -6,7 +51,7 @@ function ensureTooltip(): HTMLDivElement {
   if (tooltipEl && document.body.contains(tooltipEl)) return tooltipEl;
   const el = document.createElement("div");
   el.className =
-    "fixed bg-surface-raised border border-bord-strong text-xs text-sub rounded-control px-3 py-2 shadow-overlay pointer-events-none transition-opacity duration-150";
+    "wb-tooltip fixed bg-surface-raised border border-bord-strong text-xs text-sub rounded-control px-3 py-2 shadow-overlay pointer-events-none transition-opacity duration-150";
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";

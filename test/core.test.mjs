@@ -108,6 +108,36 @@ test("switchHtml relies on checkbox checked state", () => {
   assert.equal(unchecked.includes("is-on"), false);
 });
 
+test("tooltip content blocks", () => {
+  const header = wb.tooltipHeader({
+    title: "A&B",
+    subtitle: "<sub>"
+  });
+  assert.match(header, /wb-tooltip-header/);
+  assert.match(header, /wb-tooltip-title/);
+  assert.match(header, /\bA&amp;B\b/);
+  assert.match(header, /wb-tooltip-subtitle/);
+  assert.match(header, /&lt;sub&gt;/);
+  assert.equal(wb.tooltipHeader({}), "");
+  assert.match(wb.tooltipTitle("T"), /wb-tooltip-title/);
+  assert.match(wb.tooltipSubtitle("S"), /wb-tooltip-subtitle/);
+
+  const body = wb.tooltipBody('<a href="https://example.com">x</a>');
+  assert.match(body, /wb-tooltip-body/);
+  assert.match(body, /select-text/);
+
+  assert.match(wb.tooltipDivider(), /wb-tooltip-divider/);
+  assert.match(wb.tooltipDivider(), /role="separator"/);
+
+  const link = wb.tooltipLinkRow("https://example.com/a?b=1");
+  assert.match(link, /wb-tooltip-link-row/);
+  assert.match(link, /wb-tooltip-link/);
+  assert.match(link, /https:\/\/example\.com\/a\?b=1/);
+  const labeled = wb.tooltipLinkRow("https://example.com", "Example & Co");
+  assert.match(labeled, /Example &amp; Co/);
+  assert.match(labeled, /title="https:\/\/example\.com"/);
+});
+
 test("slider html / fill sync / bind", () => {
   const html = wb.sliderHtml("vol", 25, {
     min: 0,
