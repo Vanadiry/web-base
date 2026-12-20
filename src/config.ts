@@ -77,7 +77,10 @@ function merge<T>(base: T, overrides?: DeepPartial<T>): T {
       typeof value === "object" &&
       !Array.isArray(value)
     ) {
-      result[key] = merge(current, value as DeepPartial<T[keyof T]>) as T[keyof T];
+      result[key] = merge(
+        current,
+        value as DeepPartial<T[keyof T]>
+      ) as T[keyof T];
     } else {
       result[key] = value as T[keyof T];
     }
@@ -87,7 +90,9 @@ function merge<T>(base: T, overrides?: DeepPartial<T>): T {
 
 let currentConfig: WebBaseConfig = merge(defaultConfig);
 
-export function configure(overrides: DeepPartial<WebBaseConfig>): WebBaseConfig {
+export function configure(
+  overrides: DeepPartial<WebBaseConfig>
+): WebBaseConfig {
   currentConfig = merge(defaultConfig, overrides);
   return currentConfig;
 }
