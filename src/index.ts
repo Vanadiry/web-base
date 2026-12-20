@@ -9,3 +9,4 @@ export * from "./links";
 export * from "./licenses";
 export * from "./lightbox";
 export * from "./loading";
+export * from "./topbar";
