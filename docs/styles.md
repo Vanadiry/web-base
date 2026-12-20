@@ -27,7 +27,7 @@
 | `customScrollbar` | `true` | 使用浏览器原生滚动条 | `data-wb-native-scrollbar` |
 | `disableImageDrag` | `true` | 允许图片拖拽/默认选中 | `data-wb-allow-image-drag` |
 
-CSS 使用 `html:not([data-wb-...])` 选择器，所以：
+CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则用 `:where()` 降低优先级，避免覆盖组件自身设置），所以：
 
 - 只引入 CSS 且不调用 `configure()` 时，默认行为仍然生效
 - 调用 `configure({ style: { customScrollbar: false } })` 会设置对应属性并关闭规则

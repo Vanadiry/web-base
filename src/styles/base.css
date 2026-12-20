@@ -106,34 +106,35 @@ html:not([data-wb-allow-image-drag]) img {
   background: var(--wb-sub) !important;
 }
 
-/* 全局细滚动条；style.customScrollbar 可关闭 */
-html:not([data-wb-native-scrollbar]) * {
+/* 全局细滚动条；style.customScrollbar 可关闭
+   使用 :where() 降低优先级，避免覆盖组件自身的滚动条设置（如 Toast 区域隐藏滚动条） */
+:where(html:not([data-wb-native-scrollbar])) * {
   scrollbar-width: thin;
   scrollbar-color: var(--wb-sub-dim) transparent;
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar {
   height: 4px;
   width: 4px;
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-track {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-track {
   background: transparent;
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-thumb {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-thumb {
   background: var(--wb-sub-dim);
   border-radius: 2px;
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-thumb:hover {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-thumb:hover {
   background: var(--wb-sub);
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-corner {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-html:not([data-wb-native-scrollbar]) *::-webkit-scrollbar-button {
+:where(html:not([data-wb-native-scrollbar])) *::-webkit-scrollbar-button {
   display: none;
 }

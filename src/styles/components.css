@@ -21,6 +21,7 @@
     100dvh - var(--topbar-h, 48px) - var(--safe-top, 0px) -
       var(--safe-bottom, 0px)
   );
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
