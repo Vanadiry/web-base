@@ -340,7 +340,7 @@ export function createToast(options: ToastOptions): ToastHandle {
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ToastElement;
   el.className =
-    "shrink-0 min-w-[240px] max-w-full rounded-control overflow-hidden shadow-overlay text-sm";
+    "toast-card shrink-0 min-w-[240px] max-w-full rounded-control overflow-hidden text-sm";
   if (!reduceMotion) {
     el.style.transition =
       "opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)";

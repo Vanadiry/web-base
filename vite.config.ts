@@ -1,4 +1,3 @@
-import path from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ mode }) => ({
@@ -6,7 +5,7 @@ export default defineConfig(({ mode }) => ({
     {
       name: "web-base-demo-reload",
       configureServer(server) {
-        server.watcher.add(path.resolve("dist"));
+        server.watcher.add(server.config.root + "/dist");
         const reload = (file: string) => {
           if (/[\\/]dist[\\/](index\.js|style\.css)$/.test(file)) {
             server.ws.send({ type: "full-reload" });
@@ -19,7 +18,8 @@ export default defineConfig(({ mode }) => ({
   ],
   build: {
     outDir: "dist",
-    emptyOutDir: mode !== "watch",
+    // 开发模式下不要忽略 dist，否则 Vite watcher 看不到监听构建的产物变化
+    emptyOutDir: mode === "production",
     lib: {
       entry: "src/index.ts",
       formats: ["es"],
