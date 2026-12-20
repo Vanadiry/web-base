@@ -11,3 +11,4 @@ export * from "./lightbox";
 export * from "./loading";
 export * from "./topbar";
 export * from "./tooltip";
+export * from "./switch";
