@@ -31,8 +31,9 @@ initI18n();
 
 ## 文档
 
-- [文档索引](./docs/README.md)
+- [文档索引](./docs/index.md)
 - [快速开始与接入](./docs/getting-started.md)
+- [设计与视觉规范](./docs/design.md)
 - [配置项](./docs/config.md)
 - [主题与设计变量](./docs/theme.md)
 - [多语言](./docs/i18n.md)

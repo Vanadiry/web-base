@@ -5,6 +5,7 @@
 ## 文档导航
 
 - [快速开始与接入](./getting-started.md)
+- [设计与视觉规范](./design.md)
 - [配置项](./config.md)
 - [主题与设计变量](./theme.md)
 - [多语言](./i18n.md)

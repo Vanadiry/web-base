@@ -1,0 +1,171 @@
+# 设计与视觉规范
+
+本文档记录 `web-base` 的视觉语言、token 约定和组件规则，供开发和接入时遵循。
+
+## 设计原则
+
+- **工具优先**：视觉服务于层级、状态和操作引导，不做无动机装饰
+- **紧凑克制**：面向桌面工具和密集型界面，不使用营销页式超大留白
+- **中性为底**：默认主题为黑白灰；主题色通过独立主题色切换
+- **语义变量**：颜色、圆角、尺寸、描边统一使用 token，不写死魔法数字
+- **层级明确**：容器、控件、浮层、分隔线使用不同的视觉语言
+
+## 主题与配色
+
+- 深色：`:root`；浅色：`html.light`
+- 主题色：`html[data-theme-color]`，内置 `default` / `pink` / `miku`
+
+表面与文字变量：`--wb-bg` 页面、`--wb-surface` 普通表面、`--wb-surface-alt` 卡片/弹窗、`--wb-surface-raised` 顶栏、`--wb-input` 内凹区域、`--wb-active` 悬停激活、`--wb-text` 主要文字、`--wb-sub` 次要文字、`--wb-sub-dim` 弱化文字/默认滚动条滑块。
+
+### 主要色
+
+实心主要按钮背景用 `--wb-primary-solid`，按钮文字用 `--wb-primary-contrast`；高亮、焦点、描边用 `--wb-primary`。
+
+| 主题 | 模式 | `--wb-primary` | `--wb-primary-solid` | `--wb-primary-contrast` |
+| --- | --- | --- | --- | --- |
+| 默认 | 深色 | `#d4d4d4` | `#d4d4d4` | `#1c1c1c` |
+| 默认 | 浅色 | `#404040` | `#4f4f4f` | `#ffffff` |
+| 粉色 | 深色 | `#fb7299` | `#c43b6a` | `#ffffff` |
+| 粉色 | 浅色 | `#fb7299` | `#fb7299` | `#ffffff` |
+| 葱绿 | 深色 | `#39c5bb` | `#19766f` | `#ffffff` |
+| 葱绿 | 浅色 | `#39c5bb` | `#39c5bb` | `#ffffff` |
+
+- 亮色主题的实心按钮必须压暗或调整对比，不能直接用亮色配白字
+- 深色默认主题用浅色实心按钮 + 深色文字；浅色默认主题用中深灰，避免接近纯黑
+- 新主题必须同时定义 `--wb-primary-contrast`
+
+### 状态色
+
+成功：`--wb-success` / `--wb-success-bg`；警告：`--wb-warning` / `--wb-warning-bg`；危险：`--wb-danger` / `--wb-danger-bg`。
+
+| 主题 | `--wb-danger` | 深色背景 | 浅色背景 |
+| --- | --- | --- | --- |
+| 默认 | `#dc2626` | `#3a1a1a` | `#fee2e2` |
+| 粉色 | `#d13b63` | `#3b1d28` | `#fbe1e8` |
+| 葱绿 | `#cc4b46` | `#3a211f` | `#fbe3e1` |
+
+`--wb-toast-error` / `--wb-toast-error-bg` 复用 `--wb-danger` / `--wb-danger-bg`。
+
+## 圆角体系
+
+同心圆角规则：内外圆角共享同一圆心，内层圆角按外层圆角减去间距计算，并带最小圆角兜底：
+
+```text
+内层圆角 = max(最小圆角, 外层圆角 - 内边距)
+```
+
+| 变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| `--radius-chip` | `0.375rem`（6px） | 徽章、小标题条、小标签 |
+| `--radius-control` | `0.5rem`（8px） | 独立控件、按钮、输入框、列表行 |
+| `--radius-card` | `0.75rem`（12px） | 普通卡片、面板 |
+| `--radius-modal` | `0.875rem`（14px） | 弹窗 |
+| `--radius-nested-min` | `0.375rem`（6px） | 嵌套圆角下限 |
+| `--radius-pill` | `9999px` | Switch、进度条、胶囊元素 |
+| `--wb-card-padding` | `1rem`（16px） | 卡片内边距，参与嵌套计算 |
+
+- `.wb-concentric` 计算 `--radius-nested = max(--radius-nested-min, 外层圆角 - --wb-card-padding)`，并把内部 `--radius-control` 映射为 `--radius-nested`
+- 弹窗 `.wb-modal` 自动以 `--radius-modal` 作为外层圆角
+- 弹窗内按钮、关闭按钮、链接行、许可行、正文框继承同心圆角；页面独立控件仍用 `--radius-control`
+- 计算结果小于 `--radius-nested-min` 时必须回退到最小值，不能压成直角
+- 仅使用 CSS `border-radius` 圆弧，不依赖 squircle
+
+## 描边与层级
+
+| 变量 | 默认映射 | 用途 |
+| --- | --- | --- |
+| `--wb-divider` | `var(--wb-bord-light)` | 列表行、标题栏、底部操作区分隔线 |
+| `--wb-border-subtle` | `var(--wb-bord-mid)` | 可选低对比容器边缘 |
+| `--wb-border-floating` | `var(--wb-bord-mid)` | 弹窗、Tooltip 等浮层边缘 |
+| `--wb-border-control` | `var(--wb-bord-strong)` | 明确描边控件，如 `.wb-btn-outline`、危险描边 |
+| `--wb-control-bg` | 深色 `rgba(255,255,255,0.08)` / 浅色 `rgba(0,0,0,0.06)` | 中性按钮轻微填充 |
+
+- 分隔线只画在内容之间，不包围整个区块
+- 普通卡片/面板靠背景色阶、间距和字号区分，不默认叠加边框和阴影
+- 只有浮层（Modal / Toast / Tooltip）使用阴影；浮层边缘保持低对比
+- 中性按钮默认轻微填充、无描边；需要描边时显式使用 `.wb-btn-outline`
+- 状态边框只用于焦点、选中、错误、警告
+- 卡片套卡片时，内层优先用底色变化或单侧分隔线
+- 不在卡片上使用彩色顶边/左边强调条，除非表示真实状态
+- 不同时在大量卡片上叠加 `border + shadow + background`
+
+## 按钮体系
+
+| 类名 | 高度 | 字号 | 用途 |
+| --- | --- | --- | --- |
+| `.wb-btn-xs` | `1.5rem`（24px） | 12px | 标题旁小操作、多选 |
+| `.wb-btn` | `2rem`（32px） | 13px | 默认操作、弹窗、表单、管理页 |
+| `.wb-btn-lg` | `2.5rem`（40px） | 14px | 结束任务、进度面板中止等主操作 |
+| `.wb-icon-btn` | `2rem × 2rem` | — | 顶栏、工具栏图标按钮 |
+
+变体：`.wb-btn` 中性轻微填充；`.wb-btn-outline` 显式中性描边；`.wb-btn-primary` 实心主要色；`.wb-btn-danger` 实心危险色；`.wb-btn-danger-outline` 危险描边；`.wb-btn-ghost` 透明无边框；`.wb-icon-btn` 透明图标按钮（按下态用强调色，可用 `aria-pressed`）。
+
+- 高度只从以上档位选择，不按页面另写高度
+- 弹窗 `.wb-concentric` 内按钮继承同心圆角；页面独立按钮使用 `--radius-control`
+
+## 组件规则
+
+### Modal
+
+- 结构：卡片 + 可选标题栏 + body + 可选 footer；尺寸 `sm` 440px / `md` 520px / `lg` 800px / `fill` 85vh
+- 卡片：`surface-alt` 背景 + 浮层阴影 + 低对比浮层边缘；body 内滚动使用细滚动条
+- header/footer 分隔线默认关闭，通过 `headerDivider` / `footerDivider` 开启，或使用 `modalDivider()`
+- 关闭按钮统一使用叉号 `.modal-close`
+- 弹窗内同类元素使用同心圆角，不和外层弹窗圆角等大
+
+### Toast
+
+- 右下角固定堆叠，默认 `maxVisible: 100`
+- 使用专用阴影 `.toast-card`，不用大范围 `shadow-overlay`，避免视口边缘硬切
+- 新 Toast 滑入，已有 Toast 平滑上移让位；关闭时剩余 Toast 平滑下移补位
+- 支持合并计数、进度条、倒计时、`done()` 状态切换、不可见时暂停倒计时
+- 超出视口时内部滚动并隐藏滚动条；默认 `overflow: visible`，仅 `.is-scrollable` 时启用滚动
+
+### Tooltip
+
+- 支持标题、小标题、正文、全宽分隔线、链接行组合
+- 分隔线横跨 Tooltip 左右边缘；链接只做普通展示，不提供悬浮、点击、下划线效果
+- 自动处理视口边界翻转和长内容换行
+
+### Switch 与 Slider
+
+- `.switch-input` 用固定定位隐藏，避免 `sr-only` 在滚动容器内撑出根页面滚动；圆角变量 `--wb-switch-radius` / `--wb-switch-thumb-radius`
+- Slider 使用原生 `input[type=range]`，API 为 `sliderHtml` / `syncSlider` / `bindSlider`
+- Slider 变量：`--wb-slider-height`、`--wb-slider-track-height`、`--wb-slider-track-radius`、`--wb-slider-thumb-size`、`--wb-slider-thumb-radius`、`--wb-slider-color`、`--wb-slider-fill`
+
+### 滚动区域
+
+- `.scroll-area` 负责独立滚动、`min-height: 0`、`overscroll-behavior: contain`
+- `.scroll-area-thin` / `.scroll-area-hidden` 控制滚动条；需要圆角/背景时套 `.scroll-area-frame`
+- 滚动条变量：`--wb-scrollbar-size`、`--wb-scrollbar-radius`、`--wb-scrollbar-track`、`--wb-scrollbar-thumb`、`--wb-scrollbar-thumb-hover`
+
+### 第三方许可
+
+- 列表行、作者、副标题、许可标签、折叠箭头统一布局
+- hover 行和正文框等宽、同为同心圆角，之间保留间距；正文框用 `--wb-input` 底色，不额外叠加边框
+- 正文过长时内部滚动并裁剪圆角
+
+### 链接与命令高亮
+
+- `highlightLink(text, options)`：`kind: "url" | "command" | "path"`；`hostOnly` 只高亮域名，`tone: "success"` 使用成功色
+- `url` 高亮域名 + 路径最后一段文件名；`command` 高亮首个非空白单词；`path` 高亮文件名
+- 高亮类：`.wb-link-highlight` / `.wb-link-highlight-success`
+- 弹窗链接行、Tooltip 链接行均可复用
+
+## 动效与可访问性
+
+- 动效只服务于状态反馈和空间连续性；常见时长 150–300ms；必须支持 `prefers-reduced-motion`
+- Toast 使用 FLIP 位移表现堆叠变化；加载条延迟显示避免闪烁
+- 全局 `:focus-visible` 使用强调色轮廓
+- Modal / 进度面板 / Lightbox 管理焦点、Esc 关闭和背景 `inert`
+- 全局选中、光标、滚动条规则可通过 `configure({ style })` 关闭
+- 图标按钮提供 `aria-label` / `title`，状态切换使用 `aria-pressed`
+
+## 需要避免的默认样式
+
+- 蓝紫渐变、彩色光晕、霓虹边框
+- 所有元素统一大圆角、统一描边、统一阴影
+- 所有块都包 1px 边框，卡片套卡片层层描边
+- 所有卡片都加阴影，或静态卡片使用大面积毛玻璃
+- 低对比浅灰文字、标题前堆 Emoji、无意义状态徽章
+- 所有区块等宽三列卡片、营销页式超大留白
