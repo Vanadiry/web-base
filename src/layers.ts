@@ -3,11 +3,14 @@ export type FloatingLayer =
   | "progress"
   | "lightbox"
   | "toast"
-  | "tooltip";
+  | "tooltip"
+  | (string & {});
 
 const LAYER_GAP = 10;
+const originalZIndex = new WeakMap<HTMLElement, string>();
+const baseZIndex = new WeakMap<HTMLElement, number>();
 
-// 当前已打开浮层中的最高 z-index；忽略没有内容的 Toast 区域
+// 当前已打开浮层中的最高 z-index；忽略不可见层和没有内容的 Toast 区域
 function currentTopZIndex(exclude?: Element | null): number {
   let max = 0;
   if (typeof document === "undefined") return max;
@@ -34,13 +37,41 @@ export function resolveLayerZIndex(
   return top > 0 ? Math.max(base, top + LAYER_GAP) : base;
 }
 
+// 标记任意定位元素参与动态层级；省略 base 时沿用元素首次计算的基础 z-index
 export function markLayer(
   el: HTMLElement,
   layer: FloatingLayer,
-  base: number
+  base?: number
 ): number {
   el.dataset.wbLayer = layer;
-  const z = resolveLayerZIndex(base, el);
+  if (!originalZIndex.has(el)) {
+    originalZIndex.set(el, el.style.zIndex);
+  }
+  let value = base;
+  if (value === undefined) {
+    if (baseZIndex.has(el)) {
+      value = baseZIndex.get(el) || 0;
+    } else {
+      const parsed = parseInt(getComputedStyle(el).zIndex, 10);
+      value = isFinite(parsed) ? parsed : 0;
+      baseZIndex.set(el, value);
+    }
+  }
+  const z = resolveLayerZIndex(value, el);
   el.style.zIndex = String(z);
   return z;
+}
+
+// 取消动态层级并恢复元素原始内联 z-index
+export function releaseLayer(el: HTMLElement): void {
+  if (!el.dataset.wbLayer) return;
+  delete el.dataset.wbLayer;
+  const original = originalZIndex.get(el);
+  if (original !== undefined) {
+    el.style.zIndex = original;
+  } else {
+    el.style.removeProperty("z-index");
+  }
+  originalZIndex.delete(el);
+  baseZIndex.delete(el);
 }

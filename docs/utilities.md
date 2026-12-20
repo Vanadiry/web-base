@@ -61,6 +61,30 @@ try {
 
 只允许 `http:` 和 `https:` 协议，阻止 `javascript:`、`data:` 等危险协议。相对路径会按 `location.origin` 解析。
 
+## 浮层层级
+
+```ts
+import { markLayer, releaseLayer, resolveLayerZIndex } from "@vanadiry/web-base";
+```
+
+- `resolveLayerZIndex(base, exclude?)`：根据当前最高可见浮层计算动态 z-index
+- `markLayer(el, layer, base?)`：把任意定位元素标记为动态浮层；省略 `base` 时读取元素当前计算出的 z-index 并缓存
+- `releaseLayer(el)`：恢复元素原始内联 z-index，并移除动态浮层标记
+
+```ts
+// 自定义 popover 显示时
+markLayer(popover, "custom-popover", 120);
+
+// 关闭并销毁时
+releaseLayer(popover);
+```
+
+注意：
+
+- 仅适用于定位元素或 flex/grid item，`position: static` 元素设置 z-index 无效
+- 动态层级不能突破 `transform` / `filter` / `opacity` / `isolation` 形成的 stacking context
+- 在元素显示时调用 `markLayer`，不要只在初始化时调用
+
 ## 图标
 
 ### `iconSrc(name, fallback?)`

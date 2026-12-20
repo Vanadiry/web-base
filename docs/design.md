@@ -154,11 +154,16 @@
 
 ## 浮层层级与组合
 
-- 浮层打开时按动态层级计算：取 `configure().zIndex` 基础值与当前最高可见浮层 + 10 中的较大值
-- Tooltip、Toast 等浮层即使从弹窗内触发，也会自动高于当前弹窗，不受默认层级数值限制
+- 浮层打开时按动态层级计算：取基础 z-index 与当前最高可见浮层 + 10 中的较大值
+- 内置 Modal / Progress / Lightbox / Toast / Tooltip 已自动参与动态层级
+- 任意自定义定位元素都可调用 `markLayer(el, layerName, base?)` 参与动态层级，隐藏/销毁时调用 `releaseLayer(el)` 恢复
+- Tooltip、Toast 等浮层即使从弹窗内触发，也会自动高于当前弹窗
 - 多个 Modal / Lightbox / Progress 同时存在时，后打开者自动叠在上方
-- 组件可自由嵌套组合：弹窗 body 可放按钮，按钮可触发 Tooltip；Tooltip 本身挂在 `body` 下，不要求在弹窗 DOM 内
-- 需要从弹窗中弹出 Toast / Tooltip 时，不要再手动写死 `z-index`，交给动态层级处理
+- 组件可自由嵌套组合：弹窗 body 可放按钮，按钮可触发 Tooltip；Tooltip 挂在 `body` 下
+- 需要从弹窗中弹出 Toast / Tooltip 时，不要手动写死 `z-index`
+- 动态 z-index 无法突破元素的 stacking context：带 `transform` / `filter` / `opacity` / `isolation` 的祖先会限制其层级，需要把浮层提升到该祖先之外挂载
+- `position: static` 的元素不参与 z-index；自定义浮层应使用 `fixed` / `absolute` / `sticky` 或作为 flex/grid item
+- 在元素显示时调用 `markLayer`，不要仅按元素首次创建时的层级固定
 
 ## 动效与可访问性
 
