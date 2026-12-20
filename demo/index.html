@@ -547,7 +547,7 @@
               <div style="flex: 1; min-width: 0">
                 <div class="setting-label">全局选中与光标规则</div>
                 <div id="style-state" class="setting-desc">
-                  当前全局禁止选中：开
+                  当前全局禁止选中与光标：开
                 </div>
               </div>
               <label class="demo-switch">
@@ -922,6 +922,7 @@
         startProgress("topbar");
 
       let styleEnabled = true;
+      const baseStyle = { ...wb.getConfig().style };
       const styleState = document.getElementById("style-state");
       const styleSwitchContainer = document.getElementById(
         "style-switch-container"
@@ -934,13 +935,12 @@
         .addEventListener("change", function (e) {
           styleEnabled = e.currentTarget.checked;
           wb.applyStyleConfig({
+            ...baseStyle,
             disableSelection: styleEnabled,
-            customCursor: styleEnabled,
-            customScrollbar: styleEnabled,
-            disableImageDrag: styleEnabled
+            customCursor: styleEnabled
           });
           styleState.textContent =
-            "当前全局禁止选中：" + (styleEnabled ? "开" : "关");
+            "当前全局禁止选中与光标：" + (styleEnabled ? "开" : "关");
         });
     </script>
   </body>

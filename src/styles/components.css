@@ -584,6 +584,22 @@ body.header-collapsed {
 }
 
 /* 通用 switch 开关 */
+/* 隐藏 checkbox 固定定位，避免 sr-only 在滚动容器内逃逸并撑出根页面滚动 */
+.switch-input {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .switch {
   position: relative;
   display: inline-block;
