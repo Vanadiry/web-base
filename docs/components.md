@@ -247,6 +247,54 @@ container.innerHTML = switchHtml("demo-switch", true, {
 
 返回隐藏 checkbox（`.switch-input`）和轨道（`.switch`，选中时带 `.is-on`）。圆角通过 `--wb-switch-radius` / `--wb-switch-thumb-radius` 控制，默认胶囊圆角。
 
+## 独立滚动区域
+
+```ts
+import {
+  scrollAreaClass,
+  createScrollArea,
+  type ScrollAreaOptions
+} from "@vanadiry/web-base";
+```
+
+用于侧栏、目录、列表等需要在固定高度内独立滚动的区域；只负责滚动容器本身，内部元素结构、样式和间距完全由项目决定。
+
+```ts
+const className = scrollAreaClass({
+  axis: "y",
+  scrollbar: "hidden",
+  className: "flex-1 min-h-0 pb-6"
+});
+// "scroll-area scroll-area-hidden flex-1 min-h-0 pb-6"
+
+const el = createScrollArea({
+  axis: "y",
+  scrollbar: "thin",
+  className: "p-3 max-h-[calc(100vh-8rem)]"
+});
+el.innerHTML = "<!-- 任意内部内容 -->";
+```
+
+也可以直接在模板中使用 class：
+
+```html
+<div class="scroll-area scroll-area-hidden flex-1 min-h-0 pb-6">
+  <!-- 内部内容 -->
+</div>
+
+<div class="scroll-area scroll-area-thin p-3 max-h-[calc(100vh-8rem)]">
+  <!-- 内部内容 -->
+</div>
+```
+
+`ScrollAreaOptions`：
+
+- `axis?: "y" | "x" | "both"`：滚动方向，默认 `y`
+- `scrollbar?: "auto" | "thin" | "hidden"`：滚动条样式，默认 `auto`（跟随全局 `style.customScrollbar`）
+- `className?: string`：额外附加到容器上的 class
+
+滚动区域自带 `min-height: 0`、`overscroll-behavior: contain`，适合放进 flex 布局中避免撑开父容器和滚动穿透。
+
 ## 进度面板
 
 ```ts

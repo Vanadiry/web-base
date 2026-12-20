@@ -81,38 +81,64 @@ html:not([data-wb-allow-image-drag]) img {
   outline-offset: 2px;
 }
 
+/* 独立滚动区域：只负责滚动容器布局，内部元素样式不受限制 */
+.scroll-area {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-area-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.scroll-area-both {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
 /* 自定义细滚动条 */
-.thin-scroll {
+.thin-scroll,
+.scroll-area-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--wb-scrollbar-thumb) var(--wb-scrollbar-track);
 }
 
-.thin-scroll::-webkit-scrollbar {
+.thin-scroll::-webkit-scrollbar,
+.scroll-area-thin::-webkit-scrollbar {
   height: var(--wb-scrollbar-size) !important;
   width: var(--wb-scrollbar-size) !important;
   display: block !important;
 }
 
-.thin-scroll::-webkit-scrollbar-track {
+.thin-scroll::-webkit-scrollbar-track,
+.scroll-area-thin::-webkit-scrollbar-track {
   background: var(--wb-scrollbar-track) !important;
 }
 
-.thin-scroll::-webkit-scrollbar-thumb {
+.thin-scroll::-webkit-scrollbar-thumb,
+.scroll-area-thin::-webkit-scrollbar-thumb {
   background: var(--wb-scrollbar-thumb) !important;
   border-radius: var(--wb-scrollbar-radius) !important;
 }
 
-.thin-scroll::-webkit-scrollbar-thumb:hover {
+.thin-scroll::-webkit-scrollbar-thumb:hover,
+.scroll-area-thin::-webkit-scrollbar-thumb:hover {
   background: var(--wb-scrollbar-thumb-hover) !important;
 }
 
 /* 隐藏滚动条但保留滚动 */
-.scrollbar-hidden {
+.scrollbar-hidden,
+.scroll-area-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
+.scrollbar-hidden::-webkit-scrollbar,
+.scroll-area-hidden::-webkit-scrollbar {
   display: none;
 }
 

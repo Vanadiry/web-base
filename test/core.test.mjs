@@ -108,6 +108,23 @@ test("switchHtml relies on checkbox checked state", () => {
   assert.equal(unchecked.includes("is-on"), false);
 });
 
+test("scrollAreaClass combinations", () => {
+  assert.equal(wb.scrollAreaClass(), "scroll-area");
+  assert.equal(
+    wb.scrollAreaClass({
+      axis: "x",
+      scrollbar: "hidden",
+      className: "flex-1 min-h-0"
+    }),
+    "scroll-area scroll-area-x scroll-area-hidden flex-1 min-h-0"
+  );
+  assert.equal(
+    wb.scrollAreaClass({ axis: "both", scrollbar: "thin" }),
+    "scroll-area scroll-area-both scroll-area-thin"
+  );
+  assert.equal(wb.scrollAreaClass({ scrollbar: "auto" }), "scroll-area");
+});
+
 test("configure merges defaults and applies style flags", () => {
   const dom = makeDocumentStub();
   const cfg = wb.configure({

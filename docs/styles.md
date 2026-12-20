@@ -74,6 +74,9 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-btn-danger-outline` | 危险操作描边按钮，适合中止、取消任务 |
 | `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
+| `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |
+| `.scroll-area-x` / `.scroll-area-both` | 横向 / 双向独立滚动容器 |
+| `.scroll-area-thin` / `.scroll-area-hidden` | 滚动区域使用细滚动条 / 隐藏滚动条 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
 | `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
 | `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
