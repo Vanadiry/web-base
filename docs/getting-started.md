@@ -139,7 +139,11 @@ initTopbarBehavior();
 
 ## Demo
 
-`demo/index.html` 展示了 web-base 当前支持的全部组件与样式：按钮各尺寸/变体、主题变量、Toast、各类弹窗、Lightbox、Tooltip、Switch、链接复制、加载条、加载动画、滚动区域、进度面板和基础样式开关。
+demo 分为三个页面：
+
+- `demo/index.html`：主题、基础样式开关与圆角/尺寸/滚动条/Switch/滑动条/小标题等变量的滑条实时调节与预览
+- `demo/controls.html`：按钮、Toast、Tooltip、Switch、滑动条、链接复制、加载条、加载动画和滚动区域
+- `demo/overlays.html`：各类弹窗、Lightbox 和进度面板
 
 直接运行：
 

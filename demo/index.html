@@ -3,582 +3,149 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo</title>
+    <title>web-base demo · 外观与变量</title>
     <link rel="stylesheet" href="../dist/style.css" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-      }
-      body {
-        background: var(--wb-bg);
-        color: var(--wb-text);
-        font-family:
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          "PingFang SC",
-          "Microsoft YaHei",
-          sans-serif;
-        font-size: 14px;
-      }
-
-      /* 顶栏：沿用应用现有样式 */
-      #topbar {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: var(--wb-surface-raised);
-        border-bottom: 1px solid var(--wb-bord);
-      }
-      .topbar-inner {
-        height: var(--topbar-h);
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        overflow-x: auto;
-      }
-      .topbar-inner h1 {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-      .topbar-spacer {
-        flex: 1;
-        min-width: 8px;
-      }
-      .topbar-meta {
-        color: var(--wb-sub);
-        font-size: 12px;
-        white-space: nowrap;
-      }
-      .topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: 2px;
-      }
-      .topbar-sep {
-        width: 1px;
-        height: 18px;
-        margin: 0 4px;
-        background: var(--wb-bord);
-        flex-shrink: 0;
-      }
-      .color-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        display: block;
-        box-shadow: 0 0 0 1px var(--wb-bord-strong);
-      }
-      .color-default {
-        background: #8a8a8a;
-      }
-      .color-pink {
-        background: #fb7299;
-      }
-      .color-miku {
-        background: #39c5bb;
-      }
-
-      /* 页面内容 */
-      #page-scroll {
-        padding: 24px 0;
-      }
-      .page {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      .page-title {
-        margin: 0 0 4px;
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .page-desc {
-        margin: 0 0 24px;
-        font-size: 12px;
-        color: var(--wb-sub);
-      }
-      .page-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-        gap: 24px 32px;
-      }
-      .demo-section {
-        min-width: 0;
-        scroll-margin-top: 72px;
-      }
-      .demo-section.wide {
-        grid-column: 1 / -1;
-      }
-      .demo-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-      }
-      .demo-hint {
-        margin-top: 8px;
-        font-size: 12px;
-        line-height: 1.6;
-        color: var(--wb-sub);
-      }
-      .demo-tip {
-        padding: 6px 10px;
-        border: 1px solid var(--wb-bord);
-        border-radius: var(--radius-control);
-        background: var(--wb-surface-alt);
-        font-size: 13px;
-        cursor: default;
-      }
-      .demo-switch {
-        display: inline-flex;
-        align-items: center;
-        cursor: pointer;
-      }
-      .demo-scroll-box {
-        flex: 1;
-        min-width: 200px;
-        height: 88px;
-        border: 1px solid var(--wb-bord);
-        border-radius: var(--radius-control);
-        background: var(--wb-input);
-      }
-      .demo-scroll-inner {
-        padding: 8px 10px;
-        font-size: 12px;
-        line-height: 1.8;
-        color: var(--wb-sub);
-      }
-      .demo-slider-wrap {
-        max-width: 280px;
-        padding: 2px 0;
-      }
-      .setting-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 6px 10px;
-        margin: 0 -10px;
-        border-radius: var(--radius-control);
-        transition: background-color 0.15s ease;
-      }
-      .setting-row:hover {
-        background: var(--wb-active);
-      }
-      .setting-label {
-        font-size: 14px;
-      }
-      .setting-desc {
-        font-size: 11px;
-        color: var(--wb-sub);
-        margin-top: 2px;
-      }
-      .swatch-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: 8px;
-      }
-      .swatch {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 8px;
-        border: 1px solid var(--wb-bord);
-        border-radius: var(--radius-control);
-        background: var(--wb-bg);
-        color: var(--wb-sub);
-        font-size: 12px;
-      }
-      .swatch-dot {
-        width: 18px;
-        height: 18px;
-        border: 1px solid var(--wb-bord-strong);
-        border-radius: 4px;
-        flex-shrink: 0;
-      }
-      .demo-inline {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .demo-spin-line {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--wb-sub);
-        font-size: 12px;
-      }
-    </style>
+    <link rel="stylesheet" href="./demo.css" />
   </head>
-  <body class="app-shell">
-    <header id="topbar">
-      <div class="topbar-inner">
-        <h1>web-base</h1>
-        <span class="topbar-spacer"></span>
-        <div class="topbar-actions">
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-mode="auto"
-            aria-label="跟随系统"
-            title="跟随系统"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-            </svg>
-          </button>
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-mode="dark"
-            aria-label="深色"
-            title="深色"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            </svg>
-          </button>
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-mode="light"
-            aria-label="浅色"
-            title="浅色"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-              />
-            </svg>
-          </button>
-          <span class="topbar-sep"></span>
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-color="default"
-            aria-label="默认主题"
-            title="默认"
-          >
-            <span class="color-dot color-default"></span>
-          </button>
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-color="pink"
-            aria-label="粉色主题"
-            title="粉色"
-          >
-            <span class="color-dot color-pink"></span>
-          </button>
-          <button
-            class="wb-icon-btn"
-            type="button"
-            data-theme-color="miku"
-            aria-label="葱绿主题"
-            title="葱绿"
-          >
-            <span class="color-dot color-miku"></span>
-          </button>
-        </div>
-      </div>
-    </header>
+  <body class="app-shell" data-page="appearance">
+    <header id="topbar"></header>
 
     <main id="page-scroll">
       <div class="page">
-        <h2 class="page-title">组件演示</h2>
+        <h2 class="page-title">外观与变量</h2>
         <p class="page-desc">
-          用于检查 web-base 的主题、消息提示、弹窗与基础交互样式。
+          调整主题模式与颜色、基础样式开关、圆角、尺寸、滚动条、Switch、滑动条、小标题等变量，实时预览效果。
         </p>
+        <nav id="demo-tabs" class="demo-tabs"></nav>
 
         <div class="page-grid">
-          <section class="demo-section wide" id="buttons">
+          <section class="demo-section wide" id="style">
             <div class="wb-section-title" style="margin-bottom: 10px">
               <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">按钮</h3>
+              <h3 class="wb-section-title-label">基础样式开关</h3>
             </div>
-            <div class="demo-row">
-              <span class="topbar-meta">尺寸</span>
-              <button class="wb-btn wb-btn-xs" type="button">小按钮</button>
-              <button class="wb-btn" type="button">普通按钮</button>
-              <button class="wb-btn wb-btn-lg" type="button">大按钮</button>
-              <button class="wb-btn" type="button" disabled>禁用</button>
+            <div id="style-switches"></div>
+            <div class="demo-hint">
+              对应 configure({style})
+              的四个开关；关闭后恢复浏览器原生行为。滚动条开关会影响整个 demo
+              页面。
             </div>
-            <div class="demo-row" style="margin-top: 8px">
-              <span class="topbar-meta">语义</span>
-              <button class="wb-btn" type="button">中性</button>
-              <button class="wb-btn wb-btn-primary" type="button">主要</button>
-              <button class="wb-btn wb-btn-danger" type="button">危险</button>
-              <button class="wb-btn wb-btn-danger-outline" type="button">
-                危险描边
-              </button>
-              <button class="wb-btn wb-btn-ghost" type="button">幽灵</button>
-              <button class="wb-btn wb-btn-ghost is-active" type="button">
-                幽灵激活
-              </button>
-              <button
-                class="wb-icon-btn"
-                type="button"
-                aria-label="图标按钮"
-                title="图标按钮"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  aria-hidden="true"
+          </section>
+
+          <section class="demo-section" id="radius">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">圆角</h3>
+            </div>
+            <div id="adjust-radius" class="adjuster-grid"></div>
+          </section>
+
+          <section class="demo-section" id="controls">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">控件尺寸</h3>
+            </div>
+            <div id="adjust-controls" class="adjuster-grid"></div>
+          </section>
+
+          <section class="demo-section" id="scrollbar-vars">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">滚动条</h3>
+            </div>
+            <div id="adjust-scrollbar" class="adjuster-grid"></div>
+          </section>
+
+          <section class="demo-section" id="widget-vars">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">Switch 与滑动条</h3>
+            </div>
+            <div id="adjust-widgets" class="adjuster-grid"></div>
+          </section>
+
+          <section class="demo-section" id="section-vars">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">小标题</h3>
+            </div>
+            <div id="adjust-section" class="adjuster-grid"></div>
+          </section>
+
+          <section class="demo-section wide" id="preview">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">实时预览</h3>
+            </div>
+            <div class="preview-card">
+              <div class="demo-row">
+                <button class="wb-btn wb-btn-xs" type="button">小按钮</button>
+                <button class="wb-btn" type="button">普通按钮</button>
+                <button class="wb-btn wb-btn-lg" type="button">大按钮</button>
+                <button class="wb-btn wb-btn-primary" type="button">
+                  主要
+                </button>
+                <button class="wb-btn wb-btn-danger-outline" type="button">
+                  危险描边
+                </button>
+                <button
+                  class="wb-icon-btn"
+                  type="button"
+                  aria-label="图标按钮"
+                  title="图标按钮"
                 >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </button>
-            </div>
-          </section>
-
-          <section class="demo-section wide" id="toast">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">Toast</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-info">信息</button>
-              <button class="wb-btn" type="button" id="btn-success">
-                成功
-              </button>
-              <button class="wb-btn" type="button" id="btn-warn">警告</button>
-              <button class="wb-btn" type="button" id="btn-error">错误</button>
-              <button class="wb-btn" type="button" id="btn-loading">
-                加载并完成
-              </button>
-              <button class="wb-btn" type="button" id="btn-merge">
-                合并 Toast
-              </button>
-              <button class="wb-btn" type="button" id="btn-many">
-                连续 7 条
-              </button>
-            </div>
-            <div class="demo-hint">
-              加载 Toast 会在 1 秒后调用 done() 变为成功状态；默认最多同时保留
-              100 条，超出上限的旧 Toast 会被关闭。
-            </div>
-          </section>
-
-          <section class="demo-section wide" id="modal">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">弹窗与预览</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-modal">
-                普通弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-modal-divided">
-                带分隔线弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-confirm">
-                确认弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-external">
-                外部链接弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-licenses">
-                第三方许可弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-lightbox">
-                图片预览
-              </button>
-            </div>
-          </section>
-
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">Tooltip 与 Switch</h3>
-            </div>
-            <div class="demo-row">
-              <span
-                class="demo-tip"
-                data-tip="这是通过 data-tip 提供的悬浮提示"
-              >
-                悬浮查看提示
-              </span>
-              <label class="demo-switch">
-                <span id="switch-container"></span>
-              </label>
-              <span id="switch-state" class="topbar-meta">开关状态：开</span>
-            </div>
-            <div class="demo-hint">
-              开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
-            </div>
-          </section>
-
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">滑动条</h3>
-            </div>
-            <div class="demo-slider-wrap">
-              <div id="slider-container"></div>
-            </div>
-            <div class="demo-hint" style="margin-top: 4px">
-              默认样式：<span id="slider-value">35</span>
-            </div>
-            <div class="demo-slider-wrap" style="margin-top: 12px">
-              <div id="slider-custom-container"></div>
-            </div>
-            <div class="demo-hint" style="margin-top: 4px">
-              自定义轨道/滑块：<span id="slider-custom-value">60</span>
-            </div>
-          </section>
-
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">链接与加载</h3>
-            </div>
-            <div class="demo-row">
-              <button
-                class="wb-btn"
-                type="button"
-                id="btn-copy"
-                data-url="https://github.com/Vanadiry/web-base"
-              >
-                复制链接
-              </button>
-              <button class="wb-btn" type="button" id="btn-loading-bar">
-                触发加载条
-              </button>
-              <span class="demo-spin-line"
-                ><span class="spin"></span>加载中示例</span
-              >
-            </div>
-            <div class="demo-hint">
-              copyButton() 会在按钮文字上短暂显示复制结果；加载条延迟 200ms
-              显示。
-            </div>
-          </section>
-
-          <section class="demo-section wide" id="scrollbar">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">滚动区域</h3>
-            </div>
-            <div class="demo-row" style="align-items: stretch">
-              <div class="demo-scroll-box scroll-area-frame">
-                <div class="scroll-area scroll-area-thin demo-scroll-inner">
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-thin
-                  </div>
-                  细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
-                </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
               </div>
-              <div class="demo-scroll-box scroll-area-frame">
-                <div class="scroll-area scroll-area-hidden demo-scroll-inner">
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-hidden
-                  </div>
-                  隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+              <div class="demo-row" style="margin-top: 12px">
+                <label class="demo-switch">
+                  <span id="preview-switch-container"></span>
+                </label>
+                <div class="demo-slider-wrap" style="flex: 1">
+                  <div id="preview-slider-container"></div>
                 </div>
               </div>
               <div
-                class="demo-scroll-box scroll-area-frame"
-                style="height: auto"
+                class="demo-row"
+                style="margin-top: 16px; align-items: stretch"
               >
-                <div
-                  class="scroll-area scroll-area-x scroll-area-thin demo-scroll-inner"
-                >
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-x
+                <div class="preview-scroll scroll-area-frame">
+                  <div class="scroll-area scroll-area-thin demo-scroll-inner">
+                    滚动区域预览<br />
+                    第二行内容<br />
+                    第三行内容<br />
+                    第四行内容<br />
+                    第五行内容<br />
+                    第六行内容
                   </div>
-                  <div style="white-space: nowrap">
-                    横向滚动内容示例 · 第一项 · 第二项 · 第三项 · 第四项 ·
-                    第五项 · 第六项
+                </div>
+                <div class="preview-panel">
+                  <div class="wb-section-title" style="margin-bottom: 8px">
+                    <span class="wb-section-bar" aria-hidden="true"></span>
+                    <h3 class="wb-section-title-label">小标题预览</h3>
+                  </div>
+                  <div class="demo-hint" style="margin-top: 0">
+                    卡片圆角使用 --radius-card，控件圆角使用 --radius-control。
                   </div>
                 </div>
               </div>
             </div>
-            <div class="demo-hint">
-              .scroll-area 负责独立滚动与滚动穿透隔离，滚动条样式可用变量
-              --wb-scrollbar-* 调整。
-            </div>
-          </section>
-
-          <section class="demo-section" id="progress">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">进度面板</h3>
-            </div>
-            <div class="demo-row">
-              <button
-                class="wb-btn wb-btn-primary"
-                type="button"
-                id="btn-progress-exclusive"
-              >
-                独占进度面板
+            <div class="demo-row" style="margin-top: 12px">
+              <button class="wb-btn" type="button" id="btn-modal-preview">
+                打开弹窗预览
               </button>
-              <button class="wb-btn" type="button" id="btn-progress-topbar">
-                半独占进度面板（顶栏可操作）
+              <button class="wb-btn" type="button" id="btn-reset-vars">
+                重置所有变量与开关
               </button>
-            </div>
-            <div class="demo-hint">
-              半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
-            </div>
-          </section>
-
-          <section class="demo-section" id="styles">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">基础样式</h3>
-            </div>
-            <div class="setting-row">
-              <div style="flex: 1; min-width: 0">
-                <div class="setting-label">全局选中与光标规则</div>
-                <div id="style-state" class="setting-desc">
-                  当前全局禁止选中与光标：开
-                </div>
-              </div>
-              <label class="demo-switch">
-                <span id="style-switch-container"></span>
-              </label>
-            </div>
-            <div class="demo-hint select-text">
-              这段文字带 .select-text，无论如何都可以选中。
             </div>
           </section>
 
@@ -587,131 +154,7 @@
               <span class="wb-section-bar" aria-hidden="true"></span>
               <h3 class="wb-section-title-label">主题变量</h3>
             </div>
-            <div class="swatch-grid">
-              <div class="swatch">
-                <span class="swatch-dot" style="background: var(--wb-bg)"></span
-                >--wb-bg
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-surface)"
-                ></span
-                >--wb-surface
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-surface-alt)"
-                ></span
-                >--wb-surface-alt
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-surface-raised)"
-                ></span
-                >--wb-surface-raised
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-input)"
-                ></span
-                >--wb-input
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-active)"
-                ></span
-                >--wb-active
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-text)"
-                ></span
-                >--wb-text
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-sub)"
-                ></span
-                >--wb-sub
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-primary)"
-                ></span
-                >--wb-primary
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-primary-solid)"
-                ></span
-                >--wb-primary-solid
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-success)"
-                ></span
-                >--wb-success
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-warning)"
-                ></span
-                >--wb-warning
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-danger)"
-                ></span
-                >--wb-danger
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-toast-progress)"
-                ></span
-                >--wb-toast-progress
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-toast-success)"
-                ></span
-                >--wb-toast-success
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-toast-warning)"
-                ></span
-                >--wb-toast-warning
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-toast-error)"
-                ></span
-                >--wb-toast-error
-              </div>
-              <div class="swatch">
-                <span
-                  class="swatch-dot"
-                  style="background: var(--wb-bord)"
-                ></span
-                >--wb-bord
-              </div>
-            </div>
+            <div id="swatch-grid" class="swatch-grid"></div>
             <div class="demo-hint">
               切换顶栏的深浅色和主题色可查看变量联动效果。
             </div>
@@ -721,285 +164,337 @@
     </main>
 
     <script type="module">
-      import * as wb from "../dist/index.js";
+      import { wb } from "./demo.js";
 
-      const messages = {
-        "common.cancel": "取消",
-        "common.close": "关闭",
-        "common.confirm": "确认",
-        "common.copied": "已复制",
-        "common.copy": "复制",
-        "common.copyFailed": "复制失败",
-        "common.error": "错误",
-        "common.info": "信息",
-        "common.loading": "加载中…",
-        "common.open": "打开",
-        "common.success": "成功",
-        "common.warning": "警告",
-        "links.author": "作者：{author}",
-        "links.hint": "即将打开外部链接",
-        "links.imagePreview": "图片预览",
-        "links.licenseLoadFailed": "许可信息加载失败",
-        "links.licensesSubtitle": "第三方许可",
-        "links.noLicenses": "暂无许可信息",
-        "links.title": "外部链接",
-        "nav.expandHeader": "展开顶栏",
-        "settings.thirdPartyLicenses": "第三方许可"
+      const styleConfig = {
+        disableSelection: true,
+        customCursor: true,
+        customScrollbar: true,
+        disableImageDrag: true
       };
-
-      wb.configure({
-        locale: "zh-CN",
-        assetsBase: ".",
-        icons: { close: "close.svg" },
-        t(key, params) {
-          let text = messages[key] || key;
-          if (params) {
-            text = text.replace(/\{(\w+)\}/g, (match, name) =>
-              Object.prototype.hasOwnProperty.call(params, name)
-                ? String(params[name])
-                : match
-            );
-          }
-          return text;
+      const styleDefs = [
+        {
+          key: "disableSelection",
+          id: "style-selection",
+          label: "全局禁止文本选中",
+          desc: "通过 .select-text 开白名单"
+        },
+        {
+          key: "customCursor",
+          id: "style-cursor",
+          label: "自定义光标规则",
+          desc: "输入框文本光标、正文默认光标"
+        },
+        {
+          key: "customScrollbar",
+          id: "style-scrollbar",
+          label: "全局细滚动条",
+          desc: "关闭后使用浏览器原生滚动条"
+        },
+        {
+          key: "disableImageDrag",
+          id: "style-image",
+          label: "禁止图片拖拽与选中",
+          desc: "关闭后允许默认图片拖拽"
         }
-      });
-      wb.initTheme();
-      wb.initLoadBar();
-
-      function syncThemeButtons() {
-        const mode = wb.getThemePreference();
-        const color = wb.getThemeColorPreference();
-        document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-          btn.setAttribute(
-            "aria-pressed",
-            String(btn.getAttribute("data-theme-mode") === mode)
-          );
+      ];
+      const styleInputs = [];
+      const styleContainer = document.getElementById("style-switches");
+      styleDefs.forEach(function (def) {
+        const row = document.createElement("div");
+        row.className = "setting-row";
+        row.innerHTML =
+          '<div style="flex: 1; min-width: 0">' +
+          '<div class="setting-label">' +
+          def.label +
+          "</div>" +
+          '<div class="setting-desc">' +
+          def.desc +
+          "</div>" +
+          "</div>" +
+          '<label class="demo-switch">' +
+          wb.switchHtml(def.id, true, { ariaLabel: def.label }) +
+          "</label>";
+        styleContainer.appendChild(row);
+        const input = row.querySelector("input");
+        input.addEventListener("change", function () {
+          styleConfig[def.key] = input.checked;
+          wb.applyStyleConfig(styleConfig);
         });
-        document.querySelectorAll("[data-theme-color]").forEach((btn) => {
-          btn.setAttribute(
-            "aria-pressed",
-            String(btn.getAttribute("data-theme-color") === color)
-          );
+        styleInputs.push({ def, input });
+      });
+
+      const adjusterStates = [];
+      let adjusterSeq = 0;
+      function buildAdjusters(containerId, defs) {
+        const container = document.getElementById(containerId);
+        defs.forEach(function (def) {
+          const row = document.createElement("div");
+          row.className = "adjuster";
+          const head = document.createElement("div");
+          head.className = "adjuster-head";
+          head.innerHTML =
+            '<span class="adjuster-label">' +
+            def.label +
+            '</span><span class="adjuster-value"></span>';
+          const sliderHost = document.createElement("div");
+          row.appendChild(head);
+          row.appendChild(sliderHost);
+          container.appendChild(row);
+
+          const id = "adj-" + ++adjusterSeq;
+          sliderHost.innerHTML = wb.sliderHtml(id, def.value, {
+            min: def.min,
+            max: def.max,
+            step: def.step || 1,
+            ariaLabel: def.label
+          });
+          const input = sliderHost.querySelector("input");
+          const valueEl = head.querySelector(".adjuster-value");
+          const unit = def.unit || "px";
+          function show(value) {
+            valueEl.textContent = value + unit;
+          }
+          show(def.value);
+          wb.bindSlider(input, function (value) {
+            document.documentElement.style.setProperty(def.key, value + unit);
+            show(value);
+          });
+          adjusterStates.push({ def, input, show });
         });
       }
-      document.querySelectorAll("[data-theme-mode]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          wb.setThemePreference(btn.getAttribute("data-theme-mode"));
-          syncThemeButtons();
-        });
-      });
-      document.querySelectorAll("[data-theme-color]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          wb.setThemeColorPreference(btn.getAttribute("data-theme-color"));
-          syncThemeButtons();
-        });
-      });
-      syncThemeButtons();
 
-      document.getElementById("btn-info").onclick = () =>
-        wb.showInfo("这是一条信息提示");
-      document.getElementById("btn-success").onclick = () =>
-        wb.showSuccess("操作已完成");
-      document.getElementById("btn-warn").onclick = () =>
-        wb.showWarn("请注意当前状态");
-      document.getElementById("btn-error").onclick = () =>
-        wb.showError("发生了一个错误");
-      document.getElementById("btn-loading").onclick = () => {
-        const loading = wb.showLoading("演示任务", "正在处理…");
-        setTimeout(() => loading.done("处理完成", "success", 4), 1000);
-      };
-      document.getElementById("btn-merge").onclick = () => {
-        wb.createToast({
-          title: "合并 Toast",
-          body: "重复点击会自动合并计数",
-          titleClass: "bg-toast-progress",
-          bodyClass: "bg-toast-progress/80",
-          replace: false,
-          merge: true,
-          duration: 5
-        });
-      };
-      document.getElementById("btn-many").onclick = () => {
-        for (let i = 1; i <= 7; i++) {
-          wb.showInfo("连续消息 " + i);
+      buildAdjusters("adjust-radius", [
+        {
+          key: "--radius-card",
+          label: "卡片 / 弹窗圆角",
+          min: 0,
+          max: 24,
+          value: 12
+        },
+        {
+          key: "--radius-control",
+          label: "控件 / 按钮圆角",
+          min: 0,
+          max: 16,
+          value: 8
+        },
+        {
+          key: "--radius-chip",
+          label: "徽章 / 标题条圆角",
+          min: 0,
+          max: 12,
+          value: 6
         }
-      };
+      ]);
+      buildAdjusters("adjust-controls", [
+        {
+          key: "--wb-control-height-xs",
+          label: "小按钮高度",
+          min: 20,
+          max: 40,
+          value: 24
+        },
+        {
+          key: "--wb-control-height",
+          label: "默认按钮高度",
+          min: 24,
+          max: 52,
+          value: 32
+        },
+        {
+          key: "--wb-control-height-lg",
+          label: "大按钮高度",
+          min: 32,
+          max: 64,
+          value: 40
+        },
+        {
+          key: "--wb-control-padding-x-xs",
+          label: "小按钮内边距",
+          min: 2,
+          max: 16,
+          value: 8
+        },
+        {
+          key: "--wb-control-padding-x",
+          label: "默认按钮内边距",
+          min: 4,
+          max: 24,
+          value: 10
+        },
+        {
+          key: "--wb-control-padding-x-lg",
+          label: "大按钮内边距",
+          min: 8,
+          max: 36,
+          value: 20
+        },
+        {
+          key: "--wb-icon-button-size",
+          label: "图标按钮尺寸",
+          min: 24,
+          max: 48,
+          value: 32
+        }
+      ]);
+      buildAdjusters("adjust-scrollbar", [
+        {
+          key: "--wb-scrollbar-size",
+          label: "滚动条宽度",
+          min: 2,
+          max: 12,
+          value: 4
+        },
+        {
+          key: "--wb-scrollbar-radius",
+          label: "滚动条圆角",
+          min: 0,
+          max: 8,
+          value: 2
+        }
+      ]);
+      buildAdjusters("adjust-widgets", [
+        {
+          key: "--wb-switch-radius",
+          label: "Switch 轨道圆角",
+          min: 0,
+          max: 20,
+          value: 20
+        },
+        {
+          key: "--wb-switch-thumb-radius",
+          label: "Switch 滑块圆角",
+          min: 0,
+          max: 16,
+          value: 16
+        },
+        {
+          key: "--wb-slider-track-height",
+          label: "滑动条轨道高度",
+          min: 2,
+          max: 12,
+          value: 4
+        },
+        {
+          key: "--wb-slider-thumb-size",
+          label: "滑动条滑块尺寸",
+          min: 8,
+          max: 28,
+          value: 14
+        },
+        {
+          key: "--wb-slider-thumb-radius",
+          label: "滑动条滑块圆角",
+          min: 0,
+          max: 20,
+          value: 14
+        }
+      ]);
+      buildAdjusters("adjust-section", [
+        {
+          key: "--wb-section-bar-width",
+          label: "标题竖条宽度",
+          min: 1,
+          max: 10,
+          value: 3
+        },
+        {
+          key: "--wb-section-bar-height",
+          label: "标题竖条高度",
+          min: 10,
+          max: 32,
+          value: 18
+        },
+        {
+          key: "--wb-section-title-size",
+          label: "标题字号",
+          min: 10,
+          max: 24,
+          value: 14
+        },
+        {
+          key: "--wb-section-title-gap",
+          label: "标题间距",
+          min: 0,
+          max: 20,
+          value: 8
+        }
+      ]);
 
-      document.getElementById("btn-modal").onclick = () => {
+      const previewSwitch = document.getElementById("preview-switch-container");
+      previewSwitch.innerHTML = wb.switchHtml("preview-switch", true, {
+        ariaLabel: "预览开关"
+      });
+      const previewSliderHost = document.getElementById(
+        "preview-slider-container"
+      );
+      previewSliderHost.innerHTML = wb.sliderHtml("preview-slider", 60, {
+        min: 0,
+        max: 100,
+        step: 1,
+        ariaLabel: "预览滑动条"
+      });
+      wb.bindSlider(document.getElementById("preview-slider"));
+
+      document.getElementById("btn-modal-preview").onclick = () => {
         wb.createModal({
-          title: "演示弹窗",
-          body: '<p class="wb-modal-message">这是通过 createModal 创建的标准弹窗，支持 Esc、点击遮罩或右上角叉号关闭。</p>'
-        });
-      };
-      document.getElementById("btn-modal-divided").onclick = () => {
-        wb.createModal({
-          title: "带分隔线弹窗",
-          subtitle: "标题栏与底部操作区均显示分隔线",
-          headerDivider: true,
-          footerDivider: true,
+          title: "变量预览弹窗",
+          subtitle: "调整圆角与控件高度变量后查看效果",
           body:
-            '<p class="wb-modal-message">第一段内容。</p>' +
+            '<p class="wb-modal-message">弹窗圆角由 --radius-card 控制，按钮高度由 --wb-control-height 控制。</p>' +
             wb.modalDivider() +
-            '<p class="wb-modal-message">第二段内容，也可以按需继续插入更多分隔线。</p>',
+            '<p class="wb-modal-message">分隔线也可以作为独立元素组合进来。</p>',
           footer:
             '<button type="button" class="wb-btn flex-1" data-modal-close>关闭</button>' +
             '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-close>完成</button>'
         });
       };
-      document.getElementById("btn-confirm").onclick = () =>
-        wb.confirmDialog(
-          "确认执行这个演示操作吗？",
-          () => wb.showSuccess("已确认"),
-          { title: "确认操作" }
-        );
-      document.getElementById("btn-external").onclick = () =>
-        wb.openExternalUrl("https://github.com/Vanadiry/web-base");
-      document.getElementById("btn-licenses").onclick = () => {
-        wb.openLicensesModal();
-      };
-      document.getElementById("btn-copy").onclick = function () {
-        wb.copyButton(this);
-      };
-      document.getElementById("btn-loading-bar").onclick = () => {
-        wb.beginLoading();
-        setTimeout(() => wb.endLoading(), 1500);
-      };
-      document.getElementById("btn-lightbox").onclick = () =>
-        wb.showLightbox(
-          "data:image/svg+xml," +
-            encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">' +
-                '<rect width="480" height="280" fill="#2a2a2a"/>' +
-                '<text x="240" y="145" font-size="24" text-anchor="middle" fill="#d4d4d4">web-base Lightbox</text>' +
-                "</svg>"
-            )
-        );
 
-      document.querySelectorAll("[data-tip]").forEach(function (el) {
-        el.addEventListener("mouseenter", (e) =>
-          wb.showTooltip(e, el.getAttribute("data-tip"))
-        );
-        el.addEventListener("mouseleave", wb.hideTooltip);
-      });
-
-      const switchContainer = document.getElementById("switch-container");
-      switchContainer.innerHTML = wb.switchHtml("demo-switch", true, {
-        radius: "0.5rem",
-        thumbRadius: "0.35rem",
-        ariaLabel: "演示开关"
-      });
-      document
-        .getElementById("demo-switch")
-        .addEventListener("change", function (e) {
-          document.getElementById("switch-state").textContent =
-            "开关状态：" + (e.currentTarget.checked ? "开" : "关");
+      document.getElementById("btn-reset-vars").onclick = () => {
+        adjusterStates.forEach(function (state) {
+          document.documentElement.style.removeProperty(state.def.key);
+          state.input.value = String(state.def.value);
+          wb.syncSlider(state.input);
+          state.show(state.def.value);
         });
-
-      const sliderContainer = document.getElementById("slider-container");
-      sliderContainer.innerHTML = wb.sliderHtml("demo-slider", 35, {
-        min: 0,
-        max: 100,
-        step: 1,
-        ariaLabel: "演示滑动条"
-      });
-      wb.bindSlider(document.getElementById("demo-slider"), function (value) {
-        document.getElementById("slider-value").textContent = String(value);
-      });
-
-      const sliderCustomContainer = document.getElementById(
-        "slider-custom-container"
-      );
-      sliderCustomContainer.innerHTML = wb.sliderHtml(
-        "demo-slider-custom",
-        60,
-        {
-          min: 0,
-          max: 100,
-          step: 5,
-          ariaLabel: "自定义样式滑动条",
-          trackHeight: "6px",
-          thumbSize: "18px",
-          thumbRadius: "6px"
-        }
-      );
-      wb.bindSlider(
-        document.getElementById("demo-slider-custom"),
-        function (value) {
-          document.getElementById("slider-custom-value").textContent =
-            String(value);
-        }
-      );
-
-      let demoProgress = null;
-      let demoTimer = 0;
-      function startProgress(mode) {
-        clearInterval(demoTimer);
-        if (demoProgress && !demoProgress.closed()) demoProgress.close();
-        let percent = 0;
-        let stage = 0;
-        const handle = wb.createProgressPanel({
-          title: mode === "topbar" ? "半独占进度面板" : "独占进度面板",
-          mode,
-          status: "准备中…",
-          detail: "",
-          cancel: () => {
-            if (handle.closed()) return;
-            clearInterval(demoTimer);
-            handle.setStatus("正在终止…");
-            handle.setTone("warning");
-            setTimeout(() => {
-              if (!handle.closed()) handle.close();
-            }, 500);
-          },
-          cancelText: "中止任务"
+        styleInputs.forEach(function (item) {
+          item.input.checked = true;
+          styleConfig[item.def.key] = true;
         });
-        demoProgress = handle;
-        demoTimer = setInterval(function () {
-          if (handle.closed()) {
-            clearInterval(demoTimer);
-            return;
-          }
-          percent = Math.min(100, percent + 10);
-          stage++;
-          handle.setStatus("演示任务进行中");
-          handle.setProgress(percent, "阶段 " + stage + " · " + percent + "%");
-          if (percent >= 100) {
-            clearInterval(demoTimer);
-            handle.setStatus("完成");
-            handle.setTone("success");
-            handle.setDetail("");
-            setTimeout(() => {
-              if (!handle.closed()) handle.close();
-            }, 800);
-          }
-        }, 300);
-      }
-      document.getElementById("btn-progress-exclusive").onclick = () =>
-        startProgress("exclusive");
-      document.getElementById("btn-progress-topbar").onclick = () =>
-        startProgress("topbar");
+        wb.applyStyleConfig(styleConfig);
+      };
 
-      let styleEnabled = true;
-      const baseStyle = { ...wb.getConfig().style };
-      const styleState = document.getElementById("style-state");
-      const styleSwitchContainer = document.getElementById(
-        "style-switch-container"
-      );
-      styleSwitchContainer.innerHTML = wb.switchHtml("style-switch", true, {
-        ariaLabel: "全局禁用选中与光标规则"
-      });
-      document
-        .getElementById("style-switch")
-        .addEventListener("change", function (e) {
-          styleEnabled = e.currentTarget.checked;
-          wb.applyStyleConfig({
-            ...baseStyle,
-            disableSelection: styleEnabled,
-            customCursor: styleEnabled
-          });
-          styleState.textContent =
-            "当前全局禁止选中与光标：" + (styleEnabled ? "开" : "关");
-        });
+      const swatchVars = [
+        "--wb-bg",
+        "--wb-surface",
+        "--wb-surface-alt",
+        "--wb-surface-raised",
+        "--wb-input",
+        "--wb-active",
+        "--wb-text",
+        "--wb-sub",
+        "--wb-primary",
+        "--wb-primary-solid",
+        "--wb-success",
+        "--wb-warning",
+        "--wb-danger",
+        "--wb-toast-progress",
+        "--wb-toast-success",
+        "--wb-toast-warning",
+        "--wb-toast-error",
+        "--wb-bord"
+      ];
+      document.getElementById("swatch-grid").innerHTML = swatchVars
+        .map(
+          (name) =>
+            '<div class="swatch"><span class="swatch-dot" style="background: var(' +
+            name +
+            ')"></span>' +
+            name +
+            "</div>"
+        )
+        .join("");
     </script>
   </body>
 </html>
