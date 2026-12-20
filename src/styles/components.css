@@ -150,13 +150,13 @@
 .wb-btn-primary {
   border-color: transparent;
   background: var(--wb-primary-solid);
-  color: #fff;
+  color: var(--wb-primary-contrast, #fff);
   font-weight: 600;
 }
 
 .wb-btn-primary:hover:not(:disabled) {
   background: var(--wb-primary-solid);
-  color: #fff;
+  color: var(--wb-primary-contrast, #fff);
   opacity: 0.9;
 }
 

@@ -20,7 +20,8 @@
   --wb-border-control: var(--wb-bord-strong);
   --wb-control-bg: rgba(255, 255, 255, 0.08);
   --wb-primary: #d4d4d4;
-  --wb-primary-solid: #525252;
+  --wb-primary-solid: #d4d4d4;
+  --wb-primary-contrast: #1c1c1c;
   --wb-primary-bg: #2e2e2e;
   --wb-primary-glow: rgba(255, 255, 255, 0.18);
   --wb-success: #68a868;
@@ -75,8 +76,9 @@ html.light {
   --wb-border-floating: var(--wb-bord-mid);
   --wb-border-control: var(--wb-bord-strong);
   --wb-control-bg: rgba(0, 0, 0, 0.06);
-  --wb-primary: #262626;
-  --wb-primary-solid: #262626;
+  --wb-primary: #404040;
+  --wb-primary-solid: #4f4f4f;
+  --wb-primary-contrast: #ffffff;
   --wb-primary-bg: #e5e5e5;
   --wb-primary-glow: rgba(0, 0, 0, 0.15);
   --wb-success: #4a9a4a;
@@ -112,7 +114,8 @@ html.light {
   --wb-bord-strong: rgba(255, 228, 236, 0.16);
   --wb-bord-xstrong: rgba(255, 228, 236, 0.4);
   --wb-primary: #fb7299;
-  --wb-primary-solid: #fb7299;
+  --wb-primary-solid: #c43b6a;
+  --wb-primary-contrast: #ffffff;
   --wb-primary-bg: #3f3037;
   --wb-primary-glow: rgba(251, 114, 153, 0.42);
   --wb-danger: #d13b63;
@@ -133,6 +136,7 @@ html.light[data-theme-color="pink"] {
   --wb-bord-xstrong: rgba(120, 40, 65, 0.3);
   --wb-primary: #fb7299;
   --wb-primary-solid: #fb7299;
+  --wb-primary-contrast: #ffffff;
   --wb-primary-bg: #fde8ef;
   --wb-primary-glow: rgba(251, 114, 153, 0.3);
   --wb-danger: #d13b63;
@@ -142,7 +146,8 @@ html.light[data-theme-color="pink"] {
 /* 主题色：葱绿（Miku Green） */
 :root[data-theme-color="miku"] {
   --wb-primary: #39c5bb;
-  --wb-primary-solid: #39c5bb;
+  --wb-primary-solid: #19766f;
+  --wb-primary-contrast: #ffffff;
   --wb-primary-bg: #243b3a;
   --wb-primary-glow: rgba(57, 197, 187, 0.4);
   --wb-danger: #cc4b46;
@@ -163,6 +168,7 @@ html.light[data-theme-color="pink"] {
 html.light[data-theme-color="miku"] {
   --wb-primary: #39c5bb;
   --wb-primary-solid: #39c5bb;
+  --wb-primary-contrast: #ffffff;
   --wb-primary-bg: #e3f7f5;
   --wb-primary-glow: rgba(57, 197, 187, 0.3);
   --wb-danger: #cc4b46;
