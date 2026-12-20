@@ -103,7 +103,7 @@ export function createProgressPanel(
     "progress-card" + (options.wide ? " progress-card-wide" : "");
   const cancelText = options.cancelText || t("common.cancel");
   const cancelHtml = options.cancel
-    ? '<button type="button" class="progress-cancel" data-progress-cancel>' +
+    ? '<button type="button" class="wb-btn wb-btn-danger-outline progress-cancel" data-progress-cancel>' +
       escapeHtml(cancelText) +
       "</button>"
     : "";

@@ -43,8 +43,7 @@ export function showLightbox(src: string): void {
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.textContent = t("common.close");
-  closeBtn.className =
-    "h-10 px-4 rounded-control border border-bord bg-surface-alt text-text text-sm cursor-pointer hover:bg-active transition-colors";
+  closeBtn.className = "wb-btn";
   closeBtn.onclick = closeLightbox;
   bar.appendChild(closeBtn);
 

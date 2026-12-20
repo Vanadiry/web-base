@@ -51,25 +51,6 @@
         font-weight: 700;
         white-space: nowrap;
       }
-      .topbar-nav {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        margin-left: 8px;
-      }
-      .topbar-nav a {
-        padding: 6px 12px;
-        border-radius: var(--radius-control);
-        color: var(--wb-text);
-        font-size: 14px;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .topbar-nav a:hover,
-      .topbar-nav a.active {
-        background: var(--wb-active);
-        color: var(--wb-text);
-      }
       .topbar-spacer {
         flex: 1;
         min-width: 8px;
@@ -83,32 +64,6 @@
         display: flex;
         align-items: center;
         gap: 2px;
-      }
-      .topbar-icon {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        border: 0;
-        border-radius: var(--radius-control);
-        background: transparent;
-        color: var(--wb-sub);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        cursor: pointer;
-      }
-      .topbar-icon:hover {
-        background: var(--wb-active);
-        color: var(--wb-text);
-      }
-      .topbar-icon[aria-pressed="true"] {
-        color: var(--wb-primary);
-      }
-      .topbar-icon svg {
-        width: 16px;
-        height: 16px;
-        display: block;
       }
       .topbar-sep {
         width: 1px;
@@ -136,11 +91,12 @@
 
       /* 页面内容 */
       #page-scroll {
-        padding: 24px;
+        padding: 24px 0;
       }
       .page {
         max-width: 1200px;
         margin: 0 auto;
+        padding: 0 24px;
       }
       .page-title {
         margin: 0 0 4px;
@@ -179,29 +135,6 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
-      }
-      .btn {
-        height: 36px;
-        padding: 0 14px;
-        border: 1px solid var(--wb-bord);
-        border-radius: var(--radius-control);
-        background: transparent;
-        color: var(--wb-text);
-        font-size: 13px;
-        cursor: pointer;
-      }
-      .btn:hover {
-        background: var(--wb-active);
-      }
-      .btn-primary {
-        border-color: transparent;
-        background: var(--wb-primary-solid);
-        color: #fff;
-        font-weight: 600;
-      }
-      .btn-primary:hover {
-        background: var(--wb-primary-solid);
-        opacity: 0.9;
       }
       .demo-hint {
         margin-top: 8px;
@@ -261,17 +194,10 @@
     <header id="topbar">
       <div class="topbar-inner">
         <h1>web-base</h1>
-        <nav class="topbar-nav">
-          <a href="#toast" class="active">组件</a>
-          <a href="#styles">基础样式</a>
-          <a href="#scrollbar">滚动条</a>
-          <a href="#progress">进度面板</a>
-        </nav>
         <span class="topbar-spacer"></span>
-        <span id="topbar-clicks" class="topbar-meta">顶栏点击 0 次</span>
         <div class="topbar-actions">
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-mode="auto"
             aria-label="跟随系统"
@@ -291,7 +217,7 @@
             </svg>
           </button>
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-mode="dark"
             aria-label="深色"
@@ -310,7 +236,7 @@
             </svg>
           </button>
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-mode="light"
             aria-label="浅色"
@@ -333,7 +259,7 @@
           </button>
           <span class="topbar-sep"></span>
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-color="default"
             aria-label="默认主题"
@@ -342,7 +268,7 @@
             <span class="color-dot color-default"></span>
           </button>
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-color="pink"
             aria-label="粉色主题"
@@ -351,7 +277,7 @@
             <span class="color-dot color-pink"></span>
           </button>
           <button
-            class="topbar-icon"
+            class="wb-icon-btn"
             type="button"
             data-theme-color="miku"
             aria-label="葱绿主题"
@@ -376,15 +302,19 @@
             <h3>Toast</h3>
           </div>
           <div class="demo-row">
-            <button class="btn" type="button" id="btn-info">信息</button>
-            <button class="btn" type="button" id="btn-success">成功</button>
-            <button class="btn" type="button" id="btn-warn">警告</button>
-            <button class="btn" type="button" id="btn-error">错误</button>
-            <button class="btn" type="button" id="btn-loading">
+            <button class="wb-btn" type="button" id="btn-info">信息</button>
+            <button class="wb-btn" type="button" id="btn-success">成功</button>
+            <button class="wb-btn" type="button" id="btn-warn">警告</button>
+            <button class="wb-btn" type="button" id="btn-error">错误</button>
+            <button class="wb-btn" type="button" id="btn-loading">
               加载并完成
             </button>
-            <button class="btn" type="button" id="btn-merge">合并 Toast</button>
-            <button class="btn" type="button" id="btn-many">连续 7 条</button>
+            <button class="wb-btn" type="button" id="btn-merge">
+              合并 Toast
+            </button>
+            <button class="wb-btn" type="button" id="btn-many">
+              连续 7 条
+            </button>
           </div>
           <div class="demo-hint">
             加载 Toast 会在 1 秒后调用 done() 变为成功状态；默认最多同时保留 100
@@ -398,12 +328,16 @@
             <h3>弹窗与预览</h3>
           </div>
           <div class="demo-row">
-            <button class="btn" type="button" id="btn-modal">普通弹窗</button>
-            <button class="btn" type="button" id="btn-confirm">确认弹窗</button>
-            <button class="btn" type="button" id="btn-external">
+            <button class="wb-btn" type="button" id="btn-modal">
+              普通弹窗
+            </button>
+            <button class="wb-btn" type="button" id="btn-confirm">
+              确认弹窗
+            </button>
+            <button class="wb-btn" type="button" id="btn-external">
               外部链接弹窗
             </button>
-            <button class="btn" type="button" id="btn-lightbox">
+            <button class="wb-btn" type="button" id="btn-lightbox">
               图片预览
             </button>
           </div>
@@ -457,13 +391,13 @@
           </div>
           <div class="demo-row">
             <button
-              class="btn btn-primary"
+              class="wb-btn wb-btn-primary"
               type="button"
               id="btn-progress-exclusive"
             >
               独占进度面板
             </button>
-            <button class="btn" type="button" id="btn-progress-topbar">
+            <button class="wb-btn" type="button" id="btn-progress-topbar">
               半独占进度面板（顶栏可操作）
             </button>
           </div>
@@ -484,9 +418,9 @@
                 当前全局禁止选中：开
               </div>
             </div>
-            <button class="btn" type="button" id="btn-style-toggle">
-              切换
-            </button>
+            <label class="demo-switch">
+              <span id="style-switch-container"></span>
+            </label>
           </div>
           <div class="demo-hint select-text">
             这段文字带 .select-text，无论如何都可以选中。
@@ -571,15 +505,6 @@
       });
       syncThemeButtons();
 
-      let topbarClicks = 0;
-      document.getElementById("topbar").addEventListener("click", function (e) {
-        if (!e.target.closest("[data-theme-mode],[data-theme-color]")) {
-          topbarClicks++;
-          document.getElementById("topbar-clicks").textContent =
-            "顶栏点击 " + topbarClicks + " 次";
-        }
-      });
-
       document.getElementById("btn-info").onclick = () =>
         wb.showInfo("这是一条信息提示");
       document.getElementById("btn-success").onclick = () =>
@@ -613,7 +538,7 @@
         const modal = wb.showModal(
           '<div><div style="font-weight:700;font-size:16px;margin-bottom:8px">演示弹窗</div>' +
             '<div style="font-size:13px;color:var(--wb-sub);margin-bottom:16px">这是通过 showModal 创建的内容，支持 Esc 或点击遮罩关闭。</div>' +
-            '<button type="button" class="btn" data-demo-modal-close>关闭</button></div>'
+            '<button type="button" class="wb-btn" data-demo-modal-close>关闭</button></div>'
         );
         modal.querySelector("[data-demo-modal-close]").onclick = () =>
           wb.closeModal(modal);
@@ -708,17 +633,25 @@
 
       let styleEnabled = true;
       const styleState = document.getElementById("style-state");
-      document.getElementById("btn-style-toggle").onclick = () => {
-        styleEnabled = !styleEnabled;
-        wb.applyStyleConfig({
-          disableSelection: styleEnabled,
-          customCursor: styleEnabled,
-          customScrollbar: styleEnabled,
-          disableImageDrag: styleEnabled
+      const styleSwitchContainer = document.getElementById(
+        "style-switch-container"
+      );
+      styleSwitchContainer.innerHTML = wb.switchHtml("style-switch", true, {
+        ariaLabel: "全局禁用选中与光标规则"
+      });
+      document
+        .getElementById("style-switch")
+        .addEventListener("change", function (e) {
+          styleEnabled = e.currentTarget.checked;
+          wb.applyStyleConfig({
+            disableSelection: styleEnabled,
+            customCursor: styleEnabled,
+            customScrollbar: styleEnabled,
+            disableImageDrag: styleEnabled
+          });
+          styleState.textContent =
+            "当前全局禁止选中：" + (styleEnabled ? "开" : "关");
         });
-        styleState.textContent =
-          "当前全局禁止选中：" + (styleEnabled ? "开" : "关");
-      };
     </script>
   </body>
 </html>

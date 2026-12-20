@@ -35,6 +35,17 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 `.select-text` 是显式白名单；输入框、文本域、下拉框始终允许文本选中。`.thin-scroll` 是显式细滚动条类，始终可用；`.scrollbar-hidden` 可隐藏滚动条但保留滚动能力。两者都可独立于全局滚动条开关使用。
 
+内置弹窗、外部链接弹窗、进度面板、图片预览等操作按钮统一使用 `.wb-btn` 高度；图标按钮使用 `.wb-icon-btn`。可通过变量统一覆盖尺寸：
+
+```css
+:root {
+  --wb-control-height: 2rem;
+  --wb-control-height-sm: 1.75rem;
+  --wb-control-padding-x: 0.625rem;
+  --wb-icon-button-size: 2rem;
+}
+```
+
 滚动条外观可通过 CSS 变量统一覆盖：
 
 ```css
@@ -51,6 +62,12 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 | 类名 | 说明 |
 | --- | --- |
+| `.wb-btn` | 通用操作按钮，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn-primary` | 主要操作按钮，实心强调色 |
+| `.wb-btn-danger` | 危险操作按钮，实心危险色 |
+| `.wb-btn-danger-outline` | 危险操作描边按钮，适合中止、取消任务 |
+| `.wb-btn-sm` | 紧凑按钮，使用 `--wb-control-height-sm`（`1.75rem`） |
+| `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
 | `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
@@ -96,6 +113,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --shadow-overlay
 --wb-scrollbar-size / --wb-scrollbar-radius
 --wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
+--wb-control-height / --wb-control-height-sm / --wb-control-padding-x
+--wb-icon-button-size
 ```
 
 默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。

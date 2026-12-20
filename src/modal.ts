@@ -66,8 +66,8 @@ export function confirmDialog(
     : "";
   const okText = opts.okText || t("common.confirm");
   const okClass = opts.danger
-    ? "bg-danger hover:opacity-90"
-    : "bg-primary-solid hover:opacity-90";
+    ? "wb-btn wb-btn-danger flex-1"
+    : "wb-btn wb-btn-primary flex-1";
   const el = showModal(
     "<div>" +
       title +
@@ -75,10 +75,10 @@ export function confirmDialog(
       escapeHtml(msg) +
       "</p>" +
       '<div class="flex gap-2">' +
-      '<button id="btn-confirm-cancel" type="button" data-autofocus class="flex-1 px-4 py-1.5 rounded-control border border-bord bg-transparent text-sub text-sm cursor-pointer hover:bg-active hover:text-text">' +
+      '<button id="btn-confirm-cancel" type="button" data-autofocus class="wb-btn flex-1">' +
       escapeHtml(t("common.cancel")) +
       "</button>" +
-      '<button id="btn-confirm-exec" type="button" class="flex-1 px-4 py-1.5 rounded-control text-white text-sm font-semibold cursor-pointer border-0 ' +
+      '<button id="btn-confirm-exec" type="button" class="' +
       okClass +
       '">' +
       escapeHtml(okText) +

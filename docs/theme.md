@@ -59,6 +59,7 @@ disposeTheme(); // 移除系统主题监听
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
 - 圆角与阴影：`--radius-card`、`--radius-control`、`--radius-chip`、`--radius-pill`、`--shadow-overlay`
+- 控件尺寸：`--wb-control-height`、`--wb-control-height-sm`、`--wb-control-padding-x`、`--wb-icon-button-size`
 - 响应式断点：`--breakpoint-md: 800px`
 
 `tokens.css` 同时通过 Tailwind `@theme` 将变量映射为 `--color-*`，例如 `--color-bg: var(--wb-bg)`，因此可以使用 `bg-bg`、`bg-surface-alt`、`text-text`、`text-sub`、`border-bord`、`text-primary` 等工具类。

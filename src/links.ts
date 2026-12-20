@@ -83,10 +83,10 @@ export function externalUrlModal(
       '<div class="flex gap-2 mt-3">' +
       '<button type="button" data-url="' +
       urlAttr +
-      '" data-autofocus data-external-copy class="flex-1 px-4 py-1.5 rounded-control border border-bord bg-transparent text-sub text-sm cursor-pointer hover:bg-active hover:text-text">' +
+      '" data-autofocus data-external-copy class="wb-btn flex-1">' +
       escapeHtml(t("common.copy")) +
       "</button>" +
-      '<button type="button" data-external-open class="flex-1 px-4 py-1.5 rounded-control bg-primary-solid text-white text-sm font-semibold cursor-pointer border-0 hover:opacity-90">' +
+      '<button type="button" data-external-open class="wb-btn wb-btn-primary flex-1">' +
       escapeHtml(t("common.open")) +
       "</button>" +
       "</div>" +

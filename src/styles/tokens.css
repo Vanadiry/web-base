@@ -39,6 +39,10 @@
   --wb-scrollbar-track: transparent;
   --wb-scrollbar-thumb: var(--wb-sub-dim);
   --wb-scrollbar-thumb-hover: var(--wb-sub);
+  --wb-control-height: 2rem;
+  --wb-control-height-sm: 1.75rem;
+  --wb-control-padding-x: 0.625rem;
+  --wb-icon-button-size: 2rem;
   color-scheme: dark;
 }
 
