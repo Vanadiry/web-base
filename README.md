@@ -43,8 +43,7 @@ initI18n();
 ## Demo 与测试
 
 ```bash
-pnpm run build
-# 在仓库根目录启动静态服务器后打开 /demo/index.html
+pnpm dev   # 构建并启动 Vite，自动打开 /demo/index.html
 pnpm test
 ```
 

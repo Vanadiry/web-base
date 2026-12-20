@@ -1,0 +1,15 @@
+{
+  "licenses": [
+    {
+      "name": "web-base",
+      "author": "Vanadiry",
+      "license": "AGPL-3.0-only",
+      "source": "https://github.com/Vanadiry/web-base",
+      "subline": "公共前端基础层示例许可条目",
+      "licenseText": ["example"]
+    }
+  ],
+  "texts": {
+    "example": "这是用于演示第三方许可弹窗的示例文本。\n\n实际项目中由各项目自己的 assets/licenses.json 提供真实许可内容。"
+  }
+}

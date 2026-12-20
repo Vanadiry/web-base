@@ -108,9 +108,17 @@
         font-size: 12px;
         color: var(--wb-sub);
       }
+      .page-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 24px 32px;
+      }
       .demo-section {
-        margin-bottom: 28px;
+        min-width: 0;
         scroll-margin-top: 72px;
+      }
+      .demo-section.wide {
+        grid-column: 1 / -1;
       }
       .section-head {
         display: flex;
@@ -187,6 +195,41 @@
         font-size: 11px;
         color: var(--wb-sub);
         margin-top: 2px;
+      }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 8px;
+      }
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border: 1px solid var(--wb-bord);
+        border-radius: var(--radius-control);
+        background: var(--wb-bg);
+        color: var(--wb-sub);
+        font-size: 12px;
+      }
+      .swatch-dot {
+        width: 18px;
+        height: 18px;
+        border: 1px solid var(--wb-bord-strong);
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+      .demo-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .demo-spin-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--wb-sub);
+        font-size: 12px;
       }
     </style>
   </head>
@@ -296,139 +339,370 @@
           用于检查 web-base 的主题、消息提示、弹窗与基础交互样式。
         </p>
 
-        <section class="demo-section" id="toast">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>Toast</h3>
-          </div>
-          <div class="demo-row">
-            <button class="wb-btn" type="button" id="btn-info">信息</button>
-            <button class="wb-btn" type="button" id="btn-success">成功</button>
-            <button class="wb-btn" type="button" id="btn-warn">警告</button>
-            <button class="wb-btn" type="button" id="btn-error">错误</button>
-            <button class="wb-btn" type="button" id="btn-loading">
-              加载并完成
-            </button>
-            <button class="wb-btn" type="button" id="btn-merge">
-              合并 Toast
-            </button>
-            <button class="wb-btn" type="button" id="btn-many">
-              连续 7 条
-            </button>
-          </div>
-          <div class="demo-hint">
-            加载 Toast 会在 1 秒后调用 done() 变为成功状态；默认最多同时保留 100
-            条，超出上限的旧 Toast 会被关闭。
-          </div>
-        </section>
-
-        <section class="demo-section" id="modal">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>弹窗与预览</h3>
-          </div>
-          <div class="demo-row">
-            <button class="wb-btn" type="button" id="btn-modal">
-              普通弹窗
-            </button>
-            <button class="wb-btn" type="button" id="btn-confirm">
-              确认弹窗
-            </button>
-            <button class="wb-btn" type="button" id="btn-external">
-              外部链接弹窗
-            </button>
-            <button class="wb-btn" type="button" id="btn-lightbox">
-              图片预览
-            </button>
-          </div>
-        </section>
-
-        <section class="demo-section">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>Tooltip 与 Switch</h3>
-          </div>
-          <div class="demo-row">
-            <span class="demo-tip" data-tip="这是通过 data-tip 提供的悬浮提示">
-              悬浮查看提示
-            </span>
-            <label class="demo-switch">
-              <span id="switch-container"></span>
-            </label>
-            <span id="switch-state" class="topbar-meta">开关状态：开</span>
-          </div>
-          <div class="demo-hint">
-            开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
-          </div>
-        </section>
-
-        <section class="demo-section" id="scrollbar">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>滚动条</h3>
-          </div>
-          <div class="demo-row" style="align-items: stretch">
-            <div class="demo-scroll-box scroll-area scroll-area-thin">
-              <div class="demo-hint" style="margin: 0 0 4px">
-                .scroll-area-thin
-              </div>
-              细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+        <div class="page-grid">
+          <section class="demo-section wide" id="buttons">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>按钮</h3>
             </div>
-            <div class="demo-scroll-box scroll-area scroll-area-hidden">
-              <div class="demo-hint" style="margin: 0 0 4px">
-                .scroll-area-hidden
-              </div>
-              隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+            <div class="demo-row">
+              <span class="topbar-meta">尺寸</span>
+              <button class="wb-btn wb-btn-xs" type="button">小按钮</button>
+              <button class="wb-btn" type="button">普通按钮</button>
+              <button class="wb-btn wb-btn-lg" type="button">大按钮</button>
+              <button class="wb-btn" type="button" disabled>禁用</button>
             </div>
-          </div>
-          <div class="demo-hint">
-            .scroll-area 负责独立滚动与滚动穿透隔离，滚动条样式可用变量
-            --wb-scrollbar-* 调整。
-          </div>
-        </section>
+            <div class="demo-row" style="margin-top: 8px">
+              <span class="topbar-meta">语义</span>
+              <button class="wb-btn" type="button">中性</button>
+              <button class="wb-btn wb-btn-primary" type="button">主要</button>
+              <button class="wb-btn wb-btn-danger" type="button">危险</button>
+              <button class="wb-btn wb-btn-danger-outline" type="button">
+                危险描边
+              </button>
+              <button class="wb-btn wb-btn-ghost" type="button">幽灵</button>
+              <button class="wb-btn wb-btn-ghost is-active" type="button">
+                幽灵激活
+              </button>
+              <button
+                class="wb-icon-btn"
+                type="button"
+                aria-label="图标按钮"
+                title="图标按钮"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </section>
 
-        <section class="demo-section" id="progress">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>进度面板</h3>
-          </div>
-          <div class="demo-row">
-            <button
-              class="wb-btn wb-btn-primary"
-              type="button"
-              id="btn-progress-exclusive"
-            >
-              独占进度面板
-            </button>
-            <button class="wb-btn" type="button" id="btn-progress-topbar">
-              半独占进度面板（顶栏可操作）
-            </button>
-          </div>
-          <div class="demo-hint">
-            半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
-          </div>
-        </section>
+          <section class="demo-section wide" id="toast">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>Toast</h3>
+            </div>
+            <div class="demo-row">
+              <button class="wb-btn" type="button" id="btn-info">信息</button>
+              <button class="wb-btn" type="button" id="btn-success">
+                成功
+              </button>
+              <button class="wb-btn" type="button" id="btn-warn">警告</button>
+              <button class="wb-btn" type="button" id="btn-error">错误</button>
+              <button class="wb-btn" type="button" id="btn-loading">
+                加载并完成
+              </button>
+              <button class="wb-btn" type="button" id="btn-merge">
+                合并 Toast
+              </button>
+              <button class="wb-btn" type="button" id="btn-many">
+                连续 7 条
+              </button>
+            </div>
+            <div class="demo-hint">
+              加载 Toast 会在 1 秒后调用 done() 变为成功状态；默认最多同时保留
+              100 条，超出上限的旧 Toast 会被关闭。
+            </div>
+          </section>
 
-        <section class="demo-section" id="styles">
-          <div class="section-head">
-            <span class="section-bar"></span>
-            <h3>基础样式</h3>
-          </div>
-          <div class="setting-row">
-            <div style="flex: 1; min-width: 0">
-              <div class="setting-label">全局选中与光标规则</div>
-              <div id="style-state" class="setting-desc">
-                当前全局禁止选中：开
+          <section class="demo-section wide" id="modal">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>弹窗与预览</h3>
+            </div>
+            <div class="demo-row">
+              <button class="wb-btn" type="button" id="btn-modal">
+                普通弹窗
+              </button>
+              <button class="wb-btn" type="button" id="btn-modal-divided">
+                带分隔线弹窗
+              </button>
+              <button class="wb-btn" type="button" id="btn-confirm">
+                确认弹窗
+              </button>
+              <button class="wb-btn" type="button" id="btn-external">
+                外部链接弹窗
+              </button>
+              <button class="wb-btn" type="button" id="btn-licenses">
+                第三方许可弹窗
+              </button>
+              <button class="wb-btn" type="button" id="btn-lightbox">
+                图片预览
+              </button>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>Tooltip 与 Switch</h3>
+            </div>
+            <div class="demo-row">
+              <span
+                class="demo-tip"
+                data-tip="这是通过 data-tip 提供的悬浮提示"
+              >
+                悬浮查看提示
+              </span>
+              <label class="demo-switch">
+                <span id="switch-container"></span>
+              </label>
+              <span id="switch-state" class="topbar-meta">开关状态：开</span>
+            </div>
+            <div class="demo-hint">
+              开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>链接与加载</h3>
+            </div>
+            <div class="demo-row">
+              <button
+                class="wb-btn"
+                type="button"
+                id="btn-copy"
+                data-url="https://github.com/Vanadiry/web-base"
+              >
+                复制链接
+              </button>
+              <button class="wb-btn" type="button" id="btn-loading-bar">
+                触发加载条
+              </button>
+              <span class="demo-spin-line"
+                ><span class="spin"></span>加载中示例</span
+              >
+            </div>
+            <div class="demo-hint">
+              copyButton() 会在按钮文字上短暂显示复制结果；加载条延迟 200ms
+              显示。
+            </div>
+          </section>
+
+          <section class="demo-section wide" id="scrollbar">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>滚动区域</h3>
+            </div>
+            <div class="demo-row" style="align-items: stretch">
+              <div class="demo-scroll-box scroll-area scroll-area-thin">
+                <div class="demo-hint" style="margin: 0 0 4px">
+                  .scroll-area-thin
+                </div>
+                细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+              </div>
+              <div class="demo-scroll-box scroll-area scroll-area-hidden">
+                <div class="demo-hint" style="margin: 0 0 4px">
+                  .scroll-area-hidden
+                </div>
+                隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+              </div>
+              <div
+                class="demo-scroll-box scroll-area scroll-area-x scroll-area-thin"
+                style="height: auto"
+              >
+                <div class="demo-hint" style="margin: 0 0 4px">
+                  .scroll-area-x
+                </div>
+                <div style="white-space: nowrap">
+                  横向滚动内容示例 · 第一项 · 第二项 · 第三项 · 第四项 · 第五项
+                  · 第六项
+                </div>
               </div>
             </div>
-            <label class="demo-switch">
-              <span id="style-switch-container"></span>
-            </label>
-          </div>
-          <div class="demo-hint select-text">
-            这段文字带 .select-text，无论如何都可以选中。
-          </div>
-        </section>
+            <div class="demo-hint">
+              .scroll-area 负责独立滚动与滚动穿透隔离，滚动条样式可用变量
+              --wb-scrollbar-* 调整。
+            </div>
+          </section>
+
+          <section class="demo-section" id="progress">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>进度面板</h3>
+            </div>
+            <div class="demo-row">
+              <button
+                class="wb-btn wb-btn-primary"
+                type="button"
+                id="btn-progress-exclusive"
+              >
+                独占进度面板
+              </button>
+              <button class="wb-btn" type="button" id="btn-progress-topbar">
+                半独占进度面板（顶栏可操作）
+              </button>
+            </div>
+            <div class="demo-hint">
+              半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
+            </div>
+          </section>
+
+          <section class="demo-section" id="styles">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>基础样式</h3>
+            </div>
+            <div class="setting-row">
+              <div style="flex: 1; min-width: 0">
+                <div class="setting-label">全局选中与光标规则</div>
+                <div id="style-state" class="setting-desc">
+                  当前全局禁止选中：开
+                </div>
+              </div>
+              <label class="demo-switch">
+                <span id="style-switch-container"></span>
+              </label>
+            </div>
+            <div class="demo-hint select-text">
+              这段文字带 .select-text，无论如何都可以选中。
+            </div>
+          </section>
+
+          <section class="demo-section wide" id="tokens">
+            <div class="section-head">
+              <span class="section-bar"></span>
+              <h3>主题变量</h3>
+            </div>
+            <div class="swatch-grid">
+              <div class="swatch">
+                <span class="swatch-dot" style="background: var(--wb-bg)"></span
+                >--wb-bg
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-surface)"
+                ></span
+                >--wb-surface
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-surface-alt)"
+                ></span
+                >--wb-surface-alt
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-surface-raised)"
+                ></span
+                >--wb-surface-raised
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-input)"
+                ></span
+                >--wb-input
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-active)"
+                ></span
+                >--wb-active
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-text)"
+                ></span
+                >--wb-text
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-sub)"
+                ></span
+                >--wb-sub
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-primary)"
+                ></span
+                >--wb-primary
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-primary-solid)"
+                ></span
+                >--wb-primary-solid
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-success)"
+                ></span
+                >--wb-success
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-warning)"
+                ></span
+                >--wb-warning
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-danger)"
+                ></span
+                >--wb-danger
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-toast-progress)"
+                ></span
+                >--wb-toast-progress
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-toast-success)"
+                ></span
+                >--wb-toast-success
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-toast-warning)"
+                ></span
+                >--wb-toast-warning
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-toast-error)"
+                ></span
+                >--wb-toast-error
+              </div>
+              <div class="swatch">
+                <span
+                  class="swatch-dot"
+                  style="background: var(--wb-bord)"
+                ></span
+                >--wb-bord
+              </div>
+            </div>
+            <div class="demo-hint">
+              切换顶栏的深浅色和主题色可查看变量联动效果。
+            </div>
+          </section>
+        </div>
       </div>
     </main>
 
@@ -543,6 +817,21 @@
           body: '<p class="wb-modal-message">这是通过 createModal 创建的标准弹窗，支持 Esc、点击遮罩或右上角叉号关闭。</p>'
         });
       };
+      document.getElementById("btn-modal-divided").onclick = () => {
+        wb.createModal({
+          title: "带分隔线弹窗",
+          subtitle: "标题栏与底部操作区均显示分隔线",
+          headerDivider: true,
+          footerDivider: true,
+          body:
+            '<p class="wb-modal-message">第一段内容。</p>' +
+            wb.modalDivider() +
+            '<p class="wb-modal-message">第二段内容，也可以按需继续插入更多分隔线。</p>',
+          footer:
+            '<button type="button" class="wb-btn flex-1" data-modal-close>关闭</button>' +
+            '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-close>完成</button>'
+        });
+      };
       document.getElementById("btn-confirm").onclick = () =>
         wb.confirmDialog(
           "确认执行这个演示操作吗？",
@@ -551,6 +840,16 @@
         );
       document.getElementById("btn-external").onclick = () =>
         wb.openExternalUrl("https://github.com/Vanadiry/web-base");
+      document.getElementById("btn-licenses").onclick = () => {
+        wb.openLicensesModal();
+      };
+      document.getElementById("btn-copy").onclick = function () {
+        wb.copyButton(this);
+      };
+      document.getElementById("btn-loading-bar").onclick = () => {
+        wb.beginLoading();
+        setTimeout(() => wb.endLoading(), 1500);
+      };
       document.getElementById("btn-lightbox").onclick = () =>
         wb.showLightbox(
           "data:image/svg+xml," +

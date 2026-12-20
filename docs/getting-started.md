@@ -139,11 +139,14 @@ initTopbarBehavior();
 
 ## Demo
 
-`demo/index.html` 展示了主题切换、Toast、Modal、确认弹窗、外部链接弹窗、Lightbox、Tooltip、Switch、进度面板和基础样式开关。
+`demo/index.html` 展示了 web-base 当前支持的全部组件与样式：按钮各尺寸/变体、主题变量、Toast、各类弹窗、Lightbox、Tooltip、Switch、链接复制、加载条、加载动画、滚动区域、进度面板和基础样式开关。
+
+直接运行：
 
 ```bash
-pnpm run build
-# 在仓库根目录启动任意静态服务器，例如：
-python3 -m http.server 4173
-# 打开 http://localhost:4173/demo/index.html
+pnpm dev
 ```
+
+会先构建库，再同时启动 Vite 开发服务器、Vite 构建监听、Tailwind 监听和 TypeScript 类型监听，并自动打开 `/demo/index.html`。修改 `src/` 或 `demo/` 后页面会自动刷新 / 热更新。
+
+也可以手动构建后用任意静态服务器打开：`pnpm run build`，然后访问 `/demo/index.html`。
