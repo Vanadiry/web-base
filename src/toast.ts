@@ -22,6 +22,16 @@ export interface ToastUpdate {
   bodyClass?: string;
 }
 
+export type ToastLevel =
+  | "ok"
+  | "success"
+  | "warn"
+  | "warning"
+  | "err"
+  | "error"
+  | "info"
+  | "progress";
+
 export interface ToastHandle {
   el: HTMLDivElement;
   key: string;
@@ -29,6 +39,14 @@ export interface ToastHandle {
   update: (next: ToastUpdate) => void;
   setProgress: (done: number, total?: number) => ToastHandle;
   startCountdown: (seconds: number, onDone?: () => void) => void;
+  setAutoClose: (seconds: number) => void;
+  setVisible: (visible: boolean) => void;
+  done: (
+    body?: string,
+    level?: ToastLevel | boolean,
+    ttl?: number,
+    title?: string
+  ) => void;
   addClose: () => void;
   close: () => void;
   closed: () => boolean;
@@ -48,6 +66,60 @@ let toastRegion: ToastRegionElement | null = null;
 let toastStackEl: HTMLDivElement | null = null;
 let toastScrollRaf = 0;
 
+const TOAST_LEVELS: Record<
+  string,
+  { head: string; body: string; titleKey: string; ttl: number }
+> = {
+  ok: {
+    head: "bg-toast-success",
+    body: "bg-toast-success/80",
+    titleKey: "common.success",
+    ttl: 5
+  },
+  success: {
+    head: "bg-toast-success",
+    body: "bg-toast-success/80",
+    titleKey: "common.success",
+    ttl: 5
+  },
+  warn: {
+    head: "bg-toast-warning",
+    body: "bg-toast-warning/80",
+    titleKey: "common.warning",
+    ttl: 8
+  },
+  warning: {
+    head: "bg-toast-warning",
+    body: "bg-toast-warning/80",
+    titleKey: "common.warning",
+    ttl: 8
+  },
+  err: {
+    head: "bg-toast-error",
+    body: "bg-toast-error/80",
+    titleKey: "common.error",
+    ttl: 0
+  },
+  error: {
+    head: "bg-toast-error",
+    body: "bg-toast-error/80",
+    titleKey: "common.error",
+    ttl: 0
+  },
+  info: {
+    head: "bg-toast-progress",
+    body: "bg-toast-progress/80",
+    titleKey: "common.info",
+    ttl: 5
+  },
+  progress: {
+    head: "bg-toast-progress",
+    body: "bg-toast-progress/80",
+    titleKey: "common.info",
+    ttl: 5
+  }
+};
+
 function ensureToastRegion(): ToastRegionElement {
   if (toastRegion && document.body.contains(toastRegion)) return toastRegion;
   const region = document.createElement("div") as ToastRegionElement;
@@ -63,6 +135,7 @@ function ensureToastRegion(): ToastRegionElement {
   toastRegion = region;
   toastStackEl = stack;
   window.addEventListener("resize", refreshToastScrollable);
+  document.addEventListener("visibilitychange", scheduleToastScrollable);
   return region;
 }
 
@@ -73,6 +146,26 @@ function refreshToastScrollable(): void {
     "is-scrollable",
     region.scrollHeight > region.clientHeight + 1
   );
+  refreshToastVisibility();
+}
+
+function refreshToastVisibility(): void {
+  const region = toastRegion;
+  const stack = toastStackEl;
+  if (!region || !stack) return;
+  const pageVisible = document.visibilityState !== "hidden";
+  const viewTop = region.scrollTop;
+  const viewBottom = viewTop + region.clientHeight;
+  toastStack.forEach(function (item) {
+    if (item.closed()) return;
+    const top = stack.offsetTop + item.el.offsetTop;
+    const bottom = top + item.el.offsetHeight;
+    const fullyVisible =
+      item.el.offsetHeight > 0 &&
+      top >= viewTop - 1 &&
+      bottom <= viewBottom + 1;
+    item.setVisible(pageVisible && fullyVisible);
+  });
 }
 
 function scheduleToastScrollable(): void {
@@ -194,7 +287,7 @@ export function createToast(options: ToastOptions): ToastHandle {
   ensureToastRegion();
   const titleClass = options.titleClass || "bg-toast-progress";
   const bodyClass = options.bodyClass || "bg-toast-progress/80";
-  const autoCloseSec =
+  let autoCloseSec =
     options.duration === undefined
       ? getConfig().toast.defaultDuration / 1000
       : options.duration;
@@ -278,6 +371,7 @@ export function createToast(options: ToastOptions): ToastHandle {
   let barRaf = 0;
   let hovered = false;
   let focused = false;
+  let visible = true;
   let currentHeadBg = titleClass;
   let closableNow = closable;
 
@@ -402,6 +496,7 @@ export function createToast(options: ToastOptions): ToastHandle {
     const shouldRun =
       countdownMs > 0 &&
       remainingMs > 0 &&
+      visible &&
       !hovered &&
       !focused &&
       document.visibilityState !== "hidden";
@@ -464,6 +559,31 @@ export function createToast(options: ToastOptions): ToastHandle {
     countdownOnDone = typeof onDone === "function" ? onDone : null;
     showBar("countdown");
     renderCountdown();
+    armCountdown();
+  }
+
+  function setAutoClose(secs: number): void {
+    autoCloseSec = secs > 0 ? secs : 0;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    stopBarLoop();
+    if (autoCloseSec > 0) {
+      startCountdown(autoCloseSec);
+      return;
+    }
+    countdownMs = 0;
+    remainingMs = 0;
+    startedAt = 0;
+    countdownOnDone = null;
+    barMode = "";
+    bar.classList.remove("is-active");
+  }
+
+  function setVisible(next: boolean): void {
+    if (visible === next) return;
+    visible = next;
     armCountdown();
   }
 
@@ -535,16 +655,49 @@ export function createToast(options: ToastOptions): ToastHandle {
         bodyEl.className =
           next.bodyClass +
           " text-white px-4 py-2 rounded-b-control max-h-[60vh] overflow-y-auto break-words" +
-          (next.titleClass === "bg-toast-success" ? "" : " select-text");
+          ((next.titleClass || currentHeadBg) === "bg-toast-success"
+            ? ""
+            : " select-text");
       }
-      if (next.title) {
+      if (next.title !== undefined) {
         const titleEl = head.querySelector("span:first-child");
         if (titleEl) titleEl.textContent = next.title;
       }
-      if (next.body && bodyEl) bodyEl.innerHTML = next.body;
+      if (next.body !== undefined && bodyEl) bodyEl.innerHTML = next.body;
     },
     setProgress: setProgress,
     startCountdown: startCountdown,
+    setAutoClose: setAutoClose,
+    setVisible: setVisible,
+    done: function (body, level, ttl, title) {
+      if (typeof level === "boolean") {
+        level = level ? "err" : "ok";
+        ttl = undefined;
+        title = undefined;
+      }
+      const levelKey = level || "ok";
+      const style = TOAST_LEVELS[levelKey] || TOAST_LEVELS.ok;
+      const seconds = ttl === undefined || ttl === null ? style.ttl : ttl;
+      const nextTitle = title || t(style.titleKey);
+      if (closed) {
+        createToast({
+          title: nextTitle,
+          body: body || "",
+          titleClass: style.head,
+          bodyClass: style.body,
+          duration: seconds
+        });
+        return;
+      }
+      toast.update({
+        title: nextTitle,
+        body: body || "",
+        titleClass: style.head,
+        bodyClass: style.body
+      });
+      setAutoClose(seconds);
+      refreshToastLayout(el);
+    },
     addClose: function () {
       const titleBar = el.querySelector<HTMLElement>("[data-toast-head]")!;
       if (!titleBar.querySelector("[data-toast-close]")) {
