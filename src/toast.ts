@@ -310,6 +310,17 @@ export function createToast(options: ToastOptions): ToastHandle {
     currentToast.close();
     currentToast = null;
   }
+  // 超出最大同时显示数量时关闭最早的 Toast；配置为 0 或负数表示不限制
+  const maxVisible = Math.floor(getConfig().toast.maxVisible);
+  if (maxVisible > 0) {
+    const active = toastStack.filter(function (item) {
+      return !item.closed();
+    });
+    const overflow = active.length - maxVisible + 1;
+    for (let i = 0; i < overflow; i++) {
+      active[i].close();
+    }
+  }
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ToastElement;
   el.className =

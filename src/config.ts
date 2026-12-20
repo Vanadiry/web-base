@@ -9,6 +9,7 @@ export interface ThemeConfig {
 }
 
 export interface ToastConfig {
+  /** 同时保留的最大 Toast 数量；0 或负数表示不限制 */
   maxVisible: number;
   defaultDuration: number;
 }

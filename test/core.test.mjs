@@ -1,0 +1,203 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const wb = await import("../dist/index.js");
+
+function makeDocumentStub() {
+  const attrs = new Map();
+  const classes = new Set();
+  const documentElement = {
+    classList: {
+      toggle(name, force) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+        return classes.has(name);
+      },
+      contains(name) {
+        return classes.has(name);
+      }
+    },
+    dataset: {},
+    setAttribute(name, value) {
+      attrs.set(name, value);
+    },
+    removeAttribute(name) {
+      attrs.delete(name);
+    },
+    hasAttribute(name) {
+      return attrs.has(name);
+    }
+  };
+  globalThis.document = { documentElement };
+  return { attrs, classes, documentElement };
+}
+
+function makeBrowserStub({ lightMatches = false } = {}) {
+  const dom = makeDocumentStub();
+  const storage = new Map();
+  const listeners = new Map();
+  const media = {
+    matches: lightMatches,
+    addEventListener(type, fn) {
+      listeners.set(type, fn);
+    },
+    removeEventListener(type, fn) {
+      if (listeners.get(type) === fn) listeners.delete(type);
+    }
+  };
+  globalThis.window = {
+    matchMedia() {
+      return media;
+    }
+  };
+  globalThis.localStorage = {
+    getItem(key) {
+      return storage.has(key) ? storage.get(key) : null;
+    },
+    setItem(key, value) {
+      storage.set(key, String(value));
+    },
+    removeItem(key) {
+      storage.delete(key);
+    }
+  };
+  return { ...dom, storage, listeners, media };
+}
+
+test("escapeHtml / escapeAttr", () => {
+  assert.equal(
+    wb.escapeHtml(`<a href="x">&'`),
+    "&lt;a href=&quot;x&quot;&gt;&amp;&#39;"
+  );
+  assert.equal(wb.escapeHtml(null), "");
+  assert.equal(wb.escapeAttr(`a&b"<c>`), "a&amp;b&quot;<c>");
+});
+
+test("URL helpers", () => {
+  Object.defineProperty(globalThis, "location", {
+    value: { origin: "https://example.com" },
+    configurable: true,
+    writable: true
+  });
+  assert.equal(wb.absoluteUrl("//cdn.test/a.js"), "//cdn.test/a.js");
+  assert.equal(wb.absoluteUrl("/api/x"), "https://example.com/api/x");
+  assert.equal(wb.isAllowedUrl("https://example.com"), true);
+  assert.equal(wb.isAllowedUrl("http://example.com"), true);
+  assert.equal(wb.isAllowedUrl("/relative"), true);
+  assert.equal(wb.isAllowedUrl("javascript:alert(1)"), false);
+  assert.equal(wb.isAllowedUrl("data:text/html,x"), false);
+});
+
+test("configure merges defaults and applies style flags", () => {
+  const dom = makeDocumentStub();
+  const cfg = wb.configure({
+    locale: "en-US",
+    theme: { defaultMode: "dark" },
+    style: { disableSelection: false, customCursor: false },
+    zIndex: { progress: 900 },
+    icons: { close: "/x.svg" }
+  });
+  assert.equal(cfg.locale, "en-US");
+  assert.equal(cfg.theme.defaultMode, "dark");
+  assert.equal(cfg.theme.defaultColor, "default");
+  assert.equal(cfg.zIndex.progress, 900);
+  assert.equal(cfg.zIndex.toast, 300);
+  assert.equal(cfg.icons.close, "/x.svg");
+  assert.equal(dom.attrs.has("data-wb-allow-selection"), true);
+  assert.equal(dom.attrs.has("data-wb-native-cursor"), true);
+  assert.equal(dom.attrs.has("data-wb-native-scrollbar"), false);
+  assert.equal(dom.attrs.has("data-wb-allow-image-drag"), false);
+
+  const reset = wb.configure({});
+  assert.equal(reset.locale, "zh-CN");
+  assert.equal(dom.attrs.has("data-wb-allow-selection"), false);
+  assert.equal(dom.attrs.has("data-wb-native-cursor"), false);
+});
+
+test("i18n flatten / messages / fallback", () => {
+  const flat = wb.flattenI18n({
+    _meta: "ignored",
+    common: { hello: "Hello {name}" },
+    title: "Title"
+  });
+  assert.deepEqual(flat, {
+    "common.hello": "Hello {name}",
+    title: "Title"
+  });
+
+  wb.setI18nMessages({ common: { hello: "你好 {name}" } }, "zh-CN");
+  assert.equal(wb.getLocale(), "zh-CN");
+  assert.equal(wb.t("common.hello", { name: "世界" }), "你好 世界");
+
+  wb.configure({ t: (key) => "fallback:" + key });
+  assert.equal(wb.t("missing.key"), "fallback:missing.key");
+  wb.configure({});
+  wb.setI18nMessages({});
+});
+
+test("web-base i18n key list is complete", () => {
+  assert.equal(wb.WEB_BASE_I18N_KEY_LIST.length, 21);
+  for (const key of [
+    "common.cancel",
+    "common.close",
+    "common.confirm",
+    "common.success",
+    "common.loading",
+    "links.title",
+    "links.imagePreview",
+    "settings.thirdPartyLicenses"
+  ]) {
+    assert.ok(wb.WEB_BASE_I18N_KEY_LIST.includes(key), key);
+  }
+
+  const srcDir = new URL("../src/", import.meta.url);
+  const used = new Set();
+  for (const file of readdirSync(srcDir)) {
+    if (!file.endsWith(".ts")) continue;
+    const source = readFileSync(new URL(file, srcDir), "utf8");
+    for (const match of source.matchAll(/\bt\(\s*"([^"]+)"/g)) {
+      used.add(match[1]);
+    }
+    for (const match of source.matchAll(/titleKey:\s*"([^"]+)"/g)) {
+      used.add(match[1]);
+    }
+  }
+  for (const key of used) {
+    assert.ok(
+      wb.WEB_BASE_I18N_KEY_LIST.includes(key),
+      "missing i18n key in WEB_BASE_I18N_KEYS: " + key
+    );
+  }
+});
+
+test("theme init / preference / color / dispose", () => {
+  const dom = makeBrowserStub({ lightMatches: true });
+  wb.configure({
+    theme: {
+      defaultMode: "auto",
+      defaultColor: "default",
+      colors: ["default", "pink", "miku"]
+    }
+  });
+  wb.initTheme();
+  assert.equal(dom.classes.has("light"), true);
+  assert.equal(dom.documentElement.dataset.themeColor, "default");
+
+  wb.setThemePreference("dark");
+  assert.equal(dom.classes.has("light"), false);
+  assert.equal(wb.getThemePreference(), "dark");
+  assert.equal(dom.storage.get("theme"), "dark");
+
+  wb.setThemeColorPreference("pink");
+  assert.equal(dom.documentElement.dataset.themeColor, "pink");
+  assert.equal(wb.getThemeColorPreference(), "pink");
+  assert.equal(dom.storage.get("theme_color"), "pink");
+
+  wb.setThemeColorPreference("not-allowed");
+  assert.equal(dom.documentElement.dataset.themeColor, "default");
+
+  assert.equal(dom.listeners.has("change"), true);
+  wb.disposeTheme();
+  assert.equal(dom.listeners.has("change"), false);
+});

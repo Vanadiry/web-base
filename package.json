@@ -19,6 +19,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "pnpm run build && node --test test/*.test.mjs",
     "build": "vite build && tsc -p tsconfig.build.json && pnpm run build:css",
     "build:css": "tailwindcss -i src/styles/input.css -o dist/style.css --minify",
     "prepare": "pnpm run build"

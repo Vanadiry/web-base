@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>web-base demo</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--wb-bg);
+        color: var(--wb-text);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-size: 14px;
+      }
+      #topbar {
+        height: var(--topbar-h);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        background: var(--wb-surface);
+        border-bottom: 1px solid var(--wb-bord);
+      }
+      #topbar h1 {
+        margin: 0 8px 0 0;
+        font-size: 15px;
+      }
+      #topbar .spacer {
+        flex: 1;
+      }
+      #page-scroll {
+        padding: 20px 24px 40px;
+      }
+      .demo-section {
+        max-width: 760px;
+        margin-bottom: 24px;
+      }
+      .demo-section h2 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--wb-sub);
+        text-transform: uppercase;
+      }
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .demo-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--wb-bord-strong);
+        border-radius: var(--radius-control);
+        background: var(--wb-surface-alt);
+        color: var(--wb-text);
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .demo-btn:hover {
+        background: var(--wb-active);
+      }
+      .demo-btn.primary {
+        border-color: transparent;
+        background: var(--wb-primary-solid);
+        color: #fff;
+      }
+      .demo-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--wb-sub);
+      }
+      .demo-tip {
+        padding: 6px 10px;
+        border-radius: var(--radius-chip);
+        background: var(--wb-surface-alt);
+        cursor: default;
+      }
+      .demo-switch {
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .demo-card {
+        padding: 16px;
+        border: 1px solid var(--wb-bord);
+        border-radius: var(--radius-card);
+        background: var(--wb-surface-alt);
+      }
+    </style>
+  </head>
+  <body class="app-shell">
+    <header id="topbar">
+      <h1>web-base demo</h1>
+      <span id="topbar-clicks" class="demo-note" style="margin-top: 0"
+        >顶栏点击 0 次</span
+      >
+      <span class="spacer"></span>
+      <button class="demo-btn" type="button" data-theme-mode="auto">
+        Auto
+      </button>
+      <button class="demo-btn" type="button" data-theme-mode="dark">
+        Dark
+      </button>
+      <button class="demo-btn" type="button" data-theme-mode="light">
+        Light
+      </button>
+      <button class="demo-btn" type="button" data-theme-color="default">
+        默认
+      </button>
+      <button class="demo-btn" type="button" data-theme-color="pink">
+        粉色
+      </button>
+      <button class="demo-btn" type="button" data-theme-color="miku">
+        葱绿
+      </button>
+    </header>
+
+    <main id="page-scroll">
+      <section class="demo-section">
+        <h2>Toast</h2>
+        <div class="demo-row">
+          <button class="demo-btn" type="button" id="btn-info">信息</button>
+          <button class="demo-btn" type="button" id="btn-success">成功</button>
+          <button class="demo-btn" type="button" id="btn-warn">警告</button>
+          <button class="demo-btn" type="button" id="btn-error">错误</button>
+          <button class="demo-btn" type="button" id="btn-loading">
+            加载并完成
+          </button>
+          <button class="demo-btn" type="button" id="btn-merge">
+            合并 Toast
+          </button>
+          <button class="demo-btn" type="button" id="btn-many">
+            连续 7 条（maxVisible=5）
+          </button>
+        </div>
+        <div class="demo-note">
+          加载 Toast 会在 1 秒后调用 done() 变为成功状态；连续弹出时超出上限
+          的旧 Toast 会被关闭。
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Modal / 链接 / 预览</h2>
+        <div class="demo-row">
+          <button class="demo-btn" type="button" id="btn-modal">
+            普通弹窗
+          </button>
+          <button class="demo-btn" type="button" id="btn-confirm">
+            确认弹窗
+          </button>
+          <button class="demo-btn" type="button" id="btn-external">
+            外部链接弹窗
+          </button>
+          <button class="demo-btn" type="button" id="btn-lightbox">
+            图片预览
+          </button>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Tooltip / Switch</h2>
+        <div class="demo-row">
+          <span class="demo-tip" data-tip="这是通过 data-tip 提供的悬浮提示">
+            悬浮查看提示
+          </span>
+          <label class="demo-switch">
+            <span id="switch-container"></span>
+          </label>
+          <span id="switch-state" class="demo-note" style="margin-top: 0"
+            >开关状态：开</span
+          >
+        </div>
+        <div class="demo-note">
+          开关使用自定义轨道圆角：radius=0.5rem，thumbRadius=0.35rem。
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>进度面板</h2>
+        <div class="demo-row">
+          <button
+            class="demo-btn primary"
+            type="button"
+            id="btn-progress-exclusive"
+          >
+            独占进度面板
+          </button>
+          <button class="demo-btn" type="button" id="btn-progress-topbar">
+            半独占进度面板（顶栏可操作）
+          </button>
+        </div>
+        <div class="demo-note">
+          半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>当前配置</h2>
+        <div class="demo-card">
+          <div class="demo-row">
+            <button class="demo-btn" type="button" id="btn-style-toggle">
+              切换全局禁止选中 / 光标 / 滚动条
+            </button>
+          </div>
+          <div class="demo-note select-text" id="style-state">
+            当前全局禁止选中：开
+          </div>
+          <div class="demo-note">
+            这段文字带 .select-text，无论如何都可以选中。
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import * as wb from "../dist/index.js";
+
+      const messages = {
+        "common.cancel": "取消",
+        "common.close": "关闭",
+        "common.confirm": "确认",
+        "common.copied": "已复制",
+        "common.copy": "复制",
+        "common.copyFailed": "复制失败",
+        "common.error": "错误",
+        "common.info": "信息",
+        "common.loading": "加载中…",
+        "common.open": "打开",
+        "common.success": "成功",
+        "common.warning": "警告",
+        "links.author": "作者：{author}",
+        "links.hint": "即将打开外部链接",
+        "links.imagePreview": "图片预览",
+        "links.licenseLoadFailed": "许可信息加载失败",
+        "links.licensesSubtitle": "第三方许可",
+        "links.noLicenses": "暂无许可信息",
+        "links.title": "外部链接",
+        "nav.expandHeader": "展开顶栏",
+        "settings.thirdPartyLicenses": "第三方许可"
+      };
+
+      wb.configure({
+        locale: "zh-CN",
+        assetsBase: ".",
+        icons: { close: "close.svg" },
+        t(key, params) {
+          let text = messages[key] || key;
+          if (params) {
+            text = text.replace(/\{(\w+)\}/g, (match, name) =>
+              Object.prototype.hasOwnProperty.call(params, name)
+                ? String(params[name])
+                : match
+            );
+          }
+          return text;
+        }
+      });
+      wb.initTheme();
+      wb.initLoadBar();
+
+      let styleEnabled = true;
+      document.querySelectorAll("[data-theme-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          wb.setThemePreference(btn.getAttribute("data-theme-mode"));
+        });
+      });
+      document.querySelectorAll("[data-theme-color]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          wb.setThemeColorPreference(btn.getAttribute("data-theme-color"));
+        });
+      });
+
+      let topbarClicks = 0;
+      document.getElementById("topbar").addEventListener("click", function (e) {
+        if (!e.target.closest("[data-theme-mode],[data-theme-color]")) {
+          topbarClicks++;
+          document.getElementById("topbar-clicks").textContent =
+            "顶栏点击 " + topbarClicks + " 次";
+        }
+      });
+
+      document.getElementById("btn-info").onclick = () =>
+        wb.showInfo("这是一条信息提示");
+      document.getElementById("btn-success").onclick = () =>
+        wb.showSuccess("操作已完成");
+      document.getElementById("btn-warn").onclick = () =>
+        wb.showWarn("请注意当前状态");
+      document.getElementById("btn-error").onclick = () =>
+        wb.showError("发生了一个错误");
+      document.getElementById("btn-loading").onclick = () => {
+        const loading = wb.showLoading("演示任务", "正在处理…");
+        setTimeout(() => loading.done("处理完成", "success", 4), 1000);
+      };
+      document.getElementById("btn-merge").onclick = () => {
+        wb.createToast({
+          title: "合并 Toast",
+          body: "重复点击会自动合并计数",
+          titleClass: "bg-toast-progress",
+          bodyClass: "bg-toast-progress/80",
+          replace: false,
+          merge: true,
+          duration: 5
+        });
+      };
+      document.getElementById("btn-many").onclick = () => {
+        for (let i = 1; i <= 7; i++) {
+          wb.showInfo("连续消息 " + i);
+        }
+      };
+
+      document.getElementById("btn-modal").onclick = () => {
+        const modal = wb.showModal(
+          '<div><div style="font-weight:700;font-size:16px;margin-bottom:8px">演示弹窗</div>' +
+            '<div style="font-size:13px;color:var(--wb-sub);margin-bottom:16px">这是通过 showModal 创建的内容，支持 Esc 或点击遮罩关闭。</div>' +
+            '<button type="button" class="demo-btn" data-demo-modal-close>关闭</button></div>'
+        );
+        modal.querySelector("[data-demo-modal-close]").onclick = () =>
+          wb.closeModal(modal);
+      };
+      document.getElementById("btn-confirm").onclick = () =>
+        wb.confirmDialog(
+          "确认执行这个演示操作吗？",
+          () => wb.showSuccess("已确认"),
+          {
+            title: "确认操作"
+          }
+        );
+      document.getElementById("btn-external").onclick = () =>
+        wb.openExternalUrl("https://github.com/Vanadiry/web-base");
+      document.getElementById("btn-lightbox").onclick = () =>
+        wb.showLightbox(
+          "data:image/svg+xml," +
+            encodeURIComponent(
+              '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">' +
+                '<rect width="480" height="280" fill="#2a2a2a"/>' +
+                '<text x="240" y="145" font-size="24" text-anchor="middle" fill="#d4d4d4">web-base Lightbox</text>' +
+                "</svg>"
+            )
+        );
+
+      document.querySelectorAll("[data-tip]").forEach(function (el) {
+        el.addEventListener("mouseenter", (e) =>
+          wb.showTooltip(e, el.getAttribute("data-tip"))
+        );
+        el.addEventListener("mouseleave", wb.hideTooltip);
+      });
+
+      const switchContainer = document.getElementById("switch-container");
+      switchContainer.innerHTML = wb.switchHtml("demo-switch", true, {
+        radius: "0.5rem",
+        thumbRadius: "0.35rem",
+        ariaLabel: "演示开关"
+      });
+      document
+        .getElementById("demo-switch")
+        .addEventListener("change", function (e) {
+          document.getElementById("switch-state").textContent =
+            "开关状态：" + (e.currentTarget.checked ? "开" : "关");
+        });
+
+      let demoProgress = null;
+      let demoTimer = 0;
+      function startProgress(mode) {
+        clearInterval(demoTimer);
+        if (demoProgress && !demoProgress.closed()) demoProgress.close();
+        let percent = 0;
+        let stage = 0;
+        const handle = wb.createProgressPanel({
+          title: mode === "topbar" ? "半独占进度面板" : "独占进度面板",
+          mode,
+          status: "准备中…",
+          detail: "",
+          cancel: () => {
+            if (handle.closed()) return;
+            clearInterval(demoTimer);
+            handle.setStatus("正在终止…");
+            handle.setTone("warning");
+            setTimeout(() => {
+              if (!handle.closed()) handle.close();
+            }, 500);
+          },
+          cancelText: "中止任务"
+        });
+        demoProgress = handle;
+        demoTimer = setInterval(function () {
+          if (handle.closed()) {
+            clearInterval(demoTimer);
+            return;
+          }
+          percent = Math.min(100, percent + 10);
+          stage++;
+          handle.setStatus("演示任务进行中");
+          handle.setProgress(percent, "阶段 " + stage + " · " + percent + "%");
+          if (percent >= 100) {
+            clearInterval(demoTimer);
+            handle.setStatus("完成");
+            handle.setTone("success");
+            handle.setDetail("");
+            setTimeout(() => {
+              if (!handle.closed()) handle.close();
+            }, 800);
+          }
+        }, 300);
+      }
+      document.getElementById("btn-progress-exclusive").onclick = () =>
+        startProgress("exclusive");
+      document.getElementById("btn-progress-topbar").onclick = () =>
+        startProgress("topbar");
+
+      const styleState = document.getElementById("style-state");
+      document.getElementById("btn-style-toggle").onclick = () => {
+        styleEnabled = !styleEnabled;
+        wb.applyStyleConfig({
+          disableSelection: styleEnabled,
+          customCursor: styleEnabled,
+          customScrollbar: styleEnabled,
+          disableImageDrag: styleEnabled
+        });
+        styleState.textContent =
+          "当前全局禁止选中：" + (styleEnabled ? "开" : "关");
+      };
+    </script>
+  </body>
+</html>

@@ -3,6 +3,7 @@ export * from "./icons";
 export * from "./utils";
 export * from "./theme";
 export * from "./i18n";
+export * from "./i18n-keys";
 export * from "./modal";
 export * from "./toast";
 export * from "./links";
