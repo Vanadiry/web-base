@@ -8,3 +8,4 @@ export * from "./toast";
 export * from "./links";
 export * from "./licenses";
 export * from "./lightbox";
+export * from "./loading";
