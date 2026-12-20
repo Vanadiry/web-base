@@ -15,3 +15,4 @@ export * from "./topbar";
 export * from "./tooltip";
 export * from "./switch";
 export * from "./scroll-area";
+export * from "./section-title";

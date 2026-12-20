@@ -31,5 +31,6 @@
 | Tooltip | `src/tooltip.ts` | 悬浮提示定位与边界处理 |
 | Switch | `src/switch.ts` | 通用开关 HTML 与圆角配置 |
 | 滚动区域 | `src/scroll-area.ts` | 独立滚动容器 class / DOM 创建辅助 |
+| 小标题 | `src/section-title.ts` | 主题色竖条小标题 class / HTML 辅助 |
 | 进度面板 | `src/progress.ts` | 独占 / 半独占进度界面 |
 | 样式 | `src/styles/*` | 主题变量、基础布局、通用组件样式 |

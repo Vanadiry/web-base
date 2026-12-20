@@ -108,6 +108,25 @@ test("switchHtml relies on checkbox checked state", () => {
   assert.equal(unchecked.includes("is-on"), false);
 });
 
+test("sectionTitle helper", () => {
+  const html = wb.sectionTitle("A&B", {
+    extra: '<span class="count">3</span>',
+    className: "mb-3",
+    labelClassName: "text-sm",
+    id: "sec-a"
+  });
+  assert.match(html, /wb-section-title/);
+  assert.match(html, /wb-section-bar/);
+  assert.match(html, /A&amp;B/);
+  assert.match(html, /class="wb-section-title-label text-sm"/);
+  assert.match(html, /id="sec-a"/);
+  assert.match(html, /<span class="count">3<\/span>/);
+
+  const asH2 = wb.sectionTitle("Title", { as: "h2" });
+  assert.match(asH2, /<h2 class="wb-section-title-label">Title<\/h2>/);
+  assert.match(wb.sectionTitle("Fallback", { as: "script" }), /<h3/);
+});
+
 test("modal block helpers", () => {
   wb.configure({ icons: { close: "/close.svg" } });
   const header = wb.modalHeader({

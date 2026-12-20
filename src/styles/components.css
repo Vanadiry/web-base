@@ -558,6 +558,31 @@ body.header-collapsed {
   transition: height 0.25s ease;
 }
 
+/* 通用小标题：主题色竖条 + 标题文字 */
+.wb-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--wb-section-title-gap, 0.5rem);
+  min-width: 0;
+}
+
+.wb-section-bar {
+  width: var(--wb-section-bar-width, 3px);
+  height: var(--wb-section-bar-height, 18px);
+  flex-shrink: 0;
+  border-radius: var(--radius-chip);
+  background: var(--wb-section-bar-color, var(--wb-primary));
+}
+
+.wb-section-title-label {
+  margin: 0;
+  min-width: 0;
+  color: var(--wb-section-title-color, var(--wb-text));
+  font-size: var(--wb-section-title-size, 0.875rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 /* 通用 switch 开关 */
 .switch {
   position: relative;

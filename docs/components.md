@@ -389,6 +389,44 @@ el.innerHTML = "<!-- 任意内部内容 -->";
 
 滚动区域自带 `min-height: 0`、`overscroll-behavior: contain`，适合放进 flex 布局中避免撑开父容器和滚动穿透。
 
+## 小标题
+
+```ts
+import { sectionTitle } from "@vanadiry/web-base";
+```
+
+带主题色竖条的小标题，用于设置分组、管理区块、详情页小节等：
+
+```ts
+const html = sectionTitle("外观", {
+  extra: '<span class="text-xs text-sub">(3)</span>'
+});
+```
+
+也可以直接使用 class：
+
+```html
+<div class="wb-section-title">
+  <span class="wb-section-bar" aria-hidden="true"></span>
+  <h3 class="wb-section-title-label">外观</h3>
+  <span class="text-xs text-sub">(3)</span>
+</div>
+```
+
+`SectionTitleOptions`：
+
+- `as?: "h2" | "h3" | "h4" | "div" | "span"`：标题标签，默认 `h3`
+- `extra?: string`：标题后的附加 HTML，例如数量、按钮
+- `className?: string`：外层附加 class
+- `labelClassName?: string`：标题文字附加 class
+- `id?: string`：标题文字 id
+
+可通过 CSS 变量调整外观：
+
+- `--wb-section-title-gap`
+- `--wb-section-bar-width` / `--wb-section-bar-height` / `--wb-section-bar-color`
+- `--wb-section-title-color` / `--wb-section-title-size`
+
 ## 进度面板
 
 ```ts
