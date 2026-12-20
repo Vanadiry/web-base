@@ -55,7 +55,7 @@ disposeTheme(); // 移除系统主题监听
 - 文字：`--wb-text`、`--wb-sub`、`--wb-sub-dim`
 - 边框：`--wb-bord`、`--wb-bord-light`、`--wb-bord-mid`、`--wb-bord-strong`、`--wb-bord-xstrong`
 - 强调色：`--wb-primary`、`--wb-primary-solid`、`--wb-primary-bg`、`--wb-primary-glow`
-- 状态色：`--wb-success`、`--wb-success-bg`、`--wb-warning`、`--wb-warning-bg`、`--wb-danger`、`--wb-danger-bg`
+- 状态色：`--wb-success`、`--wb-success-bg`、`--wb-warning`、`--wb-warning-bg`、`--wb-danger`、`--wb-danger-bg`（`--wb-danger` 会随主题色调整：默认红色、粉色偏玫红、葱绿偏珊瑚红；`--wb-toast-error` 复用 `--wb-danger`）
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
 - 圆角与阴影：`--radius-card`、`--radius-control`、`--radius-chip`、`--radius-pill`、`--shadow-overlay`

@@ -28,8 +28,8 @@
   --wb-toast-progress-bg: #1a2833;
   --wb-toast-success: #68a868;
   --wb-toast-success-bg: #243624;
-  --wb-toast-error: #dc2626;
-  --wb-toast-error-bg: #3a1a1a;
+  --wb-toast-error: var(--wb-danger);
+  --wb-toast-error-bg: var(--wb-danger-bg);
   --wb-toast-warning: #e8a040;
   --wb-toast-warning-bg: #451a03;
   --wb-scrim: rgba(0, 0, 0, 0.45);
@@ -78,8 +78,8 @@ html.light {
   --wb-toast-progress-bg: #e8f0f8;
   --wb-toast-success: #4a9a4a;
   --wb-toast-success-bg: #e6f5e6;
-  --wb-toast-error: #dc2626;
-  --wb-toast-error-bg: #fee2e2;
+  --wb-toast-error: var(--wb-danger);
+  --wb-toast-error-bg: var(--wb-danger-bg);
   --wb-toast-warning: #d88810;
   --wb-toast-warning-bg: #fef3c7;
   --wb-scrim: rgba(0, 0, 0, 0.18);
@@ -104,6 +104,8 @@ html.light {
   --wb-primary-solid: #fb7299;
   --wb-primary-bg: #3f3037;
   --wb-primary-glow: rgba(251, 114, 153, 0.42);
+  --wb-danger: #d13b63;
+  --wb-danger-bg: #3b1d28;
 }
 
 html.light[data-theme-color="pink"] {
@@ -122,6 +124,8 @@ html.light[data-theme-color="pink"] {
   --wb-primary-solid: #fb7299;
   --wb-primary-bg: #fde8ef;
   --wb-primary-glow: rgba(251, 114, 153, 0.3);
+  --wb-danger: #d13b63;
+  --wb-danger-bg: #fbe1e8;
 }
 
 /* 主题色：葱绿（Miku Green） */
@@ -130,6 +134,8 @@ html.light[data-theme-color="pink"] {
   --wb-primary-solid: #39c5bb;
   --wb-primary-bg: #243b3a;
   --wb-primary-glow: rgba(57, 197, 187, 0.4);
+  --wb-danger: #cc4b46;
+  --wb-danger-bg: #3a211f;
   --wb-bg: #171c1c;
   --wb-surface: #1c2424;
   --wb-surface-alt: #222d2c;
@@ -148,6 +154,8 @@ html.light[data-theme-color="miku"] {
   --wb-primary-solid: #39c5bb;
   --wb-primary-bg: #e3f7f5;
   --wb-primary-glow: rgba(57, 197, 187, 0.3);
+  --wb-danger: #cc4b46;
+  --wb-danger-bg: #fbe3e1;
   --wb-bg: #f3f9f8;
   --wb-surface: #fcffff;
   --wb-surface-alt: #edf5f4;
