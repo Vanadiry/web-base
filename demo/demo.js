@@ -17,7 +17,7 @@ const messages = {
   "links.hint": "即将打开外部链接",
   "links.imagePreview": "图片预览",
   "links.licenseLoadFailed": "许可信息加载失败",
-  "links.licensesSubtitle": "第三方许可",
+  "links.licensesSubtitle": "web-base 使用的开源组件与图标许可",
   "links.noLicenses": "暂无许可信息",
   "links.title": "外部链接",
   "nav.expandHeader": "展开顶栏",

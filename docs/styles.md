@@ -92,7 +92,9 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-modal-body` / `.wb-modal-footer` | 标准弹窗内容滚动区与底部操作区 |
 | `.wb-modal-message` / `.wb-modal-link-row` | 弹窗消息文本与链接行 |
 | `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
-| `.license-item` / `.license-chevron` | 第三方许可折叠项与箭头旋转 |
+| `.wb-license-list` / `.wb-license-item` / `.wb-license-head` | 第三方许可列表与行布局 |
+| `.wb-license-body` / `.wb-license-text-frame` / `.wb-license-text` | 许可正文折叠区、圆角裁剪与滚动文本 |
+| `.license-item` / `.license-chevron` | 兼容旧许可折叠项类，及折叠箭头旋转 |
 | `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |
 | `.switch` / `.switch-input` / `.is-on` | Switch 开关轨道与隐藏 checkbox，配合 `switchHtml()` |
 | `.slider` | 原生 range 滑动条，支持 `--wb-slider-*` 变量和填充进度 |

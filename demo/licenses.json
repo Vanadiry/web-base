@@ -7,9 +7,25 @@
       "source": "https://github.com/Vanadiry/web-base",
       "subline": "公共前端基础层示例许可条目",
       "licenseText": ["example"]
+    },
+    {
+      "name": "示例图标集",
+      "author": "Example",
+      "license": "MIT",
+      "source": "https://example.com/icons",
+      "subline": "无正文许可条目示例，仅展示名称、作者、来源和许可标签"
+    },
+    {
+      "name": "示例组件库",
+      "author": "Example Team",
+      "license": "Apache-2.0",
+      "subline": "较长许可正文折叠示例",
+      "licenseText": ["short", "long"]
     }
   ],
   "texts": {
-    "example": "这是用于演示第三方许可弹窗的示例文本。\n\n实际项目中由各项目自己的 assets/licenses.json 提供真实许可内容。"
+    "example": "这是用于演示第三方许可弹窗的示例文本。\n\n实际项目中由各项目自己的 assets/licenses.json 提供真实许可内容。",
+    "short": "Copyright (c) Example\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software...",
+    "long": "这是一段较长的许可正文示例，用来展示内容区内部滚动效果。\n\n第一段：\nLorem ipsum dolor sit amet, consectetur adipiscing elit.\n\n第二段：\nSed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\n第三段：\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris.\n\n第四段：\nDuis aute irure dolor in reprehenderit in voluptate velit esse.\n\n第五段：\nExcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.\n\n第六段：\nDeserunt mollit anim id est laborum."
   }
 }

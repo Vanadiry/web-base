@@ -64,8 +64,8 @@ export async function openLicensesModal(): Promise<void> {
             const licenseText = data.texts && data.texts[key];
             if (!licenseText) return;
             textBlocks +=
-              '<div class="rounded-control border border-bord-mid bg-bg overflow-hidden">' +
-              '<div class="p-3 text-xs text-sub leading-relaxed whitespace-pre-wrap select-text max-h-48 overflow-y-auto">' +
+              '<div class="wb-license-text-frame">' +
+              '<div class="wb-license-text scroll-area scroll-area-thin select-text">' +
               escapeHtml(licenseText) +
               "</div>" +
               "</div>";
@@ -73,64 +73,64 @@ export async function openLicensesModal(): Promise<void> {
           const hasText = !!textBlocks;
           const source = item.source || item.url || "";
           const content =
-            '<div class="flex-1 min-w-0">' +
-            '<div class="flex items-center gap-1.5 min-w-0">' +
+            '<div class="wb-license-main">' +
+            '<div class="wb-license-title-row">' +
             (source
               ? '<button type="button" data-license-source="' +
                 escapeAttr(source) +
-                '" class="truncate text-sm text-text hover:text-primary hover:underline cursor-pointer border-0 bg-transparent p-0">' +
+                '" class="wb-license-name wb-license-source">' +
                 escapeHtml(item.name || "") +
                 "</button>"
-              : '<span class="truncate text-sm text-text">' +
+              : '<span class="wb-license-name">' +
                 escapeHtml(item.name || "") +
                 "</span>") +
             (item.author
-              ? '<span class="shrink-0 text-xs text-sub">' +
+              ? '<span class="wb-license-author">' +
                 escapeHtml(t("links.author", { author: item.author })) +
                 "</span>"
               : "") +
             "</div>" +
             (item.subline
-              ? '<div class="mt-1 text-xs text-sub leading-relaxed break-words">' +
+              ? '<div class="wb-license-subline">' +
                 escapeHtml(item.subline) +
                 "</div>"
               : "") +
             "</div>" +
-            '<span class="shrink-0 text-xs text-sub">' +
+            '<span class="wb-license-tag">' +
             escapeHtml(item.license || "") +
             "</span>" +
             (hasText
-              ? '<span class="license-chevron shrink-0 text-sub"></span>'
+              ? '<span class="license-chevron wb-license-chevron"></span>'
               : "");
           if (!hasText) {
             return (
-              '<div class="license-item border-b border-bord-light last:border-0">' +
-              '<div class="flex items-center gap-3 px-2 py-2.5">' +
+              '<div class="wb-license-item">' +
+              '<div class="wb-license-head">' +
               content +
               "</div>" +
               "</div>"
             );
           }
           return (
-            '<details class="license-item border-b border-bord-light last:border-0">' +
-            '<summary class="flex items-center gap-3 px-2 py-2.5 rounded-control cursor-pointer list-none hover:bg-active transition-colors">' +
+            '<details class="wb-license-item">' +
+            '<summary class="wb-license-head wb-license-summary">' +
             content +
             "</summary>" +
-            '<div class="px-2 pb-3 flex flex-col gap-2">' +
+            '<div class="wb-license-body">' +
             textBlocks +
             "</div>" +
             "</details>"
           );
         })
         .join("")
-    : '<div class="text-xs text-sub px-2 py-2">' +
+    : '<div class="wb-license-empty">' +
       escapeHtml(t("links.noLicenses")) +
       "</div>";
 
   const modal = createModal({
     title: t("settings.thirdPartyLicenses"),
     subtitle: t("links.licensesSubtitle"),
-    body,
+    body: '<div class="wb-license-list">' + body + "</div>",
     size: "lg",
     fill: true
   });
