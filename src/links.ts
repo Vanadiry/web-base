@@ -1,7 +1,6 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
-import { iconSrc } from "./icons";
-import { closeModal, showModal } from "./modal";
+import { closeModal, createModal } from "./modal";
 import { copyToClipboard, escapeAttr, escapeHtml } from "./utils";
 
 export interface ExternalUrlOptions {
@@ -49,38 +48,29 @@ export function highlightLinkHost(text: string): string {
   return escapeHtml(value);
 }
 
+export function modalLinkRow(url: string): string {
+  const urlAttr = escapeAttr(url);
+  return (
+    '<div class="wb-modal-link-row">' +
+    '<span class="wb-modal-link-url select-text" title="' +
+    urlAttr +
+    '">' +
+    highlightLinkHost(url) +
+    "</span>" +
+    "</div>"
+  );
+}
+
 export function externalUrlModal(
   url: string,
   opts: ExternalUrlOptions = {}
 ): HTMLDivElement {
   const urlAttr = escapeAttr(url);
-  const modal = showModal(
-    '<div class="flex flex-col">' +
-      '<div class="flex items-center justify-between gap-4 pl-2 pb-2.5 mb-2.5 border-b border-bord-light shrink-0">' +
-      '<div class="min-w-0">' +
-      '<div id="external-url-title" class="text-base font-bold">' +
-      escapeHtml(t("links.title")) +
-      "</div>" +
-      (opts.text
-        ? '<div class="text-xs text-sub mt-0.5 leading-relaxed">' +
-          opts.text +
-          "</div>"
-        : "") +
-      "</div>" +
-      '<button type="button" data-external-close aria-label="' +
-      escapeAttr(t("common.close")) +
-      '" class="modal-close"><img src="' +
-      escapeAttr(iconSrc("close", "svg/close.svg")) +
-      '" alt="" draggable="false"></button>' +
-      "</div>" +
-      '<div class="flex items-center gap-2 min-w-0 rounded-control px-2 py-1.5 hover:bg-active transition-colors">' +
-      '<span class="select-text text-[13px] text-text break-all min-w-0" title="' +
-      urlAttr +
-      '">' +
-      highlightLinkHost(url) +
-      "</span>" +
-      "</div>" +
-      '<div class="flex gap-2 mt-3">' +
+  const modal = createModal({
+    title: t("links.title"),
+    subtitle: opts.text,
+    body: modalLinkRow(url),
+    footer:
       '<button type="button" data-url="' +
       urlAttr +
       '" data-autofocus data-external-copy class="wb-btn flex-1">' +
@@ -88,22 +78,9 @@ export function externalUrlModal(
       "</button>" +
       '<button type="button" data-external-open class="wb-btn wb-btn-primary flex-1">' +
       escapeHtml(t("common.open")) +
-      "</button>" +
-      "</div>" +
-      "</div>"
-  );
-  modal.firstElementChild?.setAttribute(
-    "aria-labelledby",
-    "external-url-title"
-  );
-  const closeBtn = modal.querySelector<HTMLButtonElement>(
-    "[data-external-close]"
-  );
-  if (closeBtn) {
-    closeBtn.onclick = function () {
-      closeModal(modal);
-    };
-  }
+      "</button>",
+    headerDivider: true
+  });
   const copyBtn = modal.querySelector<HTMLButtonElement>(
     "[data-external-copy]"
   );
@@ -126,5 +103,5 @@ export function externalUrlModal(
 
 export function openExternalUrl(url: string): void {
   if (!url) return;
-  externalUrlModal(url, { text: escapeHtml(t("links.hint")) });
+  externalUrlModal(url, { text: t("links.hint") });
 }

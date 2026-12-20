@@ -1,8 +1,7 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
-import { iconSrc } from "./icons";
 import { externalUrlModal } from "./links";
-import { closeModal, showModal } from "./modal";
+import { createModal } from "./modal";
 import { showError } from "./toast";
 import { escapeAttr, escapeHtml } from "./utils";
 
@@ -128,38 +127,13 @@ export async function openLicensesModal(): Promise<void> {
       escapeHtml(t("links.noLicenses")) +
       "</div>";
 
-  const modal = showModal(
-    '<div class="flex flex-col flex-1 min-h-0">' +
-      '<div class="flex items-center justify-between gap-4 pl-2 pb-2.5 mb-2.5 border-b border-bord-light shrink-0">' +
-      '<div class="min-w-0">' +
-      '<div class="text-base font-bold">' +
-      escapeHtml(t("settings.thirdPartyLicenses")) +
-      "</div>" +
-      '<div class="text-xs text-sub truncate mt-0.5">' +
-      escapeHtml(t("links.licensesSubtitle")) +
-      "</div>" +
-      "</div>" +
-      '<button type="button" data-license-close aria-label="' +
-      escapeAttr(t("common.close")) +
-      '" class="modal-close"><img src="' +
-      escapeAttr(iconSrc("close", "svg/close.svg")) +
-      '" alt="" draggable="false"></button>' +
-      "</div>" +
-      '<div class="flex-1 min-h-0 overflow-y-auto">' +
-      body +
-      "</div>" +
-      "</div>",
-    true,
-    { fill: true }
-  );
-  const closeBtn = modal.querySelector<HTMLButtonElement>(
-    "[data-license-close]"
-  );
-  if (closeBtn) {
-    closeBtn.onclick = function () {
-      closeModal(modal);
-    };
-  }
+  const modal = createModal({
+    title: t("settings.thirdPartyLicenses"),
+    subtitle: t("links.licensesSubtitle"),
+    body,
+    size: "lg",
+    fill: true
+  });
   modal
     .querySelectorAll<HTMLButtonElement>("[data-license-source]")
     .forEach(function (btn) {

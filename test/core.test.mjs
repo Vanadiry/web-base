@@ -108,6 +108,50 @@ test("switchHtml relies on checkbox checked state", () => {
   assert.equal(unchecked.includes("is-on"), false);
 });
 
+test("modal block helpers", () => {
+  wb.configure({ icons: { close: "/close.svg" } });
+  const header = wb.modalHeader({
+    title: "A&B",
+    subtitle: "<sub>",
+    closeLabel: "Close"
+  });
+  assert.match(header, /wb-modal-header/);
+  assert.match(header, /A&amp;B/);
+  assert.match(header, /&lt;sub&gt;/);
+  assert.match(header, /data-modal-close/);
+  assert.match(header, /\/close\.svg/);
+
+  assert.equal(header.includes("wb-modal-header-divided"), false);
+  assert.match(
+    wb.modalHeader({ title: "Divided", divider: true }),
+    /wb-modal-header-divided/
+  );
+
+  const body = wb.modalBody("<p>x</p>");
+  assert.match(body, /wb-modal-body/);
+  assert.match(body, /scroll-area-thin/);
+  assert.match(wb.modalBody("x", { scroll: false }), /wb-modal-body-static/);
+
+  assert.match(wb.modalFooter("<button>x</button>"), /wb-modal-footer/);
+  assert.equal(
+    wb.modalFooter("<button>x</button>").includes("wb-modal-footer-divided"),
+    false
+  );
+  assert.match(
+    wb.modalFooter("<button>x</button>", { divider: true }),
+    /wb-modal-footer-divided/
+  );
+  assert.match(wb.modalDivider(), /wb-modal-divider/);
+  assert.match(
+    wb.modalHeader({ title: "No close", close: false }),
+    /^(?!.*data-modal-close).*$/
+  );
+  const link = wb.modalLinkRow("https://example.com/a?b=1");
+  assert.match(link, /wb-modal-link-row/);
+  assert.match(link, /https:\/\/example\.com/);
+  wb.configure({});
+});
+
 test("scrollAreaClass combinations", () => {
   assert.equal(wb.scrollAreaClass(), "scroll-area");
   assert.equal(

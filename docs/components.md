@@ -20,23 +20,115 @@ import {
 } from "@vanadiry/web-base";
 ```
 
-### `showModal(html, wide?, opts?)`
+### 弹窗结构与尺寸
 
-创建居中弹窗，返回遮罩 DOM 元素。
+弹窗分为三层：
 
-- `html`：弹窗内容 HTML，会作为卡片内部内容插入
-- `wide`：默认 `false`；`true` 时最大宽度约 `800px`
-- `opts.fill`：填充模式，使用更宽更高的卡片（`h-[85vh]`）
+1. **壳层**：`showModal` / `createModal` 负责遮罩、动画、焦点限制、Esc/遮罩关闭、滚动锁定
+2. **内容块**：`modalHeader`、`modalBody`、`modalFooter`、`modalCloseButton` 负责标准布局，内部内容完全自由
+3. **常用组合**：`confirmDialog`、`externalUrlModal`、`openLicensesModal` 由基础块合成
+
+尺寸：
+
+- `sm`：约 440px，确认弹窗
+- `md`：约 520px，默认内容/表单/外部链接弹窗
+- `lg`：约 800px，宽列表、编辑类弹窗
+- 所有尺寸最大高度 `85vh`；`fill: true` 时固定为 `85vh` 并让 body 内部滚动
+
+#### `createModal(options)`
+
+按标准结构组合弹窗，返回遮罩 DOM 元素：
+
+```ts
+const modal = createModal({
+  title: "编辑条目",
+  subtitle: "可选副标题",
+  size: "md", // "sm" | "md" | "lg"
+  body: modalBody("任意内容"),
+  footer: '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-close>完成</button>',
+  close: true
+});
+```
+
+`ModalContentOptions`：
+
+- `title?` / `subtitle?`：标题与副标题（纯文本，自动转义）
+- `body?`：内容 HTML 或内容块组合结果
+- `footer?`：底部操作 HTML
+- `size?`：`"sm" | "md" | "lg"`
+- `fill?`：固定 85vh 填充高度
+- `close?`：是否显示右上角叉号，默认 `true`
+- `ariaLabel?`：无标题时的无障碍标签
+- `headerDivider?` / `footerDivider?`：是否显示标题栏底部 / 底部操作区顶部分隔线，默认均为 `false`
+
+分隔线默认不显示。可以按需开关，也可以把分隔线当成独立内容块插入：
+
+```ts
+const html =
+  modalHeader({ title: "标题", divider: true }) +
+  modalBody(
+    "<div>第一段</div>" +
+      modalDivider() +
+      "<div>第二段</div>"
+  ) +
+  modalFooter(actions, { divider: true });
+```
+
+#### 内容块
+
+```ts
+import {
+  modalHeader,
+  modalBody,
+  modalFooter,
+  modalDivider,
+  modalCloseButton
+} from "@vanadiry/web-base";
+
+const html =
+  modalHeader({
+    title: "标题",
+    subtitle: "副标题",
+    closeLabel: "关闭"
+  }) +
+  modalBody('<div>任意内容</div>') +
+  modalFooter(
+    '<button type="button" class="wb-btn flex-1" data-modal-close>取消</button>' +
+      '<button type="button" class="wb-btn wb-btn-primary flex-1">确定</button>'
+  );
+```
+
+- `modalHeader(options)`：标题栏 + 可选副标题 + 叉号，`divider: true` 时显示底部分隔线
+- `modalBody(content, { scroll? })`：内容区，默认带细滚动条；`scroll: false` 时不内部滚动
+- `modalFooter(actions, { divider? })`：底部操作区，`divider: true` 时显示顶部分隔线
+- `modalDivider()`：独立分隔线元素，可插入任意内容块之间
+- `modalCloseButton(label?)`：叉号按钮，带 `data-modal-close`，点击自动关闭所在弹窗
+- 链接行可在 `links` 模块使用 `modalLinkRow(url)` 组合
+
+#### `showModal(html, opts?)` / `showModal(html, wide?, opts?)`
+
+创建自定义弹窗，返回遮罩元素。适合直接传原始内容或自己组合内容块。
+
+```ts
+// 新写法
+const modal = showModal('<div class="wb-modal-layout">...</div>', {
+  size: "md",
+  fill: false
+});
+
+// 兼容旧写法
+const wideModal = showModal("<div>内容</div>", true, { fill: false });
+```
+
+- `opts.size`：`"sm" | "md" | "lg"`
+- `opts.fill`：固定 85vh 填充高度
+- `wide: true` 等价于 `size: "lg"`
 - 支持点击遮罩关闭（按下和松开都落在遮罩上才触发，避免拖选误关）
 - 支持 `Esc` 关闭
 - 自动锁定 `#page-scroll` 滚动
 - 焦点限制在弹窗内，关闭后归还焦点
+- 内容中的 `[data-modal-close]` 点击会自动关闭弹窗
 - 关闭带 200ms 淡出，减少动效时立即关闭
-
-```ts
-const modal = showModal('<div class="p-4">内容</div>', true);
-modal.querySelector("#cancel")?.addEventListener("click", () => closeModal(modal));
-```
 
 ### `closeModal(el)`
 
@@ -44,7 +136,7 @@ modal.querySelector("#cancel")?.addEventListener("click", () => closeModal(modal
 
 ### `confirmDialog(msg, cb, opts?)` / `confirmAction(...)`
 
-确认弹窗，返回遮罩元素。点击确认按钮后自动关闭并执行 `cb`。
+确认弹窗，由 `createModal({ size: "sm" })` 组合标题、消息和底部确认/取消按钮。点击确认按钮后自动关闭并执行 `cb`。
 
 ```ts
 confirmDialog("确定要删除吗？", () => removeItem(), {
@@ -150,6 +242,7 @@ Toast 支持悬浮/聚焦暂停倒计时、页面隐藏暂停、多条堆叠、�
 import {
   copyButton,
   highlightLinkHost,
+  modalLinkRow,
   externalUrlModal,
   openExternalUrl
 } from "@vanadiry/web-base";
@@ -157,6 +250,7 @@ import {
 
 - `copyButton(btn, text?)`：复制到剪贴板，按钮文字短暂显示 `common.copied` / `common.copyFailed`；`text` 未传时读取 `btn.dataset.url`
 - `highlightLinkHost(text)`：返回转义后的 HTML，高亮 URL 主机名
+- `modalLinkRow(url)`：返回标准弹窗链接行 HTML，可直接放入 `modalBody`
 - `externalUrlModal(url, { text? })`：创建外部链接弹窗，显示复制和打开按钮；只允许 http/https
 - `openExternalUrl(url)`：调用 `externalUrlModal`，提示文案使用 `links.hint`
 - 打开行为使用 `configure().openUrl`

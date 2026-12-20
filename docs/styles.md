@@ -79,6 +79,12 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.scroll-area-thin` / `.scroll-area-hidden` | 滚动区域使用细滚动条 / 隐藏滚动条 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
 | `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
+| `.wb-modal` / `.wb-modal-sm/md/lg` / `.wb-modal-fill` | 标准模态弹窗卡片与尺寸 |
+| `.wb-modal-header` / `.wb-modal-title` / `.wb-modal-subtitle` | 标准弹窗标题栏，默认无分隔线 |
+| `.wb-modal-header-divided` / `.wb-modal-footer-divided` | 可选标题栏底部 / 底部操作区顶部分隔线 |
+| `.wb-modal-divider` | 可插入内容块之间的独立分隔线 |
+| `.wb-modal-body` / `.wb-modal-footer` | 标准弹窗内容滚动区与底部操作区 |
+| `.wb-modal-message` / `.wb-modal-link-row` | 弹窗消息文本与链接行 |
 | `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
 | `.license-item` / `.license-chevron` | 第三方许可折叠项与箭头旋转 |
 | `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |

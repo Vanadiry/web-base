@@ -1,9 +1,48 @@
 import { getConfig } from "./config";
 import { t } from "./i18n";
-import { escapeHtml, motionDuration, prefersReducedMotion } from "./utils";
+import { iconSrc } from "./icons";
+import {
+  escapeAttr,
+  escapeHtml,
+  motionDuration,
+  prefersReducedMotion
+} from "./utils";
+
+export type ModalSize = "sm" | "md" | "lg";
 
 export interface ModalOptions {
   fill?: boolean;
+  size?: ModalSize;
+}
+
+export interface ModalHeaderOptions {
+  title?: string;
+  subtitle?: string;
+  close?: boolean;
+  closeLabel?: string;
+  titleId?: string;
+  /** 是否显示标题栏底部分隔线，默认 false */
+  divider?: boolean;
+}
+
+export interface ModalFooterOptions {
+  /** 是否显示底部操作区顶部分隔线，默认 false */
+  divider?: boolean;
+}
+
+export interface ModalContentOptions {
+  title?: string;
+  subtitle?: string;
+  body?: string;
+  footer?: string;
+  size?: ModalSize;
+  fill?: boolean;
+  close?: boolean;
+  ariaLabel?: string;
+  /** 标题栏底部分隔线，默认 false */
+  headerDivider?: boolean;
+  /** 底部操作区顶部分隔线，默认 false */
+  footerDivider?: boolean;
 }
 
 export interface ConfirmOptions {
@@ -19,6 +58,7 @@ interface ModalElement extends HTMLDivElement {
 
 let modalScrollLocks = 0;
 let modalPrevPageOverflow = "";
+let modalSeq = 0;
 
 function pageScroll(): HTMLElement | null {
   return document.getElementById("page-scroll");
@@ -54,27 +94,133 @@ export function modalFocusables(root: ParentNode): HTMLElement[] {
   );
 }
 
+// 关闭按钮：配合 showModal 的 data-modal-close 自动关闭
+export function modalCloseButton(label?: string): string {
+  const closeLabel = label || t("common.close");
+  return (
+    '<button type="button" class="modal-close" data-modal-close aria-label="' +
+    escapeAttr(closeLabel) +
+    '"><img src="' +
+    escapeAttr(iconSrc("close", "svg/close.svg")) +
+    '" alt="" draggable="false"></button>'
+  );
+}
+
+// 标准弹窗标题栏：plain text 标题/副标题 + 右上角关闭按钮
+export function modalHeader(options: ModalHeaderOptions = {}): string {
+  const title = options.title
+    ? '<div class="wb-modal-title"' +
+      (options.titleId ? ' id="' + escapeAttr(options.titleId) + '"' : "") +
+      ">" +
+      escapeHtml(options.title) +
+      "</div>"
+    : "";
+  const subtitle = options.subtitle
+    ? '<div class="wb-modal-subtitle">' +
+      escapeHtml(options.subtitle) +
+      "</div>"
+    : "";
+  const heading =
+    title || subtitle
+      ? '<div class="min-w-0">' + title + subtitle + "</div>"
+      : "";
+  const close =
+    options.close === false ? "" : modalCloseButton(options.closeLabel);
+  if (!heading && !close) return "";
+  return (
+    '<div class="wb-modal-header' +
+    (!heading ? " wb-modal-header-bare" : "") +
+    (options.divider ? " wb-modal-header-divided" : "") +
+    '">' +
+    heading +
+    close +
+    "</div>"
+  );
+}
+
+// 弹窗分隔线元素，可插入在任意内容块之间
+export function modalDivider(): string {
+  return '<div class="wb-modal-divider" role="separator"></div>';
+}
+
+// 标准弹窗内容区；默认使用细滚动条
+export function modalBody(
+  content: string,
+  options: { scroll?: boolean } = {}
+): string {
+  return (
+    '<div class="wb-modal-body' +
+    (options.scroll === false ? " wb-modal-body-static" : " scroll-area-thin") +
+    '">' +
+    content +
+    "</div>"
+  );
+}
+
+export function modalFooter(
+  actions: string,
+  options: ModalFooterOptions = {}
+): string {
+  return (
+    '<div class="wb-modal-footer' +
+    (options.divider ? " wb-modal-footer-divided" : "") +
+    '">' +
+    actions +
+    "</div>"
+  );
+}
+
+// 由内容块组合出一个标准弹窗
+export function createModal(options: ModalContentOptions): HTMLDivElement {
+  const titleId = options.title ? "wb-modal-title-" + ++modalSeq : "";
+  const header =
+    options.title || options.subtitle
+      ? modalHeader({
+          title: options.title,
+          subtitle: options.subtitle,
+          close: options.close,
+          titleId,
+          divider: options.headerDivider
+        })
+      : options.close !== false
+        ? modalHeader({ close: true })
+        : "";
+  const body = options.body !== undefined ? modalBody(options.body) : "";
+  const footer = options.footer
+    ? modalFooter(options.footer, { divider: options.footerDivider })
+    : "";
+  const modal = showModal(
+    '<div class="wb-modal-layout">' + header + body + footer + "</div>",
+    {
+      size: options.size,
+      fill: options.fill
+    }
+  );
+  const card = modal.querySelector<HTMLElement>(".wb-modal");
+  if (card) {
+    if (titleId) card.setAttribute("aria-labelledby", titleId);
+    else if (options.ariaLabel)
+      card.setAttribute("aria-label", options.ariaLabel);
+  }
+  return modal;
+}
+
 export function confirmDialog(
   msg: string,
   cb: () => void,
   opts: ConfirmOptions = {}
 ): HTMLDivElement {
-  const title = opts.title
-    ? '<div class="text-base font-bold mb-2">' +
-      escapeHtml(opts.title) +
-      "</div>"
-    : "";
   const okText = opts.okText || t("common.confirm");
   const okClass = opts.danger
     ? "wb-btn wb-btn-danger flex-1"
     : "wb-btn wb-btn-primary flex-1";
-  const el = showModal(
-    "<div>" +
-      title +
-      '<p id="confirm-msg" class="text-sm mb-4 leading-relaxed whitespace-pre-line min-h-0 overflow-y-auto thin-scroll">' +
+  const el = createModal({
+    title: opts.title,
+    body:
+      '<p id="confirm-msg" class="wb-modal-message">' +
       escapeHtml(msg) +
-      "</p>" +
-      '<div class="flex gap-2">' +
+      "</p>",
+    footer:
       '<button id="btn-confirm-cancel" type="button" data-autofocus class="wb-btn flex-1">' +
       escapeHtml(t("common.cancel")) +
       "</button>" +
@@ -82,11 +228,16 @@ export function confirmDialog(
       okClass +
       '">' +
       escapeHtml(okText) +
-      "</button>" +
-      "</div>" +
-      "</div>"
-  );
-  el.firstElementChild?.setAttribute("aria-labelledby", "confirm-msg");
+      "</button>",
+    size: "sm",
+    close: false
+  });
+  if (!opts.title) {
+    el.querySelector(".wb-modal")?.setAttribute(
+      "aria-labelledby",
+      "confirm-msg"
+    );
+  }
   const confirmBtn = el.querySelector<HTMLButtonElement>("#btn-confirm-exec");
   const cancelBtn = el.querySelector<HTMLButtonElement>("#btn-confirm-cancel");
   if (confirmBtn) {
@@ -114,11 +265,23 @@ export function confirmAction(
   return confirmDialog(msg, cb, opts);
 }
 
+export function showModal(html: string, opts?: ModalOptions): HTMLDivElement;
 export function showModal(
   html: string,
-  wide = false,
-  opts: ModalOptions = {}
+  wide?: boolean,
+  opts?: ModalOptions
+): HTMLDivElement;
+export function showModal(
+  html: string,
+  wideOrOpts: boolean | ModalOptions = false,
+  maybeOpts: ModalOptions = {}
 ): HTMLDivElement {
+  const opts =
+    typeof wideOrOpts === "object" && wideOrOpts !== null
+      ? wideOrOpts
+      : maybeOpts;
+  const wide = typeof wideOrOpts === "boolean" ? wideOrOpts : false;
+  const size: ModalSize = opts.size || (wide ? "lg" : "md");
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ModalElement;
   el.style.zIndex = String(getConfig().zIndex.modal);
@@ -141,6 +304,13 @@ export function showModal(
     downOnOverlay = false;
     upOnOverlay = false;
   };
+  el.addEventListener("click", function (e) {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target && target.closest("[data-modal-close]")) {
+      e.preventDefault();
+      closeModal(el);
+    }
+  });
 
   // 关闭后把焦点还给打开弹窗的元素
   el._prevFocus = document.activeElement;
@@ -164,26 +334,19 @@ export function showModal(
     }
   });
 
-  const size = opts.fill
-    ? "w-[min(800px,calc(100vw-32px))] h-[85vh]"
-    : wide
-      ? "w-[min(800px,calc(100vw-32px))]"
-      : "w-[min(520px,calc(100vw-32px))]";
-  const cardCls = opts.fill
-    ? "flex flex-col overflow-hidden"
-    : "max-h-[85vh] overflow-y-auto";
-  el.innerHTML =
-    '<div class="bg-surface-alt border border-bord rounded-card p-4 ' +
+  const cardClass =
+    "wb-modal wb-modal-" +
     size +
-    " " +
-    cardCls +
-    " shadow-overlay" +
-    (reduceMotion ? "" : " transition-all duration-200") +
+    (opts.fill ? " wb-modal-fill" : "") +
+    (reduceMotion ? "" : " transition-all duration-200");
+  el.innerHTML =
+    '<div class="' +
+    cardClass +
     '" role="dialog" aria-modal="true"' +
     (reduceMotion ? "" : ' style="opacity:0;transform:scale(.95)"') +
-    ">" +
+    '><div class="wb-modal-content">' +
     html +
-    "</div>";
+    "</div></div>";
   document.body.appendChild(el);
   // 先提交初始样式，确保后续 rAF 修改能触发过渡动画
   el.getBoundingClientRect();
