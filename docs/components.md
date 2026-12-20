@@ -376,10 +376,14 @@ el.innerHTML = "<!-- 任意内部内容 -->";
   <!-- 内部内容 -->
 </div>
 
-<div class="scroll-area scroll-area-thin p-3 max-h-[calc(100vh-8rem)]">
-  <!-- 内部内容 -->
+<div class="scroll-area-frame bg-surface-alt rounded-control">
+  <div class="scroll-area scroll-area-thin p-3 max-h-[calc(100vh-8rem)]">
+    <!-- 内部内容 -->
+  </div>
 </div>
 ```
+
+> 需要给滚动区域加边框、圆角或背景时，建议像上面这样套一层 `.scroll-area-frame`：由外层负责 `overflow: hidden` 和圆角，内层只负责滚动。Chromium 中自定义 `::-webkit-scrollbar` 会盖住直接写在滚动容器上的右侧圆角，外层 frame 可以避免这个问题。
 
 `ScrollAreaOptions`：
 

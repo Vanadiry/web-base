@@ -90,6 +90,19 @@ html:not([data-wb-allow-image-drag]) img {
   -webkit-overflow-scrolling: touch;
 }
 
+/* 需要圆角/边框/背景时套一层 frame，由外层裁剪滚动条和内容 */
+.scroll-area-frame {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scroll-area-frame > .scroll-area {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
 .scroll-area-x {
   overflow-x: auto;
   overflow-y: hidden;

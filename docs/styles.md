@@ -76,6 +76,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.wb-section-title` / `.wb-section-bar` / `.wb-section-title-label` | 带主题色竖条的小标题，支持 `--wb-section-*` 变量 |
 | `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |
+| `.scroll-area-frame` | 滚动区域外层圆角/边框裁剪容器，避免自定义滚动条盖住右侧圆角 |
 | `.scroll-area-x` / `.scroll-area-both` | 横向 / 双向独立滚动容器 |
 | `.scroll-area-thin` / `.scroll-area-hidden` | 滚动区域使用细滚动条 / 隐藏滚动条 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
