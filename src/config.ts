@@ -5,6 +5,7 @@ export interface ThemeConfig {
   colorStorageKey: string;
   defaultMode: ThemeMode;
   defaultColor: string;
+  colors: string[];
 }
 
 export interface ToastConfig {
@@ -46,7 +47,8 @@ export const defaultConfig: WebBaseConfig = {
     storageKey: "theme",
     colorStorageKey: "theme_color",
     defaultMode: "auto",
-    defaultColor: "default"
+    defaultColor: "default",
+    colors: ["default"]
   },
   toast: {
     maxVisible: 5,
