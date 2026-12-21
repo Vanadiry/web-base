@@ -338,6 +338,19 @@ test("card helper", () => {
   assert.match(row, /class="wb-card-media"/);
   assert.match(row, /<span class="wb-text-highlight">标<\/span>题/);
   assert.match(row, /class="wb-card-trailing">#123<\/span>/);
+  const limited = wb.card({
+    title: "标题",
+    detail: "很长很长的详情文本，中间包含高亮词，后面还有更多内容",
+    highlight: "高亮词",
+    lines: { detail: 1 },
+    lineChars: 8
+  });
+  assert.match(
+    limited,
+    /class="wb-card-detail wb-card-clamp" style="--wb-card-lines:1"/
+  );
+  assert.match(limited, /<span class="wb-text-highlight">高亮词<\/span>/);
+  assert.equal(limited.includes("…"), true);
 
   const action = wb.card({
     action: "open-item",

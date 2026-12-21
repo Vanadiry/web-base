@@ -4,20 +4,18 @@ import { escapeAttr, escapeHtml } from "./utils";
 export interface HighlightTextOptions {
   /** 是否区分大小写，默认 false */
   caseSensitive?: boolean;
+  /** 最大保留字符数，传入时超出会截断并加省略号 */
+  maxLength?: number;
+  /** 截断时优先将高亮匹配放在中间，默认 true */
+  keepMatch?: boolean;
 }
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// 按普通文本或关键词列表高亮匹配片段，输入文本和关键词都会转义
-export function highlightText(
-  text: unknown,
-  query: string | string[] | undefined,
-  options: HighlightTextOptions = {}
-): string {
-  const source = text == null ? "" : String(text);
-  const queries = (Array.isArray(query) ? query : query ? [query] : [])
+function normalizeQueries(query: string | string[] | undefined): string[] {
+  return (Array.isArray(query) ? query : query ? [query] : [])
     .map(function (item) {
       return String(item);
     })
@@ -27,12 +25,29 @@ export function highlightText(
     .sort(function (a, b) {
       return b.length - a.length;
     });
-  if (!queries.length) return escapeHtml(source);
-  const flags = options.caseSensitive ? "g" : "gi";
-  const pattern = new RegExp(queries.map(escapeRegExp).join("|"), flags);
+}
+
+function buildPattern(
+  queries: string[],
+  caseSensitive: boolean
+): RegExp | null {
+  if (!queries.length) return null;
+  return new RegExp(
+    queries.map(escapeRegExp).join("|"),
+    caseSensitive ? "g" : "gi"
+  );
+}
+
+function wrapHighlight(
+  source: string,
+  queries: string[],
+  options: HighlightTextOptions
+): string {
+  const pattern = buildPattern(queries, !!options.caseSensitive);
+  if (!pattern) return escapeHtml(source);
   let out = "";
   let last = 0;
-  source.replace(pattern, function (match, offset: number) {
+  source.replace(pattern, function (match: string, offset: number) {
     if (offset > last) out += escapeHtml(source.slice(last, offset));
     out += '<span class="wb-text-highlight">' + escapeHtml(match) + "</span>";
     last = offset + match.length;
@@ -40,6 +55,54 @@ export function highlightText(
   });
   if (last < source.length) out += escapeHtml(source.slice(last));
   return out;
+}
+
+// 按普通文本或关键词列表高亮匹配片段，输入文本和关键词都会转义
+export function highlightText(
+  text: unknown,
+  query: string | string[] | undefined,
+  options: HighlightTextOptions = {}
+): string {
+  let source = text == null ? "" : String(text);
+  const queries = normalizeQueries(query);
+  const maxLength = options.maxLength;
+  if (!queries.length && maxLength === undefined) {
+    return escapeHtml(source);
+  }
+  let prefix = "";
+  let suffix = "";
+  if (maxLength !== undefined && maxLength > 0 && source.length > maxLength) {
+    const limit = Math.max(1, Math.floor(maxLength));
+    let start = 0;
+    let end = limit;
+    if (queries.length && options.keepMatch !== false) {
+      const pattern = buildPattern(queries, !!options.caseSensitive);
+      const match = pattern ? pattern.exec(source) : null;
+      if (match && match.index >= 0) {
+        const matchStart = match.index;
+        const matchEnd = matchStart + match[0].length;
+        const matchLength = matchEnd - matchStart;
+        const budget = Math.max(limit, matchLength);
+        const leftBudget = Math.floor((budget - matchLength) / 2);
+        start = Math.max(0, matchStart - leftBudget);
+        end = Math.min(
+          source.length,
+          matchEnd + (budget - matchLength - leftBudget)
+        );
+        if (start === 0) end = Math.min(source.length, budget);
+        else if (end === source.length)
+          start = Math.max(0, source.length - budget);
+      }
+    }
+    if (start > 0) prefix = "…";
+    if (end < source.length) suffix = "…";
+    source = source.slice(start, end);
+  }
+  return (
+    escapeHtml(prefix) +
+    wrapHighlight(source, queries, options) +
+    escapeHtml(suffix)
+  );
 }
 
 export interface CardSectionOptions {
@@ -93,6 +156,15 @@ export interface CardOptions {
   content?: string;
   /** 高亮关键词，可用于 title、subtitle、detail 和 text */
   highlight?: string | string[];
+  /** 文本行数限制，按字段配置 */
+  lines?: {
+    title?: number;
+    subtitle?: number;
+    detail?: number;
+    text?: number;
+  };
+  /** 高亮截断时每行估算字符数，默认 24 */
+  lineChars?: number;
   highlightCaseSensitive?: boolean;
   /** 文本区域最大高度，默认 12rem */
   maxHeight?: string;
@@ -127,9 +199,48 @@ export function card(options: CardOptions): string {
   const highlightOptions: HighlightTextOptions = {
     caseSensitive: options.highlightCaseSensitive
   };
-  function field(value?: string): string {
+  function lineLimit(
+    fieldName: "title" | "subtitle" | "detail" | "text"
+  ): number {
+    const specified = options.lines && options.lines[fieldName];
+    if (specified !== undefined) return Math.max(0, Math.floor(specified));
+    return fieldName === "title" || fieldName === "subtitle" ? 1 : 0;
+  }
+
+  function field(
+    value: string | undefined,
+    fieldName: "title" | "subtitle" | "detail" | "text"
+  ): string {
     if (value === undefined) return "";
-    return highlightText(value, highlight, highlightOptions);
+    const lines = lineLimit(fieldName);
+    const maxLength =
+      highlight && lines > 0
+        ? lines * Math.max(1, Math.floor(options.lineChars || 24))
+        : undefined;
+    return highlightText(value, highlight, {
+      ...highlightOptions,
+      maxLength: maxLength,
+      keepMatch: true
+    });
+  }
+
+  function clampClass(
+    fieldName: "title" | "subtitle" | "detail" | "text"
+  ): string {
+    const lines = lineLimit(fieldName);
+    if (fieldName === "title" || fieldName === "subtitle") {
+      return lines > 1 ? " wb-card-clamp" : "";
+    }
+    return lines > 0 ? " wb-card-clamp" : "";
+  }
+
+  function clampStyle(
+    fieldName: "title" | "subtitle" | "detail" | "text"
+  ): string {
+    const lines = lineLimit(fieldName);
+    const shouldClamp =
+      fieldName === "title" || fieldName === "subtitle" ? lines > 1 : lines > 0;
+    return shouldClamp ? "--wb-card-lines:" + lines : "";
   }
 
   const media = mediaHtml(options);
@@ -171,11 +282,25 @@ export function card(options: CardOptions): string {
       options.title !== undefined || options.subtitle !== undefined
         ? '<div class="wb-card-title-row">' +
           (options.title !== undefined
-            ? '<span class="wb-card-title">' + field(options.title) + "</span>"
+            ? '<span class="wb-card-title' +
+              clampClass("title") +
+              '"' +
+              (clampStyle("title")
+                ? ' style="' + clampStyle("title") + '"'
+                : "") +
+              ">" +
+              field(options.title, "title") +
+              "</span>"
             : "") +
           (options.subtitle !== undefined
-            ? '<span class="wb-card-subtitle">' +
-              field(options.subtitle) +
+            ? '<span class="wb-card-subtitle' +
+              clampClass("subtitle") +
+              '"' +
+              (clampStyle("subtitle")
+                ? ' style="' + clampStyle("subtitle") + '"'
+                : "") +
+              ">" +
+              field(options.subtitle, "subtitle") +
               "</span>"
             : "") +
           "</div>"
@@ -186,7 +311,15 @@ export function card(options: CardOptions): string {
       '<div class="wb-card-main">' +
       titleRow +
       (options.detail !== undefined
-        ? '<div class="wb-card-detail">' + field(options.detail) + "</div>"
+        ? '<div class="wb-card-detail' +
+          clampClass("detail") +
+          '"' +
+          (clampStyle("detail")
+            ? ' style="' + clampStyle("detail") + '"'
+            : "") +
+          ">" +
+          field(options.detail, "detail") +
+          "</div>"
         : "") +
       "</div>" +
       (options.trailing !== undefined
@@ -205,15 +338,21 @@ export function card(options: CardOptions): string {
     } else if (options.scrollbar !== "auto") {
       textClasses.push("scroll-area-thin");
     }
-    const style = options.maxHeight
-      ? ' style="--wb-text-box-max-height:' +
-        escapeAttr(options.maxHeight) +
-        '"'
+    if (clampClass("text")) textClasses.push("wb-card-clamp");
+    const styleParts: string[] = [];
+    if (options.maxHeight) {
+      styleParts.push(
+        "--wb-text-box-max-height:" + escapeAttr(options.maxHeight)
+      );
+    }
+    if (clampStyle("text")) styleParts.push(clampStyle("text"));
+    const style = styleParts.length
+      ? ' style="' + styleParts.join(";") + '"'
       : "";
     const content =
       options.textHtml !== undefined
         ? options.textHtml
-        : field(options.text || "");
+        : field(options.text || "", "text");
     text =
       '<div class="' +
       escapeAttr(textClasses.join(" ")) +

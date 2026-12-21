@@ -769,6 +769,23 @@ button.wb-card {
   overflow-wrap: anywhere;
 }
 
+.wb-card-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--wb-card-lines, 1);
+  overflow: hidden;
+}
+
+.wb-card-title.wb-card-clamp,
+.wb-card-subtitle.wb-card-clamp {
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.wb-text-box-content.wb-card-clamp {
+  white-space: normal;
+}
+
 .wb-card-trailing {
   max-width: 35%;
   flex-shrink: 0;

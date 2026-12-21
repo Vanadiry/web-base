@@ -119,6 +119,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-card-media` / `.wb-card-main` / `.wb-card-title-row` | 行式卡片媒体、主内容和标题行 |
 | `.wb-card-title` / `.wb-card-subtitle` / `.wb-card-detail` / `.wb-card-trailing` | 行式卡片标题、副标题、详情和右侧指标 |
 | `.wb-card-content` / `.wb-card-section` / `.wb-card-divider` | 复杂卡片内容容器、内容块和分隔线 |
+| `.wb-card-clamp` | 基于 CSS 变量 `--wb-card-lines` 的多行截断 |
 | `.wb-text-box` / `.wb-text-box-content` | 文本卡片和独立滚动文本区域 |
 | `.wb-text-highlight` | 文本关键词高亮标记 |
 | `.license-item` / `.license-chevron` | 兼容旧许可折叠项类，及折叠箭头旋转 |

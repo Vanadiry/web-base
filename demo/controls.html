@@ -487,9 +487,11 @@
           image: "./avatar.svg",
           title: "搜索结果示例",
           subtitle: "副标题",
-          detail: "详情信息可以放在标题下方，右侧显示 ID 或数量。",
+          detail:
+            "详情信息可以放在标题下方，右侧显示 ID 或数量。这是一段较长的详情文本，用于展示截断与高亮居中。",
           trailing: "#123",
-          highlight: "示例",
+          highlight: ["示例", "数量"],
+          lines: { detail: 1 },
           className: "wb-hover-border"
         }) +
         wb.card({
