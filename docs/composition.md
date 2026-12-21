@@ -144,6 +144,12 @@ Tooltip 是“紧凑信息表面 + 悬浮/固定控制器”，不复用 Card �
 - **行为**：`initTopbarBehavior()` 负责窄屏菜单、矮屏收起、恢复条、多顶栏独立实例和可选 `mergeCollapsed`；`collapseTopbar()` / `expandTopbar()` / `toggleTopbar()` 等 API 可编程控制。
 - **边界**：库不固定顶栏内容，也不自动计算多顶栏总高度；需要时由项目设置 `--topbar-h` 或使用顶栏自身布局。
 
+### 表单输入
+
+- **结构**：`<input class="wb-input">` 或 `<textarea class="wb-textarea">`，尺寸修饰使用 `.wb-input-xs` / `.wb-input-lg`
+- **样式**：高度、内边距、圆角、描边和背景沿用控件尺寸与表面变量
+- **状态**：hover 增强描边、disabled 降低透明度、`aria-invalid="true"` 使用危险色描边；焦点轮廓沿用全局 `:focus-visible`
+
 ### Switch 与 Slider
 
 - **Switch**：`.switch` + `.switch-input` + `.switch::after` 轨道/滑块，`switchHtml()` 生成结构，圆角由 `--wb-switch-radius` / `--wb-switch-thumb-radius` 控制。

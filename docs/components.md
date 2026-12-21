@@ -465,6 +465,20 @@ el.addEventListener("mouseleave", hideTooltip);
 - Tooltip 内所有 `<a>` 也会被样式重置为普通文本展示（`color: inherit`、无下划线、无指针效果）
 - `.wb-tooltip-divider` 使用负外边距抵消 Tooltip 内边距，因此分隔线是真正的全宽分隔
 
+## 表单输入
+
+```html
+<input class="wb-input" type="text" placeholder="输入内容" />
+<input class="wb-input wb-input-lg" type="text" />
+<textarea class="wb-textarea" rows="4" placeholder="多行文本"></textarea>
+```
+
+- `.wb-input` / `.wb-textarea`：默认控件高度、圆角、`--wb-input` 背景和 `--wb-border-control` 描边
+- `.wb-input-xs` / `.wb-input-lg`：输入框小号 / 大号尺寸修饰；文本域可叠加组合以复用字号、内边距和圆角
+- placeholder 使用 `--wb-sub-dim`；hover 增强描边；disabled 降低透明度；`aria-invalid="true"` 使用 `--wb-danger` 描边
+- 焦点轮廓沿用全局 `:focus-visible`，不单独覆盖
+- 可用 `--wb-input-height`、`--wb-input-font-size`、`--wb-textarea-min-height` 按需覆盖尺寸
+
 ## Switch
 
 ```ts

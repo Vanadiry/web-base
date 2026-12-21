@@ -141,6 +141,14 @@
 
 ## 控件视觉约束
 
+## 表单控件
+
+- 文本输入与多行文本使用 `.wb-input` / `.wb-textarea`
+- 高度、内边距、圆角沿用 `--wb-control-height*`、`--wb-control-padding-x*` 和 `--radius-control*` 档位
+- 背景使用 `--wb-input`，描边使用 `--wb-border-control`，主文字使用 `--wb-text`，placeholder 使用 `--wb-sub-dim`
+- 焦点轮廓沿用全局 `:focus-visible`；禁用状态降低透明度；`aria-invalid="true"` 使用危险色描边
+- 不在页面中另写输入框高度、焦点环或错误描边特例
+
 - 控件由表面原语、结构和行为控制器组合而成，完整构成见 [控件构成](./composition.md)
 - Card 只负责表面；Modal 与浮层 Card 复用 Card 表面，但分别保留自己的布局、定位、关闭和焦点行为
 - Tooltip 使用独立的小型信息表面，不承载 Card 内容；Card 只能是静态元素或点击打开的浮层

@@ -1420,6 +1420,69 @@ html.light .wb-tooltip-close img {
   line-height: 1.4;
 }
 
+/* 表单输入控件 */
+.wb-input,
+.wb-textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--wb-input-height, var(--wb-control-height, 2rem));
+  padding: 0 var(--wb-control-padding-x, 0.625rem);
+  border: 1px solid var(--wb-border-control, var(--wb-bord-strong));
+  border-radius: var(--radius-control);
+  background: var(--wb-input);
+  color: var(--wb-text);
+  font-family: inherit;
+  font-size: var(--wb-input-font-size, 0.8125rem);
+  line-height: 1.25;
+  transition:
+    border-color var(--wb-motion-fast) var(--wb-ease-standard),
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-textarea {
+  height: auto;
+  min-height: var(--wb-textarea-min-height, 5rem);
+  padding: 0.5rem var(--wb-control-padding-x, 0.625rem);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.wb-input::placeholder,
+.wb-textarea::placeholder {
+  color: var(--wb-sub-dim);
+}
+
+.wb-input:hover:not(:disabled),
+.wb-textarea:hover:not(:disabled) {
+  border-color: var(--wb-bord-xstrong);
+}
+
+.wb-input:disabled,
+.wb-textarea:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.wb-input[aria-invalid="true"],
+.wb-textarea[aria-invalid="true"] {
+  border-color: var(--wb-danger);
+}
+
+.wb-input-xs {
+  --wb-input-height: var(--wb-control-height-xs, 1.5rem);
+  padding: 0 var(--wb-control-padding-x-xs, 0.5rem);
+  border-radius: var(--radius-control-xs, var(--radius-control));
+  font-size: 0.75rem;
+}
+
+.wb-input-lg {
+  --wb-input-height: var(--wb-control-height-lg, 2.5rem);
+  padding: 0 var(--wb-control-padding-x-lg, 1.25rem);
+  border-radius: var(--radius-control-lg, var(--radius-control));
+  font-size: 0.875rem;
+}
+
 /* 通用 switch 开关 */
 /* 隐藏 checkbox 固定定位，避免 sr-only 在滚动容器内逃逸并撑出根页面滚动 */
 .switch-input {

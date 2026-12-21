@@ -38,6 +38,8 @@
 
 | 类名 | 说明 |
 | --- | --- |
+| `.wb-input` / `.wb-textarea` | 文本输入框与多行文本框，沿用控件高度、圆角、`--wb-input` 背景和 `--wb-border-control` 描边 |
+| `.wb-input-xs` / `.wb-input-lg` | 输入框小号 / 大号尺寸修饰，字号与内边距随尺寸档位变化 |
 | `.wb-btn` | 通用中性按钮，轻微填充、无默认描边、统一字重 `500`，默认高度 `--wb-control-height`（`2rem`） |
 | `.wb-btn-outline` | 轻填充加边界的中性按钮，用于复杂背景或需要明确边界的场景 |
 | `.wb-btn-underline` | 无底色、无边框的下划线按钮，选中或激活时显示底部主题色横线 |

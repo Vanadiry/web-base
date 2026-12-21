@@ -1,589 +1,863 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo - 控件与反馈</title>
-    <link rel="stylesheet" href="../dist/style.css" />
-    <link rel="stylesheet" href="./demo.css" />
-  </head>
-  <body class="app-shell" data-page="controls">
-    <header id="topbar"></header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>web-base demo - 控件与反馈</title>
+        <link rel="stylesheet" href="../dist/style.css" />
+        <link rel="stylesheet" href="./demo.css" />
+    </head>
+    <body class="app-shell" data-page="controls">
+        <header id="topbar"></header>
 
-    <main id="page-scroll">
-      <div class="page">
-        <h2 class="page-title">控件与反馈</h2>
-        <p class="page-desc">
-          按钮、Toast、Tooltip、Switch、滑动条、链接复制、加载条、加载动画和滚动区域。
-        </p>
+        <main id="page-scroll">
+            <div class="page">
+                <h2 class="page-title">控件与反馈</h2>
+                <p class="page-desc">
+                    按钮、Toast、Tooltip、Switch、滑动条、链接复制、加载条、加载动画和滚动区域。
+                </p>
 
-        <div class="page-grid">
-          <section class="demo-section wide" id="buttons">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">按钮</h3>
-            </div>
-            <div class="demo-row">
-              <span class="topbar-meta">尺寸</span>
-              <button class="wb-btn wb-btn-xs" type="button">小按钮</button>
-              <button class="wb-btn" type="button">普通按钮</button>
-              <button class="wb-btn wb-btn-lg" type="button">大按钮</button>
-              <button class="wb-btn" type="button" disabled>禁用</button>
-            </div>
-            <div class="demo-row" style="margin-top: 8px">
-              <span class="topbar-meta">重量</span>
-              <button class="wb-btn" type="button">中性</button>
-              <button class="wb-btn wb-btn-outline" type="button">描边</button>
-              <button class="wb-btn wb-btn-ghost" type="button">幽灵</button>
-              <button class="wb-btn wb-btn-ghost is-active" type="button">
-                幽灵激活
-              </button>
-              <button
-                class="wb-icon-btn"
-                type="button"
-                aria-label="图标按钮"
-                title="图标按钮"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </button>
-              <button
-                class="wb-btn wb-btn-ghost wb-btn-square"
-                type="button"
-                aria-label="头像按钮"
-                title="头像按钮"
-              >
-                <img src="./avatar.svg" alt="" draggable="false" />
-                <span class="wb-overlay" aria-hidden="true">
-                  <img src="./refresh.svg" alt="" draggable="false" />
-                </span>
-              </button>
-              <button
-                class="wb-btn wb-btn-ghost wb-btn-square"
-                type="button"
-                style="border-radius: var(--radius-pill)"
-                aria-label="圆形头像按钮"
-                title="圆形头像按钮"
-              >
-                <img src="./avatar.svg" alt="" draggable="false" />
-                <span class="wb-overlay wb-overlay-bordered" aria-hidden="true">
-                  <img src="./refresh.svg" alt="" draggable="false" />
-                </span>
-              </button>
-              <button
-                class="wb-btn wb-btn-ghost wb-btn-square"
-                type="button"
-                style="border-radius: var(--radius-pill)"
-                aria-label="常驻遮罩头像按钮"
-                title="常驻遮罩头像按钮"
-              >
-                <img src="./avatar.svg" alt="" draggable="false" />
-                <span class="wb-overlay wb-overlay-always" aria-hidden="true">
-                  <img src="./refresh.svg" alt="" draggable="false" />
-                </span>
-              </button>
-            </div>
-            <div class="demo-row" style="margin-top: 8px">
-              <span class="topbar-meta">下划线</span>
-              <button class="wb-btn wb-btn-underline" type="button">
-                未选中
-              </button>
-              <button class="wb-btn wb-btn-underline is-active" type="button">
-                选中
-              </button>
-              <button
-                class="wb-btn wb-btn-underline"
-                type="button"
-                aria-pressed="true"
-              >
-                按下
-              </button>
-            </div>
-            <div class="demo-row" style="margin-top: 8px">
-              <span class="topbar-meta">主操作</span>
-              <button class="wb-btn wb-btn-primary" type="button">主要</button>
-              <button class="wb-btn" type="button">中性</button>
-              <span class="topbar-meta" style="margin-left: 8px">危险确认</span>
-              <button class="wb-btn wb-btn-danger" type="button">危险</button>
-              <button class="wb-btn" type="button">中性</button>
-              <span class="topbar-meta" style="margin-left: 8px">次要危险</span>
-              <button class="wb-btn wb-btn-danger-outline" type="button">
-                危险描边
-              </button>
-              <button class="wb-btn" type="button">中性</button>
-            </div>
-          </section>
+                <div class="page-grid">
+                    <section class="demo-section wide" id="buttons">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">按钮</h3>
+                        </div>
+                        <div class="demo-row">
+                            <span class="topbar-meta">尺寸</span>
+                            <button class="wb-btn wb-btn-xs" type="button">
+                                小按钮
+                            </button>
+                            <button class="wb-btn" type="button">
+                                普通按钮
+                            </button>
+                            <button class="wb-btn wb-btn-lg" type="button">
+                                大按钮
+                            </button>
+                            <button class="wb-btn" type="button" disabled>
+                                禁用
+                            </button>
+                        </div>
+                        <div class="demo-row" style="margin-top: 8px">
+                            <span class="topbar-meta">重量</span>
+                            <button class="wb-btn" type="button">中性</button>
+                            <button class="wb-btn wb-btn-outline" type="button">
+                                描边
+                            </button>
+                            <button class="wb-btn wb-btn-ghost" type="button">
+                                幽灵
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-ghost is-active"
+                                type="button"
+                            >
+                                幽灵激活
+                            </button>
+                            <button
+                                class="wb-icon-btn"
+                                type="button"
+                                aria-label="图标按钮"
+                                title="图标按钮"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-ghost wb-btn-square"
+                                type="button"
+                                aria-label="头像按钮"
+                                title="头像按钮"
+                            >
+                                <img
+                                    src="./avatar.svg"
+                                    alt=""
+                                    draggable="false"
+                                />
+                                <span class="wb-overlay" aria-hidden="true">
+                                    <img
+                                        src="./refresh.svg"
+                                        alt=""
+                                        draggable="false"
+                                    />
+                                </span>
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-ghost wb-btn-square"
+                                type="button"
+                                style="border-radius: var(--radius-pill)"
+                                aria-label="圆形头像按钮"
+                                title="圆形头像按钮"
+                            >
+                                <img
+                                    src="./avatar.svg"
+                                    alt=""
+                                    draggable="false"
+                                />
+                                <span
+                                    class="wb-overlay wb-overlay-bordered"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="./refresh.svg"
+                                        alt=""
+                                        draggable="false"
+                                    />
+                                </span>
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-ghost wb-btn-square"
+                                type="button"
+                                style="border-radius: var(--radius-pill)"
+                                aria-label="常驻遮罩头像按钮"
+                                title="常驻遮罩头像按钮"
+                            >
+                                <img
+                                    src="./avatar.svg"
+                                    alt=""
+                                    draggable="false"
+                                />
+                                <span
+                                    class="wb-overlay wb-overlay-always"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="./refresh.svg"
+                                        alt=""
+                                        draggable="false"
+                                    />
+                                </span>
+                            </button>
+                        </div>
+                        <div class="demo-row" style="margin-top: 8px">
+                            <span class="topbar-meta">下划线</span>
+                            <button
+                                class="wb-btn wb-btn-underline"
+                                type="button"
+                            >
+                                未选中
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-underline is-active"
+                                type="button"
+                            >
+                                选中
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-underline"
+                                type="button"
+                                aria-pressed="true"
+                            >
+                                按下
+                            </button>
+                        </div>
+                        <div class="demo-row" style="margin-top: 8px">
+                            <span class="topbar-meta">主操作</span>
+                            <button class="wb-btn wb-btn-primary" type="button">
+                                主要
+                            </button>
+                            <button class="wb-btn" type="button">中性</button>
+                            <span class="topbar-meta" style="margin-left: 8px"
+                                >危险确认</span
+                            >
+                            <button class="wb-btn wb-btn-danger" type="button">
+                                危险
+                            </button>
+                            <button class="wb-btn" type="button">中性</button>
+                            <span class="topbar-meta" style="margin-left: 8px"
+                                >次要危险</span
+                            >
+                            <button
+                                class="wb-btn wb-btn-danger-outline"
+                                type="button"
+                            >
+                                危险描边
+                            </button>
+                            <button class="wb-btn" type="button">中性</button>
+                        </div>
+                    </section>
 
-          <section class="demo-section wide" id="hover-lift">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">悬浮抬升</h3>
-            </div>
-            <div class="demo-row" style="align-items: stretch">
-              <button
-                class="wb-btn wb-btn-primary wb-hover-lift wb-hover-border"
-                type="button"
-              >
-                悬浮抬升 + 外框
-              </button>
-              <button class="wb-btn wb-btn-ghost wb-hover-border" type="button">
-                仅外框
-              </button>
-              <div
-                class="wb-card wb-concentric wb-hover-lift wb-hover-border"
-                style="flex: 1; min-width: 180px"
-              >
-                <div class="setting-label">任意容器</div>
-                <div class="setting-desc">
-                  附加 wb-hover-lift 与 wb-hover-border
+                    <section class="demo-section wide" id="form-inputs">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">
+                                输入框与文本域
+                            </h3>
+                        </div>
+                        <div class="demo-row" style="align-items: stretch">
+                            <input
+                                class="wb-input"
+                                style="max-width: 220px"
+                                type="text"
+                                placeholder="默认输入框"
+                            />
+                            <input
+                                class="wb-input wb-input-xs"
+                                style="max-width: 180px"
+                                type="text"
+                                placeholder="小号"
+                            />
+                            <input
+                                class="wb-input wb-input-lg"
+                                style="max-width: 220px"
+                                type="text"
+                                placeholder="大号"
+                            />
+                            <input
+                                class="wb-input"
+                                style="max-width: 180px"
+                                type="text"
+                                value="禁用状态"
+                                disabled
+                            />
+                            <input
+                                class="wb-input"
+                                style="max-width: 180px"
+                                type="text"
+                                value="错误状态"
+                                aria-invalid="true"
+                            />
+                        </div>
+                        <div
+                            class="demo-row"
+                            style="margin-top: 8px; align-items: stretch"
+                        >
+                            <textarea
+                                class="wb-textarea"
+                                style="max-width: 360px"
+                                rows="3"
+                                placeholder="多行文本输入"
+                            ></textarea>
+                        </div>
+                        <div class="demo-hint">
+                            输入框与文本域共用控件高度、圆角、描边和表面变量；焦点轮廓沿用全局
+                            :focus-visible，错误状态通过 aria-invalid 设置。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="hover-lift">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">悬浮抬升</h3>
+                        </div>
+                        <div class="demo-row" style="align-items: stretch">
+                            <button
+                                class="wb-btn wb-btn-primary wb-hover-lift wb-hover-border"
+                                type="button"
+                            >
+                                悬浮抬升 + 外框
+                            </button>
+                            <button
+                                class="wb-btn wb-btn-ghost wb-hover-border"
+                                type="button"
+                            >
+                                仅外框
+                            </button>
+                            <div
+                                class="wb-card wb-concentric wb-hover-lift wb-hover-border"
+                                style="flex: 1; min-width: 180px"
+                            >
+                                <div class="setting-label">任意容器</div>
+                                <div class="setting-desc">
+                                    附加 wb-hover-lift 与 wb-hover-border
+                                </div>
+                            </div>
+                            <div
+                                class="wb-card wb-concentric wb-hover-lift"
+                                style="flex: 1; min-width: 180px"
+                            >
+                                <div class="setting-label">仅抬升</div>
+                                <div class="setting-desc">
+                                    不开启描边，仅移动 2px
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-hint">
+                            抬升与外框是两个独立效果，可单独或组合附加到按钮、卡片或任意容器。移动距离和外框颜色可分别通过
+                            --wb-hover-lift-distance、--wb-hover-border-color
+                            调整。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="cards">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">
+                                卡片与文本高亮
+                            </h3>
+                        </div>
+                        <div id="card-demo"></div>
+                        <div class="demo-hint">
+                            行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片和复杂卡片正文统一使用
+                            12px 说明文字，区块标题通过 cardSection 的 title
+                            选项使用 14px
+                            标题样式。卡片默认没有外框和抬升，可通过
+                            bordered、elevated、overlay、radius
+                            配置表面；搜索结果只附加 wb-hover-border。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="disclosures">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">
+                                折叠项与文本框
+                            </h3>
+                        </div>
+                        <div
+                            id="disclosure-demo"
+                            class="wb-disclosure-list"
+                        ></div>
+                        <div class="demo-hint">
+                            折叠项支持标题、副标题、说明、右侧标签、标题链接和展开内容；展开内容可以是任意元素，例如文本卡片。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="floating-cards">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">点击浮层卡片</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-floating-click"
+                            >
+                                点击打开 Card
+                            </button>
+                        </div>
+                        <div class="demo-hint">
+                            Card
+                            只作为静态元素或点击打开的浮层；悬浮信息展示使用
+                            Tooltip。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="toast">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">Toast</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button class="wb-btn" type="button" id="btn-info">
+                                信息
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-success"
+                            >
+                                成功
+                            </button>
+                            <button class="wb-btn" type="button" id="btn-warn">
+                                警告
+                            </button>
+                            <button class="wb-btn" type="button" id="btn-error">
+                                错误
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-loading"
+                            >
+                                加载并完成
+                            </button>
+                            <button class="wb-btn" type="button" id="btn-merge">
+                                合并 Toast
+                            </button>
+                            <button class="wb-btn" type="button" id="btn-many">
+                                连续 7 条
+                            </button>
+                        </div>
+                        <div class="demo-hint">
+                            加载 Toast 会在 1 秒后调用 done()
+                            变为成功状态；默认最多同时保留 100 条，超出上限的旧
+                            Toast 会被关闭。
+                        </div>
+                    </section>
+
+                    <section class="demo-section">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">
+                                Tooltip 与 Switch
+                            </h3>
+                        </div>
+                        <div class="demo-row">
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                data-tip="这是通过 data-tip 提供的悬浮提示"
+                            >
+                                悬浮查看提示
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="tooltip-rich"
+                            >
+                                悬浮查看组合提示
+                            </button>
+                            <label class="demo-switch">
+                                <span id="switch-container"></span>
+                            </label>
+                            <span id="switch-state" class="topbar-meta"
+                                >开关状态：开</span
+                            >
+                        </div>
+                        <div class="demo-hint">
+                            组合提示包含标题、小标题、正文、全宽分隔线和链接行；链接仅作普通展示，不响应悬浮或点击。
+                        </div>
+                    </section>
+
+                    <section class="demo-section">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">滑动条</h3>
+                        </div>
+                        <div class="demo-slider-wrap">
+                            <div id="slider-container"></div>
+                        </div>
+                        <div class="demo-hint" style="margin-top: 4px">
+                            默认样式：<span id="slider-value">35</span>
+                        </div>
+                        <div class="demo-slider-wrap" style="margin-top: 12px">
+                            <div id="slider-custom-container"></div>
+                        </div>
+                        <div class="demo-hint" style="margin-top: 4px">
+                            自定义轨道/滑块：<span id="slider-custom-value"
+                                >60</span
+                            >
+                        </div>
+                    </section>
+
+                    <section class="demo-section">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">链接与加载</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-copy"
+                                data-url="https://github.com/Vanadiry/web-base"
+                            >
+                                复制链接
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-loading-bar"
+                            >
+                                触发加载条
+                            </button>
+                            <span class="demo-spin-line"
+                                ><span class="spin"></span>加载中示例</span
+                            >
+                        </div>
+                        <div class="demo-hint">
+                            copyButton()
+                            会在按钮文字上短暂显示复制结果；加载条延迟 200ms
+                            显示。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="scrollbar">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">滚动区域</h3>
+                        </div>
+                        <div class="demo-row" style="align-items: stretch">
+                            <div class="demo-scroll-box scroll-area-frame">
+                                <div
+                                    class="scroll-area scroll-area-thin demo-scroll-inner"
+                                >
+                                    <div
+                                        class="demo-hint"
+                                        style="margin: 0 0 4px"
+                                    >
+                                        .scroll-area-thin
+                                    </div>
+                                    细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+                                </div>
+                            </div>
+                            <div class="demo-scroll-box scroll-area-frame">
+                                <div
+                                    class="scroll-area scroll-area-hidden demo-scroll-inner"
+                                >
+                                    <div
+                                        class="demo-hint"
+                                        style="margin: 0 0 4px"
+                                    >
+                                        .scroll-area-hidden
+                                    </div>
+                                    隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
+                                </div>
+                            </div>
+                            <div
+                                class="demo-scroll-box scroll-area-frame"
+                                style="height: auto"
+                            >
+                                <div
+                                    class="scroll-area scroll-area-x scroll-area-thin demo-scroll-inner"
+                                >
+                                    <div
+                                        class="demo-hint"
+                                        style="margin: 0 0 4px"
+                                    >
+                                        .scroll-area-x
+                                    </div>
+                                    <div style="white-space: nowrap">
+                                        横向滚动内容示例、第一项、第二项、第三项、第四项、第五项、第六项
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-hint">
+                            .scroll-area
+                            负责独立滚动与滚动穿透隔离；需要圆角/边框时套一层
+                            .scroll-area-frame，滚动条样式可用变量
+                            --wb-scrollbar-* 调整。
+                        </div>
+                    </section>
+
+                    <section class="demo-section wide" id="footer-demo-section">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">页脚</h3>
+                        </div>
+                        <div id="footer-demo"></div>
+                    </section>
                 </div>
-              </div>
-              <div
-                class="wb-card wb-concentric wb-hover-lift"
-                style="flex: 1; min-width: 180px"
-              >
-                <div class="setting-label">仅抬升</div>
-                <div class="setting-desc">不开启描边，仅移动 2px</div>
-              </div>
             </div>
-            <div class="demo-hint">
-              抬升与外框是两个独立效果，可单独或组合附加到按钮、卡片或任意容器。移动距离和外框颜色可分别通过
-              --wb-hover-lift-distance、--wb-hover-border-color 调整。
-            </div>
-          </section>
+        </main>
 
-          <section class="demo-section wide" id="cards">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">卡片与文本高亮</h3>
-            </div>
-            <div id="card-demo"></div>
-            <div class="demo-hint">
-              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片和复杂卡片正文统一使用
-              12px 说明文字，区块标题通过 cardSection 的 title 选项使用 14px
-              标题样式。卡片默认没有外框和抬升，可通过
-              bordered、elevated、overlay、radius 配置表面；搜索结果只附加
-              wb-hover-border。
-            </div>
-          </section>
+        <script type="module">
+            import { wb } from "./demo.js";
 
-          <section class="demo-section wide" id="disclosures">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">折叠项与文本框</h3>
-            </div>
-            <div id="disclosure-demo" class="wb-disclosure-list"></div>
-            <div class="demo-hint">
-              折叠项支持标题、副标题、说明、右侧标签、标题链接和展开内容；展开内容可以是任意元素，例如文本卡片。
-            </div>
-          </section>
+            document.getElementById("btn-info").onclick = () =>
+                wb.showInfo("这是一条信息提示");
+            document.getElementById("btn-success").onclick = () =>
+                wb.showSuccess("操作已完成");
+            document.getElementById("btn-warn").onclick = () =>
+                wb.showWarn("当前状态异常");
+            document.getElementById("btn-error").onclick = () =>
+                wb.showError("发生了一个错误");
+            document.getElementById("btn-loading").onclick = () => {
+                const loading = wb.showLoading("演示任务", "正在处理");
+                setTimeout(() => loading.done("处理完成", "success", 4), 1000);
+            };
+            document.getElementById("btn-merge").onclick = () => {
+                wb.createToast({
+                    title: "合并 Toast",
+                    body: "重复点击会自动合并计数",
+                    titleClass: "bg-toast-progress",
+                    bodyClass: "bg-toast-progress/80",
+                    replace: false,
+                    merge: true,
+                    duration: 5
+                });
+            };
+            document.getElementById("btn-many").onclick = () => {
+                for (let i = 1; i <= 7; i++) {
+                    wb.showInfo("连续消息 " + i);
+                }
+            };
 
-          <section class="demo-section wide" id="floating-cards">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">点击浮层卡片</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-floating-click">
-                点击打开 Card
-              </button>
-            </div>
-            <div class="demo-hint">
-              Card 只作为静态元素或点击打开的浮层；悬浮信息展示使用 Tooltip。
-            </div>
-          </section>
+            document.querySelectorAll("[data-tip]").forEach(function (el) {
+                el.addEventListener("mouseenter", (e) =>
+                    wb.showTooltip(e, el.getAttribute("data-tip"))
+                );
+                el.addEventListener("mouseleave", wb.hideTooltip);
+            });
 
-          <section class="demo-section wide" id="toast">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">Toast</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-info">信息</button>
-              <button class="wb-btn" type="button" id="btn-success">
-                成功
-              </button>
-              <button class="wb-btn" type="button" id="btn-warn">警告</button>
-              <button class="wb-btn" type="button" id="btn-error">错误</button>
-              <button class="wb-btn" type="button" id="btn-loading">
-                加载并完成
-              </button>
-              <button class="wb-btn" type="button" id="btn-merge">
-                合并 Toast
-              </button>
-              <button class="wb-btn" type="button" id="btn-many">
-                连续 7 条
-              </button>
-            </div>
-            <div class="demo-hint">
-              加载 Toast 会在 1 秒后调用 done() 变为成功状态；默认最多同时保留
-              100 条，超出上限的旧 Toast 会被关闭。
-            </div>
-          </section>
+            const richTooltip =
+                wb.tooltipHeader({
+                    title: "第 01 集",
+                    subtitle: "正片，24 分钟"
+                }) +
+                wb.tooltipBody("这是组合内容，可包含标题、小标题和任意正文。") +
+                wb.tooltipDivider() +
+                wb.tooltipLinkRow(
+                    "https://github.com/Vanadiry/web-base/a/file.zip"
+                ) +
+                wb.tooltipDivider() +
+                wb.tooltipLinkRow("npm install foo", undefined, {
+                    kind: "command",
+                    tone: "success"
+                }) +
+                wb.tooltipDivider() +
+                wb.tooltipBody(
+                    '普通链接：<a href="https://example.com">example.com</a>'
+                );
+            const richTooltipTrigger = document.getElementById("tooltip-rich");
+            richTooltipTrigger.addEventListener("mouseenter", (e) =>
+                wb.showTooltip(e, richTooltip)
+            );
+            richTooltipTrigger.addEventListener("mouseleave", wb.hideTooltip);
 
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">Tooltip 与 Switch</h3>
-            </div>
-            <div class="demo-row">
-              <button
-                class="wb-btn"
-                type="button"
-                data-tip="这是通过 data-tip 提供的悬浮提示"
-              >
-                悬浮查看提示
-              </button>
-              <button class="wb-btn" type="button" id="tooltip-rich">
-                悬浮查看组合提示
-              </button>
-              <label class="demo-switch">
-                <span id="switch-container"></span>
-              </label>
-              <span id="switch-state" class="topbar-meta">开关状态：开</span>
-            </div>
-            <div class="demo-hint">
-              组合提示包含标题、小标题、正文、全宽分隔线和链接行；链接仅作普通展示，不响应悬浮或点击。
-            </div>
-          </section>
+            const switchContainer = document.getElementById("switch-container");
+            switchContainer.innerHTML = wb.switchHtml("demo-switch", true, {
+                radius: "0.5rem",
+                thumbRadius: "0.35rem",
+                ariaLabel: "演示开关"
+            });
+            document
+                .getElementById("demo-switch")
+                .addEventListener("change", function (e) {
+                    document.getElementById("switch-state").textContent =
+                        "开关状态：" + (e.currentTarget.checked ? "开" : "关");
+                });
 
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">滑动条</h3>
-            </div>
-            <div class="demo-slider-wrap">
-              <div id="slider-container"></div>
-            </div>
-            <div class="demo-hint" style="margin-top: 4px">
-              默认样式：<span id="slider-value">35</span>
-            </div>
-            <div class="demo-slider-wrap" style="margin-top: 12px">
-              <div id="slider-custom-container"></div>
-            </div>
-            <div class="demo-hint" style="margin-top: 4px">
-              自定义轨道/滑块：<span id="slider-custom-value">60</span>
-            </div>
-          </section>
+            const sliderContainer = document.getElementById("slider-container");
+            sliderContainer.innerHTML = wb.sliderHtml("demo-slider", 35, {
+                min: 0,
+                max: 100,
+                step: 1,
+                ariaLabel: "演示滑动条"
+            });
+            wb.bindSlider(
+                document.getElementById("demo-slider"),
+                function (value) {
+                    document.getElementById("slider-value").textContent =
+                        String(value);
+                }
+            );
 
-          <section class="demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">链接与加载</h3>
-            </div>
-            <div class="demo-row">
-              <button
-                class="wb-btn"
-                type="button"
-                id="btn-copy"
-                data-url="https://github.com/Vanadiry/web-base"
-              >
-                复制链接
-              </button>
-              <button class="wb-btn" type="button" id="btn-loading-bar">
-                触发加载条
-              </button>
-              <span class="demo-spin-line"
-                ><span class="spin"></span>加载中示例</span
-              >
-            </div>
-            <div class="demo-hint">
-              copyButton() 会在按钮文字上短暂显示复制结果；加载条延迟 200ms
-              显示。
-            </div>
-          </section>
+            const sliderCustomContainer = document.getElementById(
+                "slider-custom-container"
+            );
+            sliderCustomContainer.innerHTML = wb.sliderHtml(
+                "demo-slider-custom",
+                60,
+                {
+                    min: 0,
+                    max: 100,
+                    step: 5,
+                    ariaLabel: "自定义样式滑动条",
+                    trackHeight: "6px",
+                    thumbSize: "18px",
+                    thumbRadius: "6px"
+                }
+            );
+            wb.bindSlider(
+                document.getElementById("demo-slider-custom"),
+                function (value) {
+                    document.getElementById("slider-custom-value").textContent =
+                        String(value);
+                }
+            );
 
-          <section class="demo-section wide" id="scrollbar">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">滚动区域</h3>
-            </div>
-            <div class="demo-row" style="align-items: stretch">
-              <div class="demo-scroll-box scroll-area-frame">
-                <div class="scroll-area scroll-area-thin demo-scroll-inner">
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-thin
-                  </div>
-                  细滚动条示例<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
-                </div>
-              </div>
-              <div class="demo-scroll-box scroll-area-frame">
-                <div class="scroll-area scroll-area-hidden demo-scroll-inner">
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-hidden
-                  </div>
-                  隐藏滚动条但保留滚动<br />内容超出时可滚动<br />第二行<br />第三行<br />第四行<br />第五行
-                </div>
-              </div>
-              <div
-                class="demo-scroll-box scroll-area-frame"
-                style="height: auto"
-              >
-                <div
-                  class="scroll-area scroll-area-x scroll-area-thin demo-scroll-inner"
-                >
-                  <div class="demo-hint" style="margin: 0 0 4px">
-                    .scroll-area-x
-                  </div>
-                  <div style="white-space: nowrap">
-                    横向滚动内容示例、第一项、第二项、第三项、第四项、第五项、第六项
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-hint">
-              .scroll-area 负责独立滚动与滚动穿透隔离；需要圆角/边框时套一层
-              .scroll-area-frame，滚动条样式可用变量 --wb-scrollbar-* 调整。
-            </div>
-          </section>
+            document.getElementById("btn-copy").onclick = function () {
+                wb.copyButton(this);
+            };
+            document.getElementById("btn-loading-bar").onclick = () => {
+                wb.beginLoading();
+                setTimeout(() => wb.endLoading(), 5000);
+            };
 
-          <section class="demo-section wide" id="footer-demo-section">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">页脚</h3>
-            </div>
-            <div id="footer-demo"></div>
-          </section>
-        </div>
-      </div>
-    </main>
+            document.getElementById("card-demo").innerHTML =
+                wb.card({
+                    href: "#",
+                    image: "./avatar.svg",
+                    title: "搜索结果示例",
+                    subtitle: "副标题",
+                    detail: "详情信息可以放在标题下方，右侧显示 ID 或数量。这是一段较长的详情文本，用于展示截断与高亮居中。",
+                    trailing: "#123",
+                    highlight: ["示例", "数量"],
+                    lines: { detail: 1 },
+                    className: "wb-hover-border"
+                }) +
+                wb.card({
+                    text: "这是一段只有文本的卡片内容。\n可以在这里展示许可正文、日志或说明，并高亮关键词。",
+                    highlight: "文本",
+                    maxHeight: "72px",
+                    scrollbar: "thin"
+                }) +
+                wb.card({
+                    content:
+                        wb.cardSection("复杂卡片内容", { title: true }) +
+                        wb.cardSection(
+                            "通过 content、cardSection 和 cardDivider 组合。"
+                        ) +
+                        wb.cardDivider() +
+                        wb.cardSection("适合评分卡等自定义区块。")
+                }) +
+                wb.card({
+                    bordered: true,
+                    content:
+                        wb.cardSection("带外框卡片", { title: true }) +
+                        wb.cardSection(
+                            "使用 bordered 或 .wb-card-bordered 添加静态外框。"
+                        )
+                }) +
+                wb.card({
+                    overlay: true,
+                    radius: "var(--radius-modal)",
+                    content:
+                        wb.cardSection("浮层表面", { title: true }) +
+                        wb.cardSection(
+                            "overlay 复用浮层外框和阴影，radius 可覆盖圆角。"
+                        )
+                });
 
-    <script type="module">
-      import { wb } from "./demo.js";
+            const disclosureDemo = document.getElementById("disclosure-demo");
+            disclosureDemo.innerHTML =
+                wb.disclosureItem({
+                    title: "可折叠项",
+                    subtitle: "副标题",
+                    subline: "支持标题链接、回调动作、右侧标签和展开内容。",
+                    tag: "示例",
+                    titleHref: "https://github.com/Vanadiry/web-base",
+                    titleTarget: "_blank",
+                    content: wb.card({
+                        text: "这是折叠内容中的文本卡片，支持独立滚动和关键词高亮。",
+                        highlight: "文本",
+                        maxHeight: "72px"
+                    })
+                }) +
+                wb.disclosureItem({
+                    title: "静态项",
+                    subtitle: "无内容",
+                    tag: "静态"
+                }) +
+                wb.disclosureItem({
+                    title: "默认展开项",
+                    subtitle: "带按钮",
+                    tag: "展开",
+                    open: true,
+                    content: wb.card({
+                        text: "默认展开的折叠内容。",
+                        highlight: "折叠"
+                    })
+                });
+            wb.bindDisclosures(disclosureDemo);
 
-      document.getElementById("btn-info").onclick = () =>
-        wb.showInfo("这是一条信息提示");
-      document.getElementById("btn-success").onclick = () =>
-        wb.showSuccess("操作已完成");
-      document.getElementById("btn-warn").onclick = () =>
-        wb.showWarn("当前状态异常");
-      document.getElementById("btn-error").onclick = () =>
-        wb.showError("发生了一个错误");
-      document.getElementById("btn-loading").onclick = () => {
-        const loading = wb.showLoading("演示任务", "正在处理");
-        setTimeout(() => loading.done("处理完成", "success", 4), 1000);
-      };
-      document.getElementById("btn-merge").onclick = () => {
-        wb.createToast({
-          title: "合并 Toast",
-          body: "重复点击会自动合并计数",
-          titleClass: "bg-toast-progress",
-          bodyClass: "bg-toast-progress/80",
-          replace: false,
-          merge: true,
-          duration: 5
-        });
-      };
-      document.getElementById("btn-many").onclick = () => {
-        for (let i = 1; i <= 7; i++) {
-          wb.showInfo("连续消息 " + i);
-        }
-      };
+            const floatingCardContent = () =>
+                wb.cardSection("浮层 Card", { title: true }) +
+                wb.cardSection(
+                    "点击触发器打开或关闭，点击外部或按 Esc 也可关闭。"
+                ) +
+                wb.cardDivider() +
+                wb.cardSection("内容直接放入 Card 表面。");
+            const floatingTrigger =
+                document.getElementById("btn-floating-click");
+            if (floatingTrigger) {
+                wb.bindFloatingCard(floatingTrigger, {
+                    content: floatingCardContent,
+                    placement: "bottom",
+                    align: "start",
+                    width: 320
+                });
+            }
 
-      document.querySelectorAll("[data-tip]").forEach(function (el) {
-        el.addEventListener("mouseenter", (e) =>
-          wb.showTooltip(e, el.getAttribute("data-tip"))
-        );
-        el.addEventListener("mouseleave", wb.hideTooltip);
-      });
-
-      const richTooltip =
-        wb.tooltipHeader({
-          title: "第 01 集",
-          subtitle: "正片，24 分钟"
-        }) +
-        wb.tooltipBody("这是组合内容，可包含标题、小标题和任意正文。") +
-        wb.tooltipDivider() +
-        wb.tooltipLinkRow("https://github.com/Vanadiry/web-base/a/file.zip") +
-        wb.tooltipDivider() +
-        wb.tooltipLinkRow("npm install foo", undefined, {
-          kind: "command",
-          tone: "success"
-        }) +
-        wb.tooltipDivider() +
-        wb.tooltipBody(
-          '普通链接：<a href="https://example.com">example.com</a>'
-        );
-      const richTooltipTrigger = document.getElementById("tooltip-rich");
-      richTooltipTrigger.addEventListener("mouseenter", (e) =>
-        wb.showTooltip(e, richTooltip)
-      );
-      richTooltipTrigger.addEventListener("mouseleave", wb.hideTooltip);
-
-      const switchContainer = document.getElementById("switch-container");
-      switchContainer.innerHTML = wb.switchHtml("demo-switch", true, {
-        radius: "0.5rem",
-        thumbRadius: "0.35rem",
-        ariaLabel: "演示开关"
-      });
-      document
-        .getElementById("demo-switch")
-        .addEventListener("change", function (e) {
-          document.getElementById("switch-state").textContent =
-            "开关状态：" + (e.currentTarget.checked ? "开" : "关");
-        });
-
-      const sliderContainer = document.getElementById("slider-container");
-      sliderContainer.innerHTML = wb.sliderHtml("demo-slider", 35, {
-        min: 0,
-        max: 100,
-        step: 1,
-        ariaLabel: "演示滑动条"
-      });
-      wb.bindSlider(document.getElementById("demo-slider"), function (value) {
-        document.getElementById("slider-value").textContent = String(value);
-      });
-
-      const sliderCustomContainer = document.getElementById(
-        "slider-custom-container"
-      );
-      sliderCustomContainer.innerHTML = wb.sliderHtml(
-        "demo-slider-custom",
-        60,
-        {
-          min: 0,
-          max: 100,
-          step: 5,
-          ariaLabel: "自定义样式滑动条",
-          trackHeight: "6px",
-          thumbSize: "18px",
-          thumbRadius: "6px"
-        }
-      );
-      wb.bindSlider(
-        document.getElementById("demo-slider-custom"),
-        function (value) {
-          document.getElementById("slider-custom-value").textContent =
-            String(value);
-        }
-      );
-
-      document.getElementById("btn-copy").onclick = function () {
-        wb.copyButton(this);
-      };
-      document.getElementById("btn-loading-bar").onclick = () => {
-        wb.beginLoading();
-        setTimeout(() => wb.endLoading(), 5000);
-      };
-
-      document.getElementById("card-demo").innerHTML =
-        wb.card({
-          href: "#",
-          image: "./avatar.svg",
-          title: "搜索结果示例",
-          subtitle: "副标题",
-          detail:
-            "详情信息可以放在标题下方，右侧显示 ID 或数量。这是一段较长的详情文本，用于展示截断与高亮居中。",
-          trailing: "#123",
-          highlight: ["示例", "数量"],
-          lines: { detail: 1 },
-          className: "wb-hover-border"
-        }) +
-        wb.card({
-          text: "这是一段只有文本的卡片内容。\n可以在这里展示许可正文、日志或说明，并高亮关键词。",
-          highlight: "文本",
-          maxHeight: "72px",
-          scrollbar: "thin"
-        }) +
-        wb.card({
-          content:
-            wb.cardSection("复杂卡片内容", { title: true }) +
-            wb.cardSection("通过 content、cardSection 和 cardDivider 组合。") +
-            wb.cardDivider() +
-            wb.cardSection("适合评分卡等自定义区块。")
-        }) +
-        wb.card({
-          bordered: true,
-          content:
-            wb.cardSection("带外框卡片", { title: true }) +
-            wb.cardSection("使用 bordered 或 .wb-card-bordered 添加静态外框。")
-        }) +
-        wb.card({
-          overlay: true,
-          radius: "var(--radius-modal)",
-          content:
-            wb.cardSection("浮层表面", { title: true }) +
-            wb.cardSection("overlay 复用浮层外框和阴影，radius 可覆盖圆角。")
-        });
-
-      const disclosureDemo = document.getElementById("disclosure-demo");
-      disclosureDemo.innerHTML =
-        wb.disclosureItem({
-          title: "可折叠项",
-          subtitle: "副标题",
-          subline: "支持标题链接、回调动作、右侧标签和展开内容。",
-          tag: "示例",
-          titleHref: "https://github.com/Vanadiry/web-base",
-          titleTarget: "_blank",
-          content: wb.card({
-            text: "这是折叠内容中的文本卡片，支持独立滚动和关键词高亮。",
-            highlight: "文本",
-            maxHeight: "72px"
-          })
-        }) +
-        wb.disclosureItem({
-          title: "静态项",
-          subtitle: "无内容",
-          tag: "静态"
-        }) +
-        wb.disclosureItem({
-          title: "默认展开项",
-          subtitle: "带按钮",
-          tag: "展开",
-          open: true,
-          content: wb.card({
-            text: "默认展开的折叠内容。",
-            highlight: "折叠"
-          })
-        });
-      wb.bindDisclosures(disclosureDemo);
-
-      const floatingCardContent = () =>
-        wb.cardSection("浮层 Card", { title: true }) +
-        wb.cardSection("点击触发器打开或关闭，点击外部或按 Esc 也可关闭。") +
-        wb.cardDivider() +
-        wb.cardSection("内容直接放入 Card 表面。");
-      const floatingTrigger = document.getElementById("btn-floating-click");
-      if (floatingTrigger) {
-        wb.bindFloatingCard(floatingTrigger, {
-          content: floatingCardContent,
-          placement: "bottom",
-          align: "start",
-          width: 320
-        });
-      }
-
-      const footerDemo = document.getElementById("footer-demo");
-      if (footerDemo) {
-        footerDemo.innerHTML = wb.footer({
-          title: "web-base demo",
-          text: ["通用页脚由标题、说明文本、元信息行和文字操作组合。"],
-          meta: [
-            "示例版本",
-            {
-              label: "仓库",
-              href: "https://github.com/Vanadiry/web-base",
-              target: "_blank"
-            },
-            { label: "触发 Toast", action: "footer-toast" }
-          ]
-        });
-        footerDemo.addEventListener("click", function (event) {
-          const target = event.target.closest("[data-footer-action]");
-          if (!target) return;
-          wb.showInfo(
-            "Footer 操作：" + target.getAttribute("data-footer-action")
-          );
-        });
-      }
-    </script>
-  </body>
+            const footerDemo = document.getElementById("footer-demo");
+            if (footerDemo) {
+                footerDemo.innerHTML = wb.footer({
+                    title: "web-base demo",
+                    text: [
+                        "通用页脚由标题、说明文本、元信息行和文字操作组合。"
+                    ],
+                    meta: [
+                        "示例版本",
+                        {
+                            label: "仓库",
+                            href: "https://github.com/Vanadiry/web-base",
+                            target: "_blank"
+                        },
+                        { label: "触发 Toast", action: "footer-toast" }
+                    ]
+                });
+                footerDemo.addEventListener("click", function (event) {
+                    const target = event.target.closest("[data-footer-action]");
+                    if (!target) return;
+                    wb.showInfo(
+                        "Footer 操作：" +
+                            target.getAttribute("data-footer-action")
+                    );
+                });
+            }
+        </script>
+    </body>
 </html>
