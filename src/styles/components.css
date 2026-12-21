@@ -273,6 +273,42 @@
   flex-shrink: 0;
 }
 
+/* 通用悬浮抬升：可附加到按钮、卡片、任意容器 */
+.wb-hover-lift {
+  transition:
+    transform var(--wb-motion-fast) var(--wb-ease-standard),
+    border-color var(--wb-motion-fast) var(--wb-ease-standard),
+    outline-color var(--wb-motion-fast) var(--wb-ease-standard),
+    box-shadow var(--wb-motion-fast) var(--wb-ease-standard),
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    color var(--wb-motion-fast) var(--wb-ease-standard),
+    opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-hover-lift:focus-visible {
+  transform: translateY(calc(-1 * var(--wb-hover-lift-distance, 2px)));
+}
+
+.wb-hover-lift-border {
+  outline: var(--wb-hover-lift-border-width, 1px) solid transparent;
+  outline-offset: calc(var(--wb-hover-lift-border-width, 1px) * -1);
+}
+
+.wb-hover-lift-border:focus-visible {
+  outline: 2px solid var(--wb-hover-lift-border-color, var(--wb-primary));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .wb-hover-lift:hover {
+    transform: translateY(calc(-1 * var(--wb-hover-lift-distance, 2px)));
+  }
+
+  .wb-hover-lift-border:hover {
+    outline-color: var(--wb-hover-lift-border-color, var(--wb-primary));
+  }
+}
+
 .wb-icon-btn {
   box-sizing: border-box;
   display: inline-flex;
@@ -1250,6 +1286,11 @@ html.light .wb-tooltip-close img {
     width: 100%;
   }
 
+  .wb-hover-lift:hover,
+  .wb-hover-lift:focus-visible {
+    transform: none !important;
+  }
+
   .toast-stack > *,
   .toast-bar,
   .toast-bar-fill,
@@ -1259,6 +1300,7 @@ html.light .wb-tooltip-close img {
   .wb-btn,
   .wb-icon-btn,
   .wb-overlay,
+  .wb-hover-lift,
   .wb-tooltip-close,
   .wb-modal,
   .wb-modal-link-row,
