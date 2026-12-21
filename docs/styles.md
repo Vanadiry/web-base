@@ -67,14 +67,14 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 | 类名 | 说明 |
 | --- | --- |
-| `.wb-btn` | 通用中性按钮，轻微填充、无默认描边，默认高度 `--wb-control-height`（`2rem`） |
-| `.wb-btn-outline` | 明确需要描边的中性按钮 |
+| `.wb-btn` | 通用中性按钮，轻微填充、无默认描边、统一字重 `500`，默认高度 `--wb-control-height`（`2rem`） |
+| `.wb-btn-outline` | 轻填充加边界的中性按钮，用于复杂背景或需要明确边界的场景 |
 | `.wb-btn-xs` | 小按钮，高度 `--wb-control-height-xs`（`1.5rem`），用于多选、重新抽取等紧凑操作 |
 | `.wb-btn-lg` | 大按钮，高度 `--wb-control-height-lg`（`2.5rem`），用于结束任务、进度面板中止等主操作 |
 | `.wb-btn-ghost` | 无边框透明按钮，用于顶栏文字导航、工具栏按钮 |
 | `.wb-btn-primary` | 主要操作按钮，实心强调色 |
 | `.wb-btn-danger` | 危险操作按钮，实心危险色 |
-| `.wb-btn-danger-outline` | 危险操作描边按钮，适合中止、取消任务 |
+| `.wb-btn-danger-outline` | 危险淡底描边按钮，属于 Soft 重量，适合中止、取消任务 |
 | `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |

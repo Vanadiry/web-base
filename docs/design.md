@@ -102,8 +102,17 @@
 | `.wb-btn-lg` | `2.5rem`（40px） | 14px | 结束任务、进度面板中止等主操作 |
 | `.wb-icon-btn` | `2rem × 2rem` | — | 顶栏、工具栏图标按钮 |
 
-变体：`.wb-btn` 中性轻微填充；`.wb-btn-outline` 显式中性描边；`.wb-btn-primary` 实心主要色；`.wb-btn-danger` 实心危险色；`.wb-btn-danger-outline` 危险描边；`.wb-btn-ghost` 透明无边框；`.wb-icon-btn` 透明图标按钮（按下态用强调色，可用 `aria-pressed`）。
+变体按视觉重量分层：
 
+- Ghost：`.wb-btn-ghost` 透明无边框；`.wb-icon-btn` 透明图标按钮，按下态用强调色，可用 `aria-pressed`
+- Soft：`.wb-btn` 中性轻微填充；`.wb-btn-outline` 轻填充加边界，用于复杂背景或需要明确边界的场景；`.wb-btn-danger-outline` 危险淡底加同色系描边
+- Solid：`.wb-btn-primary` 实心主要色；`.wb-btn-danger` 实心危险色
+
+规则：
+
+- 所有按钮统一字重 `500`，层级只靠填充色与文字颜色区分
+- 同一操作区最多一个 Solid 按钮
+- 避免 Solid 危险按钮与危险 Soft 按钮并排出现
 - 高度只从以上档位选择，不按页面另写高度
 - 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
 - 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
