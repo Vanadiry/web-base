@@ -356,6 +356,18 @@ test("card helper", () => {
   assert.match(text, /--wb-text-box-max-height:8rem/);
   assert.match(text, /<span class="wb-text-highlight">许可<\/span>正文/);
   assert.match(text, /第一行\n/);
+
+  const rich = wb.card({
+    content:
+      wb.cardSection("第一段") +
+      wb.cardDivider() +
+      wb.cardSection("第二段", { className: "extra" })
+  });
+  assert.match(rich, /^<div class="wb-card">/);
+  assert.match(rich, /class="wb-card-content"/);
+  assert.match(rich, /class="wb-card-section">第一段<\/div>/);
+  assert.match(rich, /class="wb-card-section extra">第二段<\/div>/);
+  assert.match(rich, /class="wb-card-divider" role="separator"/);
 });
 
 test("textBox helper", () => {

@@ -42,6 +42,29 @@ export function highlightText(
   return out;
 }
 
+export interface CardSectionOptions {
+  className?: string;
+}
+
+// 生成卡片内通用内容块，可用于评分卡等复杂内容组合
+export function cardSection(
+  content: string,
+  options: CardSectionOptions = {}
+): string {
+  return (
+    '<div class="wb-card-section' +
+    (options.className ? " " + escapeAttr(options.className) : "") +
+    '">' +
+    content +
+    "</div>"
+  );
+}
+
+// 卡片内分隔线，可插入任意卡片内容块之间
+export function cardDivider(): string {
+  return '<div class="wb-card-divider" role="separator"></div>';
+}
+
 export interface CardOptions {
   /** 整卡链接地址 */
   href?: string;
@@ -66,6 +89,8 @@ export interface CardOptions {
   text?: string;
   /** 已转义或需要保留 HTML 的文本内容，优先级高于 text */
   textHtml?: string;
+  /** 任意卡片内容 HTML，用于组合文本、混合文本、分隔线、图表等复杂内容 */
+  content?: string;
   /** 高亮关键词，可用于 title、subtitle、detail 和 text */
   highlight?: string | string[];
   highlightCaseSensitive?: boolean;
@@ -116,11 +141,12 @@ export function card(options: CardOptions): string {
     options.trailing !== undefined
   );
   const hasText = options.textHtml !== undefined || options.text !== undefined;
+  const hasContent = options.content !== undefined;
   const tag = options.href ? "a" : options.action ? "button" : "div";
   const classes = ["wb-card"];
-  if (hasRow && !hasText) classes.push("wb-card-row");
-  else if (hasText && !hasRow) classes.push("wb-text-box");
-  else if (hasRow && hasText) classes.push("wb-card-stack");
+  if (hasRow && !hasText && !hasContent) classes.push("wb-card-row");
+  else if (hasText && !hasRow && !hasContent) classes.push("wb-text-box");
+  else if ((hasRow || hasText) && hasContent) classes.push("wb-card-stack");
   if (options.className) classes.push(options.className);
 
   const attrs = ['class="' + escapeAttr(classes.join(" ")) + '"'];
@@ -198,7 +224,23 @@ export function card(options: CardOptions): string {
       "</div>";
   }
 
+  let content = "";
+  if (hasContent) {
+    content =
+      '<div class="wb-card-content">' + (options.content || "") + "</div>";
+  }
+
   return (
-    "<" + tag + " " + attrs.join(" ") + ">" + row + text + "</" + tag + ">"
+    "<" +
+    tag +
+    " " +
+    attrs.join(" ") +
+    ">" +
+    row +
+    text +
+    content +
+    "</" +
+    tag +
+    ">"
   );
 }

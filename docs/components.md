@@ -390,6 +390,31 @@ el.addEventListener("mouseleave", hideTooltip);
 - 随窗口尺寸和滚动位置更新定位
 - 关闭 `pinnable` 时只能悬浮查看，Tooltip 保持 `pointer-events: none`
 
+### 浮层卡片绑定
+
+`bindFloatingCard(trigger, options)` 把任意元素绑定为浮层 Card，统一处理触发、关闭和层级：
+
+```ts
+import { bindFloatingCard, card, closeTooltip } from "@vanadiry/web-base";
+
+const handle = bindFloatingCard(button, {
+  mode: "click",
+  content: () =>
+    card({
+      content: cardSection("标题") + cardDivider() + cardSection("内容")
+    })
+});
+```
+
+`mode` 支持：
+
+- `hover`：悬浮只读预览，移出关闭，`pointer-events: none`
+- `hover-pin`：悬浮预览，点击固定/取消固定，固定后可交互
+- `click`：点击打开/关闭，打开后即可交互
+- `manual`：不自动绑定事件，通过返回值的 `open` / `close` / `toggle` 控制
+
+返回句柄包含 `trigger`、`open()`、`close()`、`toggle()`、`isOpen()`、`isPinned()`、`setContent()`、`destroy()`。`bindFloatingCard` 是显式模式绑定，不受 `tooltip.pinnable` 影响；旧的 `pinTooltip` 仍受该配置控制。
+
 ### 组合内容块
 
 类似弹窗，Tooltip 也可以用小内容块组合复杂提示：
@@ -739,6 +764,7 @@ import { card, highlightText } from "@vanadiry/web-base";
 - `href` 将整卡渲染为链接，`action` 将整卡渲染为按钮并输出 `data-card-action`
 - `highlight` 可为 `title`、`subtitle`、`detail`、`text` 高亮关键词
 - `maxHeight`、`scrollbar` 控制文本卡片滚动区域
+- `content` 接收任意卡片内容 HTML，可配合 `cardSection()`、`cardDivider()` 组合文本、混合文本、分隔线、图表等复杂内容
 - 图片和图标媒体使用 `.wb-card-media`，默认 `2.5rem` 方形裁切
 
 ```ts
@@ -752,6 +778,21 @@ const result = card({
   highlight: "标题"
 });
 ```
+
+```ts
+const ratingCard = card({
+  content:
+    cardSection("ELO 评分") +
+    cardSection(mixedTextHtml) +
+    cardDivider() +
+    cardSection("我的评分") +
+    cardSection(myRateHtml) +
+    cardDivider() +
+    cardSection(chartHtml)
+});
+```
+
+`cardSection(content, options?)` 生成 `.wb-card-section` 内容块，`cardDivider()` 生成 `.wb-card-divider` 分隔线。
 
 `highlightText(text, query, options?)` 先转义文本，再按普通字符串或关键词数组包裹 `.wb-text-highlight`；默认不区分大小写，可通过 `caseSensitive: true` 开启区分大小写。
 

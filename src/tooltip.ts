@@ -434,37 +434,70 @@ function unbindPinnedListeners(): void {
   }
 }
 
-export function showTooltip(event: Event | null, html?: string): void {
-  const resolved = resolveTarget(event, html);
-  if (!resolved) return;
+function isHoverVisibleFor(target: Element): boolean {
+  return !!(
+    hoverTooltip &&
+    hoverTooltip.visible &&
+    hoverTooltip.anchor === target
+  );
+}
+
+function isPinnedVisibleFor(target: Element): boolean {
+  return pinnedTooltips.some(function (inst) {
+    return inst.visible && inst.anchor === target;
+  });
+}
+
+function hideHoverFor(target: Element): void {
+  if (isHoverVisibleFor(target)) animateOut(hoverTooltip!);
+}
+
+function closePinnedFor(target: Element): void {
+  const existing = pinnedTooltips.find(function (inst) {
+    return inst.visible && inst.anchor === target;
+  });
+  if (existing) closePinnedInstance(existing, true);
+}
+
+function showHoverAt(target: Element, content: string): void {
+  if (!content) return;
   const onPinnedAnchor = pinnedTooltips.some(function (inst) {
     return (
       inst.visible &&
       inst.anchor &&
-      (resolved.target === inst.anchor || inst.anchor.contains(resolved.target))
+      (target === inst.anchor || inst.anchor.contains(target))
     );
   });
   if (onPinnedAnchor) return;
-  showHoverTooltip(resolved.target, resolved.content);
+  showHoverTooltip(target, content);
+}
+
+function openPinnedAt(target: Element, content: string): void {
+  if (!content || isPinnedVisibleFor(target)) return;
+  showPinnedTooltip(target, content, !isHoverVisibleFor(target));
+}
+
+function togglePinnedAt(target: Element, content: string): void {
+  if (!content) return;
+  if (isPinnedVisibleFor(target)) {
+    if (hoverTooltip) animateOut(hoverTooltip, true);
+    closePinnedFor(target);
+    return;
+  }
+  showPinnedTooltip(target, content, !isHoverVisibleFor(target));
+}
+
+export function showTooltip(event: Event | null, html?: string): void {
+  const resolved = resolveTarget(event, html);
+  if (!resolved) return;
+  showHoverAt(resolved.target, resolved.content);
 }
 
 export function pinTooltip(event: Event | null, html?: string): void {
   if (!getConfig().tooltip.pinnable) return;
   const resolved = resolveTarget(event, html);
   if (!resolved) return;
-  const existing = pinnedTooltips.find(function (inst) {
-    return inst.visible && inst.anchor === resolved.target;
-  });
-  if (existing) {
-    if (hoverTooltip) animateOut(hoverTooltip, true);
-    closePinnedInstance(existing, true);
-    return;
-  }
-  const hoverVisible =
-    !!hoverTooltip &&
-    hoverTooltip.visible &&
-    hoverTooltip.anchor === resolved.target;
-  showPinnedTooltip(resolved.target, resolved.content, !hoverVisible);
+  togglePinnedAt(resolved.target, resolved.content);
 }
 
 export function isTooltipPinned(): boolean {
@@ -480,4 +513,120 @@ export function hideTooltip(): void {
 export function closeTooltip(): void {
   if (hoverTooltip) animateOut(hoverTooltip, true);
   closeAllPinnedTooltips();
+}
+
+export type FloatingCardMode = "hover" | "hover-pin" | "click" | "manual";
+
+export interface FloatingCardOptions {
+  /** 卡片内容 HTML 或返回 HTML 的函数 */
+  content: string | (() => string);
+  /** 触发模式：hover 悬浮只读，hover-pin 悬浮预览加点击固定，click 点击固定，manual 手动控制 */
+  mode?: FloatingCardMode;
+  /** click 和 hover-pin 模式下点击时阻止默认行为，默认 true */
+  preventDefault?: boolean;
+}
+
+export interface FloatingCardHandle {
+  trigger: HTMLElement;
+  open: () => void;
+  close: () => void;
+  toggle: () => void;
+  isOpen: () => boolean;
+  isPinned: () => boolean;
+  setContent: (content: string | (() => string)) => void;
+  destroy: () => void;
+}
+
+// 将任意元素的浮层行为绑定为 Card：支持悬浮、悬浮+固定、点击固定和手动控制
+export function bindFloatingCard(
+  trigger: HTMLElement,
+  options: FloatingCardOptions
+): FloatingCardHandle {
+  const mode = options.mode || "hover";
+  const preventDefault = options.preventDefault !== false;
+  let content = options.content;
+
+  function getContent(): string {
+    const value = typeof content === "function" ? content() : content;
+    return value == null ? "" : String(value);
+  }
+
+  const onEnter = function (): void {
+    if (mode === "hover" || mode === "hover-pin") {
+      showHoverAt(trigger, getContent());
+    }
+  };
+  const onLeave = function (): void {
+    if (mode === "hover" || mode === "hover-pin") hideHoverFor(trigger);
+  };
+  const onFocus = function (): void {
+    if (mode === "hover" || mode === "hover-pin") {
+      showHoverAt(trigger, getContent());
+    }
+  };
+  const onBlur = function (): void {
+    if (mode === "hover" || mode === "hover-pin") hideHoverFor(trigger);
+  };
+  const onClick = function (event: MouseEvent): void {
+    if (mode !== "click" && mode !== "hover-pin") return;
+    if (preventDefault) event.preventDefault();
+    togglePinnedAt(trigger, getContent());
+  };
+
+  if (mode === "hover" || mode === "hover-pin") {
+    trigger.addEventListener("mouseenter", onEnter);
+    trigger.addEventListener("mouseleave", onLeave);
+    trigger.addEventListener("focus", onFocus);
+    trigger.addEventListener("blur", onBlur);
+  }
+  if (mode === "click" || mode === "hover-pin") {
+    trigger.addEventListener("click", onClick);
+  }
+
+  function open(): void {
+    const html = getContent();
+    if (!html) return;
+    if (mode === "hover") showHoverAt(trigger, html);
+    else openPinnedAt(trigger, html);
+  }
+
+  function close(): void {
+    hideHoverFor(trigger);
+    closePinnedFor(trigger);
+  }
+
+  function toggle(): void {
+    const html = getContent();
+    if (!html) return;
+    if (mode === "hover") {
+      if (isHoverVisibleFor(trigger)) hideHoverFor(trigger);
+      else showHoverAt(trigger, html);
+      return;
+    }
+    togglePinnedAt(trigger, html);
+  }
+
+  return {
+    trigger: trigger,
+    open: open,
+    close: close,
+    toggle: toggle,
+    isOpen: function () {
+      return isHoverVisibleFor(trigger) || isPinnedVisibleFor(trigger);
+    },
+    isPinned: function () {
+      return isPinnedVisibleFor(trigger);
+    },
+    setContent: function (next) {
+      content = next;
+    },
+    destroy: function () {
+      trigger.removeEventListener("mouseenter", onEnter);
+      trigger.removeEventListener("mouseleave", onLeave);
+      trigger.removeEventListener("focus", onFocus);
+      trigger.removeEventListener("blur", onBlur);
+      trigger.removeEventListener("click", onClick);
+      close();
+    }
+  };
 }

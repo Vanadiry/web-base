@@ -643,8 +643,28 @@ button.wb-card {
   padding: 0.375rem 0.5rem;
 }
 
-.wb-card-stack .wb-text-box-content {
+.wb-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.wb-card-section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wb-card-divider {
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--wb-divider, var(--wb-bord-light));
+}
+
+.wb-card-stack .wb-text-box-content,
+.wb-card-stack .wb-card-content {
   border-top: 1px solid var(--wb-divider, var(--wb-bord-light));
+  padding: 0.375rem 0.5rem 0.75rem;
 }
 
 .wb-card-media {
