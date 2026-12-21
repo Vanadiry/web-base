@@ -29,29 +29,15 @@ body {
   background: var(--wb-surface-raised);
   border-bottom: 1px solid var(--wb-divider);
 }
-.topbar-inner {
-  height: var(--topbar-h);
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  overflow-x: auto;
-}
-.topbar-inner h1 {
+.wb-topbar-inner h1 {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
   white-space: nowrap;
 }
-.topbar-inner h1 a {
+.wb-topbar-inner h1 a {
   color: inherit;
   text-decoration: none;
-}
-.topbar-spacer {
-  flex: 1;
-  min-width: 8px;
 }
 .topbar-meta {
   color: var(--wb-sub);
@@ -109,16 +95,6 @@ body {
 }
 
 /* 页面切换标签 */
-.demo-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 2px;
-}
-.topbar-tabs {
-  margin-left: 8px;
-  flex-shrink: 0;
-}
 .topbar-actions .wb-btn svg {
   width: 1rem;
   height: 1rem;
@@ -269,18 +245,8 @@ body {
   .page {
     padding: 0 12px;
   }
-  .topbar-inner {
-    gap: 8px;
-    padding: 0 12px;
-  }
-  .topbar-inner h1 {
+  .wb-topbar-inner h1 {
     font-size: 16px;
-  }
-  .topbar-actions {
-    gap: 2px;
-  }
-  .topbar-tabs {
-    margin-left: 4px;
   }
   .demo-row {
     gap: 6px;

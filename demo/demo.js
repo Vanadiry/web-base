@@ -49,11 +49,13 @@ wb.initLoadBar();
 const topbar = document.getElementById("topbar");
 if (topbar) {
   topbar.innerHTML = `
-    <div class="topbar-inner">
-      <h1><a href="./index.html">web-base</a></h1>
-      <nav id="demo-tabs" class="demo-tabs topbar-tabs" aria-label="Demo 分页"></nav>
-      <span class="topbar-spacer"></span>
-      <div class="topbar-actions">
+    <div class="wb-topbar-inner">
+      <div class="wb-topbar-group">
+        <h1><a href="./index.html">web-base</a></h1>
+      </div>
+      <nav id="demo-tabs" class="wb-topbar-group demo-tabs" aria-label="Demo 分页"></nav>
+      <div class="wb-topbar-spacer"></div>
+      <div class="wb-topbar-group topbar-actions">
         <button class="wb-btn wb-btn-ghost" type="button" data-theme-mode="auto" aria-label="跟随系统" title="跟随系统">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -71,7 +73,7 @@ if (topbar) {
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
           </svg>
         </button>
-        <span class="topbar-sep"></span>
+        <span class="wb-topbar-separator" aria-hidden="true"></span>
         <button class="wb-btn wb-btn-ghost" type="button" data-theme-color="default" aria-label="默认主题" title="默认">
           <span class="color-dot color-default"></span>
         </button>

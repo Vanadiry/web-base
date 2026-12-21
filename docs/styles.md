@@ -17,6 +17,11 @@
 | `#page-scroll` | 占据剩余高度，纵向滚动，横向隐藏 |
 | `--safe-top/right/bottom/left` | 安全区变量，默认来自 `env(safe-area-inset-*)` |
 | `--topbar-h` | 顶栏高度，默认 `46px` |
+| `.wb-topbar-inner` | 顶栏内容布局容器，支持水平溢出滚动 |
+| `.wb-topbar-group` | 顶栏内相关元素分组，使用组内间距 |
+| `.wb-topbar-spacer` | 自适应间距，占据剩余空间 |
+| `.wb-topbar-separator` | 顶栏分组或模块之间的细分隔线 |
+| `--wb-topbar-padding-x` / `--wb-topbar-group-gap` / `--wb-topbar-item-gap` | 顶栏左右内边距、组间距、组内间距，默认 `24px` / `12px` / `4px`，窄屏为 `12px` / `8px` / `2px` |
 
 ## 全局基础样式开关
 

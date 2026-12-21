@@ -696,6 +696,28 @@ initTopbarBehavior({
 
 `root` 为选择器时，匹配到的每个顶栏都会独立初始化，菜单互斥按实例区分。
 
+顶栏布局原语只提供结构和间距，不固定内部元素：
+
+```html
+<header class="wb-topbar">
+  <div class="wb-topbar-inner">
+    <div class="wb-topbar-group">品牌与导航</div>
+    <div class="wb-topbar-spacer"></div>
+    <div class="wb-topbar-group">
+      <button class="wb-btn wb-btn-ghost">操作</button>
+      <span class="wb-topbar-separator" aria-hidden="true"></span>
+      <button class="wb-btn wb-btn-ghost">设置</button>
+    </div>
+  </div>
+</header>
+```
+
+- `.wb-topbar-group` 使用 `--wb-topbar-item-gap` 统一组内间距
+- `.wb-topbar-spacer` 使用弹性空间分离左右组
+- `.wb-topbar-separator` 只分隔语义不同的块
+- `.wb-topbar-inner` 使用 `--wb-topbar-padding-x` 和 `--wb-topbar-group-gap`，高度使用 `--topbar-h`
+- 480px 以下自动收紧为 `12px / 8px / 2px`
+
 默认元素和兼容配置：
 
 - 菜单按钮 `#nav-menu-btn`
