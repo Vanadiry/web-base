@@ -368,14 +368,18 @@ function closeAllPinnedTooltips(): void {
 }
 
 function onPinnedPointerDown(event: PointerEvent): void {
-  const target = event.target instanceof Node ? event.target : null;
-  if (target) {
-    for (const inst of pinnedTooltips) {
-      if (inst.el.contains(target)) return;
-      if (inst.anchor && inst.anchor.contains(target)) return;
-    }
+  if (!pinnedTooltips.length) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const layer = target.closest("[data-wb-layer]");
+  if (layer && layer.getAttribute("data-wb-layer") !== "tooltip") return;
+  const top = pinnedTooltips[pinnedTooltips.length - 1];
+  if (top.el.contains(target)) return;
+  if (top.anchor && top.anchor.contains(target)) return;
+  for (const inst of pinnedTooltips) {
+    if (inst.anchor && inst.anchor.contains(target)) return;
   }
-  closeAllPinnedTooltips();
+  closePinnedInstance(top, true);
 }
 
 function onPinnedKeyDown(event: KeyboardEvent): void {

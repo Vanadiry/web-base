@@ -382,9 +382,10 @@ el.addEventListener("mouseleave", hideTooltip);
 - 固定状态右上角显示关闭按钮，按钮绝对定位，不改变 Tooltip 宽度
 - 触发器添加 `data-wb-tooltip-pinned="true"` 并显示主题色轮廓
 - 从同一触发器的悬浮预览切换为固定时不重播进入动画，固定期间该触发器不再显示悬浮预览
-- 点击外部或按 `Esc` 关闭
+- 点击外部每次只关闭最上层固定 Tooltip，按 `Esc` 也只关闭最上层
 - 固定状态恢复指针事件，内部按钮可交互，也可以继续嵌套悬浮 Tooltip
 - 支持多层固定嵌套：触发器位于已固定 Tooltip 内时创建子层，子层层级自动高于父层；关闭父层会一并关闭子层
+- 点击 Modal 等其他浮层区域时由该浮层自己处理，固定 Tooltip 不会被连带关闭
 - 固定模式下链接恢复点击和悬停下划线
 - 随窗口尺寸和滚动位置更新定位
 - 关闭 `pinnable` 时只能悬浮查看，Tooltip 保持 `pointer-events: none`
