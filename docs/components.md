@@ -815,7 +815,7 @@ import {
 const html = disclosureItem({
   title: "web-base",
   subtitle: "作者：Vanadiry",
-  tag: "AGPL-3.0-only",
+  tag: "MIT",
   titleAction: "https://github.com/Vanadiry/web-base",
   content: "<p>许可正文</p>"
 });

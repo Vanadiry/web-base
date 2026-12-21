@@ -3,7 +3,7 @@
     {
       "name": "web-base",
       "author": "Vanadiry",
-      "license": "AGPL-3.0-only",
+      "license": "MIT",
       "source": "https://github.com/Vanadiry/web-base",
       "subline": "公共前端基础层示例许可条目",
       "licenseText": ["example"]
