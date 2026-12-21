@@ -685,3 +685,159 @@ test("theme init / preference / color / dispose", () => {
   wb.disposeTheme();
   assert.equal(dom.listeners.has("change"), false);
 });
+
+test("bindHoldConfirm state machine", async () => {
+  function createElement() {
+    const listeners = new Map();
+    const styleProps = new Map();
+    const el = {
+      disabled: false,
+      dataset: {},
+      classList: {
+        values: new Set(),
+        contains(name) {
+          return this.values.has(name);
+        },
+        add(name) {
+          this.values.add(name);
+        },
+        remove(name) {
+          this.values.delete(name);
+        }
+      },
+      style: {
+        setProperty(name, value) {
+          styleProps.set(name, value);
+        }
+      },
+      getAttribute() {
+        return null;
+      },
+      addEventListener(type, fn, capture) {
+        listeners.set(type + (capture ? ":capture" : ""), fn);
+      },
+      removeEventListener(type, fn, capture) {
+        const key = type + (capture ? ":capture" : "");
+        if (listeners.get(key) === fn) listeners.delete(key);
+      },
+      dispatch(type, event) {
+        const key = type + (type === "click" ? ":capture" : "");
+        const fn = listeners.get(key);
+        if (fn) fn(event);
+      }
+    };
+    return { el, listeners, styleProps };
+  }
+
+  const perfDesc = Object.getOwnPropertyDescriptor(globalThis, "performance");
+  let currentTime = 0;
+  Object.defineProperty(globalThis, "performance", {
+    value: { now: () => currentTime },
+    configurable: true
+  });
+  const frames = [];
+  let nextFrameId = 1;
+  const originalRaf = globalThis.requestAnimationFrame;
+  const originalCaf = globalThis.cancelAnimationFrame;
+  globalThis.requestAnimationFrame = (cb) => {
+    const id = nextFrameId++;
+    frames.push({ id, cb });
+    return id;
+  };
+  globalThis.cancelAnimationFrame = (id) => {
+    const index = frames.findIndex((frame) => frame.id === id);
+    if (index >= 0) frames.splice(index, 1);
+  };
+
+  try {
+    const a = createElement();
+    const b = createElement();
+    const states = [];
+    const confirmed = [];
+    const handleA = wb.bindHoldConfirm(a.el, {
+      duration: 1500,
+      armTimeout: 1000,
+      completeDelay: 0,
+      exclusive: true,
+      onStateChange: (state) => states.push(state),
+      onConfirm: () => confirmed.push("a")
+    });
+    assert.equal(handleA.getState(), "idle");
+    assert.equal(a.el.classList.contains("wb-hold-confirm"), true);
+    assert.equal(a.el.dataset.wbHoldState, "idle");
+    assert.equal(a.styleProps.get("--wb-hold-progress"), "0%");
+
+    a.el.dispatch("click", {
+      preventDefault() {},
+      stopImmediatePropagation() {}
+    });
+    assert.equal(handleA.getState(), "armed");
+    assert.deepEqual(states, ["armed"]);
+
+    currentTime = 0;
+    a.el.dispatch("pointerdown", {
+      pointerType: "mouse",
+      button: 0,
+      preventDefault() {}
+    });
+    assert.equal(handleA.getState(), "holding");
+    assert.equal(frames.length, 1);
+    frames.shift().cb(750);
+    assert.equal(a.styleProps.get("--wb-hold-progress"), "50%");
+    frames.shift().cb(1500);
+    assert.equal(handleA.getState(), "idle");
+    assert.equal(a.styleProps.get("--wb-hold-progress"), "100%");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.deepEqual(confirmed, ["a"]);
+    assert.equal(a.styleProps.get("--wb-hold-progress"), "0%");
+
+    let prevented = false;
+    let stopped = false;
+    a.el.dispatch("click", {
+      preventDefault() {
+        prevented = true;
+      },
+      stopImmediatePropagation() {
+        stopped = true;
+      }
+    });
+    assert.equal(prevented, true);
+    assert.equal(stopped, true);
+    assert.equal(handleA.getState(), "idle");
+
+    a.el.dispatch("click", {
+      preventDefault() {},
+      stopImmediatePropagation() {}
+    });
+    const handleB = wb.bindHoldConfirm(b.el, { exclusive: true });
+    b.el.dispatch("click", {
+      preventDefault() {},
+      stopImmediatePropagation() {}
+    });
+    assert.equal(handleB.getState(), "armed");
+    assert.equal(handleA.getState(), "idle");
+
+    currentTime = 2000;
+    b.el.dispatch("pointerdown", {
+      pointerType: "mouse",
+      button: 0,
+      preventDefault() {}
+    });
+    assert.equal(handleB.getState(), "holding");
+    b.el.dispatch("pointerup", {});
+    assert.equal(handleB.getState(), "armed");
+    assert.equal(b.styleProps.get("--wb-hold-progress"), "0%");
+
+    handleA.destroy();
+    handleB.destroy();
+    assert.equal(a.listeners.size, 0);
+    assert.equal(b.listeners.size, 0);
+    assert.equal(a.el.classList.contains("wb-hold-confirm"), false);
+    assert.equal(b.el.classList.contains("wb-hold-confirm"), false);
+  } finally {
+    globalThis.requestAnimationFrame = originalRaf;
+    globalThis.cancelAnimationFrame = originalCaf;
+    if (perfDesc) Object.defineProperty(globalThis, "performance", perfDesc);
+    else delete globalThis.performance;
+  }
+});

@@ -399,6 +399,37 @@
                         </div>
                     </section>
 
+                    <section class="demo-section wide" id="hold-confirm">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">长按确认</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button
+                                id="hold-confirm-btn"
+                                type="button"
+                                class="wb-btn wb-btn-danger-outline"
+                                style="min-width: 180px"
+                            >
+                                长按确认
+                            </button>
+                            <span id="hold-confirm-state" class="topbar-meta"
+                                >idle</span
+                            >
+                        </div>
+                        <div class="demo-hint">
+                            短按进入待确认状态，长按 1.5 秒完成确认；支持键盘
+                            Space /
+                            Enter、移出或失焦取消，以及多个按钮互斥复位。
+                        </div>
+                    </section>
+
                     <section class="demo-section wide" id="hover-lift">
                         <div
                             class="wb-section-title"
@@ -765,6 +796,20 @@
                 "demo-checkbox-indeterminate"
             );
             if (indeterminate) indeterminate.indeterminate = true;
+            const holdBtn = document.getElementById("hold-confirm-btn");
+            const holdState = document.getElementById("hold-confirm-state");
+            if (holdBtn) {
+                wb.bindHoldConfirm(holdBtn, {
+                    duration: 1500,
+                    exclusive: true,
+                    onStateChange(state) {
+                        if (holdState) holdState.textContent = state;
+                    },
+                    onConfirm() {
+                        wb.showSuccess("长按确认完成");
+                    }
+                });
+            }
             document.getElementById("btn-info").onclick = () =>
                 wb.showInfo("这是一条信息提示");
             document.getElementById("btn-success").onclick = () =>

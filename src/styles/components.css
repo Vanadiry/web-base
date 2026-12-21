@@ -1664,6 +1664,39 @@ html.light .wb-tooltip-close img {
   cursor: default;
 }
 
+/* 长按确认：可直接附加到按钮等元素，由脚本自动添加 .wb-hold-confirm */
+.wb-hold-confirm {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.wb-hold-confirm::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: var(--wb-hold-progress, 0%);
+  background: rgba(220, 38, 38, 0.18);
+  background: var(
+    --wb-hold-fill-bg,
+    color-mix(in srgb, var(--wb-danger) 18%, transparent)
+  );
+  transition: width 0.05s linear;
+  pointer-events: none;
+}
+
+.wb-hold-confirm[data-wb-hold-state="armed"],
+.wb-hold-confirm[data-wb-hold-state="holding"],
+.wb-hold-confirm[data-wb-hold-state="armed"]:hover:not(:disabled),
+.wb-hold-confirm[data-wb-hold-state="holding"]:hover:not(:disabled) {
+  color: var(--wb-primary);
+}
+
 /* 通用 switch 开关 */
 /* 隐藏 checkbox 固定定位，避免 sr-only 在滚动容器内逃逸并撑出根页面滚动 */
 .switch-input {
@@ -2025,6 +2058,7 @@ html.light .wb-tooltip-close img {
   .wb-hover-lift,
   .wb-hover-border,
   .wb-hover-highlight,
+  .wb-hold-confirm::before,
   .wb-floating-close,
   .wb-tooltip-close,
   .wb-modal,

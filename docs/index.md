@@ -43,5 +43,6 @@
 | Slider | `src/slider.ts` | range 滑动条 HTML、填充进度同步与事件绑定 |
 | 滚动区域 | `src/scroll-area.ts` | 独立滚动容器 class / DOM 创建辅助 |
 | 小标题 | `src/section-title.ts` | 主题色竖条小标题 class / HTML 辅助 |
+| 长按确认 | `src/hold-confirm.ts` | 短按待确认、长按进度填充、互斥复位与回调 |
 | 进度面板 | `src/progress.ts` | 独占 / 半独占进度界面 |
 | 样式 | `src/styles/*` | 主题变量、基础布局、通用组件样式 |

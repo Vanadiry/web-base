@@ -145,7 +145,7 @@ initTopbarBehavior();
 demo 分为四个页面：
 
 - `demo/index.html`：主题、基础样式开关与圆角/尺寸/滚动条/Switch/滑动条/小标题等变量的滑条实时调节与预览
-- `demo/controls.html`：按钮、表单输入、卡片、折叠项、浮层卡片、Toast、Tooltip、Switch、滑动条、链接复制、加载条、加载动画、滚动区域和页脚
+- `demo/controls.html`：按钮、表单输入、长按确认、卡片、折叠项、浮层卡片、Toast、Tooltip、Switch、滑动条、链接复制、加载条、加载动画、滚动区域和页脚
 - `demo/overlays.html`：各类弹窗、Lightbox 和进度面板
 - `demo/allinone.html`：多顶栏、嵌套卡片、固定 Tooltip 链和弹窗等组合场景
 

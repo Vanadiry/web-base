@@ -43,6 +43,7 @@
 | `.wb-input-xs` / `.wb-input-lg` | 输入框小号 / 大号尺寸修饰，字号与内边距随尺寸档位变化 |
 | `.wb-select-xs` / `.wb-select-lg` | 下拉选单小号 / 大号尺寸修饰 |
 | `.wb-radio` / `.wb-checkbox` | 系统原生单选框与复选框，通过 `accent-color` 跟随主题色 |
+| `.wb-hold-confirm` | 长按确认附加类，由 `bindHoldConfirm()` 自动添加；`::before` 负责进度填充，`data-wb-hold-state` 输出状态 |
 | `.wb-kv-list` / `.wb-kv-row` | KV 信息列表与行布局，左侧标签、右侧值，悬浮复用 `.wb-hover-highlight` 的 `--wb-active` 背景 |
 | `.wb-kv-key` / `.wb-kv-label` / `.wb-kv-sub` | KV 左侧标签区、主标签和辅助说明 |
 | `.wb-kv-value` / `.wb-kv-empty` | KV 右侧等宽值文本与空值占位 |

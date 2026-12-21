@@ -519,6 +519,48 @@ el.addEventListener("mouseleave", hideTooltip);
 - `.wb-kv-value`：右侧等宽值文本，自动截断；`.wb-kv-empty` 用于空值占位
 - 行悬浮或聚焦背景高亮复用 `.wb-hover-highlight` 的 `--wb-active`，圆角使用 `--radius-control`
 
+## 长按确认
+
+```ts
+import { bindHoldConfirm, type HoldConfirmState } from "@vanadiry/web-base";
+```
+
+```html
+<button id="danger-confirm" type="button" class="wb-btn wb-btn-danger-outline">
+  重建索引
+</button>
+```
+
+```ts
+const button = document.getElementById("danger-confirm") as HTMLButtonElement;
+const handle = bindHoldConfirm(button, {
+  duration: 1500,
+  armTimeout: 5000,
+  completeDelay: 120,
+  exclusive: true,
+  onStateChange(state) {
+    // idle / armed / holding
+  },
+  onConfirm() {
+    // 执行危险操作
+  }
+});
+
+handle.reset(); // 手动复位
+handle.destroy(); // 销毁并解绑事件
+```
+
+- `duration?`：长按完成时长，默认 `1500ms`
+- `armTimeout?`：待确认状态自动复位时长，默认 `5000ms`；设为 `0` 不自动复位
+- `completeDelay?`：完成后延迟触发 `onConfirm` 的时长，默认 `120ms`
+- `exclusive?`：与其他带 `exclusive: true` 的实例互斥复位，默认 `false`
+- `onStateChange?`：状态变化回调，状态为 `idle` / `armed` / `holding`
+- `onConfirm?`：长按完成回调
+- 返回 `getState()`、`reset()`、`destroy()`
+- 附加方式：直接绑定到按钮等元素即可，脚本会自动添加 `.wb-hold-confirm`，销毁时若原本没有该类会自动移除；不要求额外子元素或包裹结构
+- 交互：短按进入 `armed`，持续按住进入 `holding` 并写入 `--wb-hold-progress`；键盘 Space / Enter 同样支持；移出、取消、失焦会复位或回到待确认状态；完成后自动抑制紧随的 click
+- 样式：进度由 `.wb-hold-confirm::before` 使用 `--wb-hold-progress` 和 `--wb-hold-fill-bg` 绘制；状态通过 `data-wb-hold-state` 输出，待确认与按住时元素文字颜色使用 `--wb-primary`
+
 ## Switch
 
 ```ts

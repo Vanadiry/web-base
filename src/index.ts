@@ -23,3 +23,4 @@ export * from "./switch";
 export * from "./slider";
 export * from "./scroll-area";
 export * from "./section-title";
+export * from "./hold-confirm";

@@ -156,6 +156,12 @@ Tooltip 是“紧凑信息表面 + 悬浮/固定控制器”，不复用 Card �
 - **样式**：高度、内边距、圆角、描边和背景沿用控件尺寸与表面变量；`.wb-select` 自动绘制下拉箭头并预留空间；单选与复选框沿用原生控件并通过 `accent-color` 使用主题色
 - **状态**：hover 增强描边、disabled 降低透明度、`aria-invalid="true"` 使用危险色描边；复选框支持 `indeterminate`；焦点轮廓沿用全局 `:focus-visible`
 
+### 长按确认
+
+- **结构**：直接绑定到已有按钮或元素，`bindHoldConfirm()` 会自动添加 `.wb-hold-confirm`，不要求额外子元素或包裹结构
+- **行为**：`bindHoldConfirm()` 负责短按待确认、长按进度、键盘和指针取消、失焦复位、完成抑制 click 和 `exclusive` 互斥
+- **样式**：状态使用 `data-wb-hold-state`，进度由 `.wb-hold-confirm::before` 使用 `--wb-hold-progress` 绘制，填充背景和文字颜色沿用通用设计变量
+
 ### Switch 与 Slider
 
 - **Switch**：`.switch` + `.switch-input` + `.switch::after` 轨道/滑块，`switchHtml()` 生成结构，圆角由 `--wb-switch-radius` / `--wb-switch-thumb-radius` 控制。
