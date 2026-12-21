@@ -49,6 +49,7 @@ if (topbar) {
   topbar.innerHTML = `
     <div class="topbar-inner">
       <h1><a href="./index.html">web-base</a></h1>
+      <nav id="demo-tabs" class="demo-tabs topbar-tabs" aria-label="Demo 分页"></nav>
       <span class="topbar-spacer"></span>
       <div class="topbar-actions">
         <button class="wb-icon-btn" type="button" data-theme-mode="auto" aria-label="跟随系统" title="跟随系统">
@@ -116,10 +117,10 @@ if (topbar) {
 const tabs = document.getElementById("demo-tabs");
 if (tabs) {
   const pages = [
-    { id: "appearance", href: "./index.html", label: "外观与变量" },
-    { id: "controls", href: "./controls.html", label: "控件与反馈" },
-    { id: "overlays", href: "./overlays.html", label: "弹窗与浮层" },
-    { id: "allinone", href: "./allinone.html", label: "All in One" }
+    { id: "appearance", href: "./index.html", label: "外观" },
+    { id: "controls", href: "./controls.html", label: "控件" },
+    { id: "overlays", href: "./overlays.html", label: "浮层" },
+    { id: "allinone", href: "./allinone.html", label: "嵌套" }
   ];
   const current = document.body.dataset.page || "appearance";
   tabs.innerHTML = pages
