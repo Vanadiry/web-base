@@ -156,13 +156,6 @@ body {
   line-height: 1.6;
   color: var(--wb-sub);
 }
-.demo-tip {
-  padding: 6px 10px;
-  border-radius: var(--radius-control);
-  background: var(--wb-surface-alt);
-  font-size: 13px;
-  cursor: default;
-}
 .demo-switch {
   display: inline-flex;
   align-items: center;
