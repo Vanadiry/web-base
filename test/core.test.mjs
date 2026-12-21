@@ -381,6 +381,17 @@ test("card helper", () => {
   assert.match(rich, /class="wb-card-section">第一段<\/div>/);
   assert.match(rich, /class="wb-card-section extra">第二段<\/div>/);
   assert.match(rich, /class="wb-card-divider" role="separator"/);
+
+  const surface = wb.card({
+    bordered: true,
+    elevated: true,
+    radius: "var(--radius-modal)",
+    content: wb.cardSection("surface")
+  });
+  assert.match(surface, /class="wb-card wb-card-bordered wb-card-elevated"/);
+  assert.match(surface, /style="--wb-card-radius:var\(--radius-modal\)"/);
+  const overlay = wb.card({ overlay: true, text: "overlay" });
+  assert.match(overlay, /class="wb-card wb-text-box wb-card-overlay"/);
 });
 
 test("textBox helper", () => {

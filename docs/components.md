@@ -63,6 +63,8 @@ const modal = createModal({
 - `ariaLabel?`：无标题时的无障碍标签
 - `headerDivider?` / `footerDivider?`：是否显示标题栏底部 / 底部操作区顶部分隔线，默认均为 `false`
 
+弹窗对话框同时组合 `.wb-card` 与 `.wb-card-overlay` 表面类：背景、边框、圆角、阴影和内边距由 Card 提供；`.wb-modal` 只保留尺寸、布局、内容滚动结构，以及将 `--wb-card-radius`、`--wb-card-border-color`、`--wb-card-shadow` 覆盖为弹窗值的职责。
+
 弹窗卡片会自动带上 `.wb-concentric`，内部使用 `--radius-control` 的按钮、关闭按钮、链接行、许可行等会根据 `max(--radius-nested-min, --radius-modal - --wb-card-padding)` 计算同心圆角。`--radius-modal` 默认 `0.875rem`（14px），普通卡片仍使用 `--radius-card`（默认 `12px`）。
 
 分隔线默认不显示。可以按需开关，也可以把分隔线当成独立内容块插入：
@@ -841,6 +843,11 @@ import { card, highlightText } from "@vanadiry/web-base";
 - `lineChars` 控制高亮截断时的每行估算字符数，默认 `24`
 - 有 `highlight` 且字段被行数限制时，`highlightText` 会优先把第一个高亮匹配放在中间并截断左右，避免高亮被截掉
 - `content` 接收任意卡片内容 HTML，可配合 `cardSection()`、`cardDivider()` 组合文本、混合文本、分隔线、图表等复杂内容
+- `bordered` 添加静态外框类 `.wb-card-bordered`，默认 `false`
+- `elevated` 添加浮层阴影类 `.wb-card-elevated`，默认 `false`
+- `overlay` 添加覆盖层表面预设 `.wb-card-overlay`（浮层外框 + 浮层阴影），默认 `false`
+- `radius` 写入 `--wb-card-radius`，例如 `radius: "var(--radius-modal)"`
+- 默认卡片无外框、无阴影；更细的 `--wb-card-bg`、`--wb-card-border-color`、`--wb-card-border-width`、`--wb-card-shadow`、`--wb-card-padding` 可通过 CSS 变量或 `className` 配置
 - 图片和图标媒体使用 `.wb-card-media`，默认 `2.5rem` 方形裁切
 
 ```ts
@@ -852,6 +859,19 @@ const result = card({
   detail: "详情信息",
   trailing: "#123",
   highlight: "标题"
+});
+```
+
+```ts
+const borderedCard = card({
+  bordered: true,
+  content: cardSection("带外框的卡片")
+});
+
+const overlayCard = card({
+  overlay: true,
+  radius: "var(--radius-modal)",
+  content: cardSection("复用浮层表面，但圆角由卡片自己决定")
 });
 ```
 

@@ -426,10 +426,13 @@
   --radius-control-lg: var(--radius-nested);
 }
 
-/* 标准模态弹窗结构 */
+/* 标准模态弹窗结构：表面由卡片提供，这里只保留尺寸、布局和表面变量覆盖 */
 .wb-modal {
-  --wb-concentric-outer-radius: var(--radius-modal, 0.875rem);
-  box-sizing: border-box;
+  --wb-card-radius: var(--radius-modal, 0.875rem);
+  --wb-card-border-width: 1px;
+  --wb-card-border-color: var(--wb-border-floating, var(--wb-bord-mid));
+  --wb-card-shadow: var(--shadow-overlay);
+  --wb-concentric-outer-radius: var(--wb-card-radius);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -438,12 +441,7 @@
     85dvh,
     calc(100dvh - 32px - var(--safe-top, 0px) - var(--safe-bottom, 0px))
   );
-  padding: var(--wb-card-padding, 1rem);
   overflow: hidden;
-  border: 1px solid var(--wb-border-floating, var(--wb-bord-mid));
-  border-radius: var(--radius-modal, 0.875rem);
-  background: var(--wb-surface-alt);
-  box-shadow: var(--shadow-overlay);
 }
 
 .wb-modal-sm {
@@ -629,14 +627,32 @@ html.light .modal-close img {
   filter: invert(1);
 }
 
-/* 通用卡片与文本框 */
-.wb-card {
+/* 通用卡片表面与文本框 */
+.wb-card,
+.wb-modal {
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
-  border-radius: var(--radius-card);
-  background: var(--wb-surface-alt);
+  border: var(--wb-card-border-width, 0px) solid
+    var(--wb-card-border-color, var(--wb-border-subtle, var(--wb-bord-mid)));
+  border-radius: var(--wb-card-radius, var(--radius-card, 0.75rem));
+  background: var(--wb-card-bg, var(--wb-surface-alt));
+  box-shadow: var(--wb-card-shadow, none);
   padding: var(--wb-card-padding);
+}
+
+.wb-card-bordered {
+  --wb-card-border-width: 1px;
+}
+
+.wb-card-elevated {
+  --wb-card-shadow: var(--shadow-overlay);
+}
+
+.wb-card-overlay {
+  --wb-card-border-width: 1px;
+  --wb-card-border-color: var(--wb-border-floating, var(--wb-bord-mid));
+  --wb-card-shadow: var(--shadow-overlay);
 }
 
 .wb-text-box {

@@ -62,6 +62,8 @@
   --wb-control-padding-x-lg: 1.25rem;
   --wb-icon-button-size: var(--wb-control-height);
   --wb-card-padding: 1rem;
+  --wb-card-border-width: 0px;
+  --wb-card-shadow: none;
   --wb-motion-fast: 120ms;
   --wb-motion-base: 200ms;
   --wb-motion-slow: 300ms;

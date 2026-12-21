@@ -85,7 +85,7 @@ function createInstance(
   const el = document.createElement("div");
   el.className =
     kind === "card"
-      ? "wb-card wb-floating-card fixed shadow-overlay"
+      ? "wb-card wb-card-overlay wb-floating-card fixed"
       : "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay" +
         (interactive ? " wb-tooltip-pinned" : " pointer-events-none");
   el.setAttribute("role", kind === "card" ? "dialog" : "tooltip");

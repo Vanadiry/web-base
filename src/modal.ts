@@ -338,7 +338,7 @@ export function showModal(
   });
 
   const cardClass =
-    "wb-modal wb-concentric wb-modal-" +
+    "wb-card wb-card-overlay wb-modal wb-concentric wb-modal-" +
     size +
     (opts.fill ? " wb-modal-fill" : "");
   el.innerHTML =

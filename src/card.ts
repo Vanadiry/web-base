@@ -169,6 +169,14 @@ export interface CardOptions {
   /** 文本区域最大高度，默认 12rem */
   maxHeight?: string;
   scrollbar?: "auto" | "thin" | "hidden";
+  /** 是否启用静态外框，默认 false */
+  bordered?: boolean;
+  /** 是否启用浮层阴影，默认 false */
+  elevated?: boolean;
+  /** 是否使用浮层表面预设：浮层外框 + 阴影，默认 false */
+  overlay?: boolean;
+  /** 自定义卡片圆角，写入 --wb-card-radius */
+  radius?: string;
   className?: string;
 }
 
@@ -258,9 +266,18 @@ export function card(options: CardOptions): string {
   if (hasRow && !hasText && !hasContent) classes.push("wb-card-row");
   else if (hasText && !hasRow && !hasContent) classes.push("wb-text-box");
   else if ((hasRow || hasText) && hasContent) classes.push("wb-card-stack");
+  if (options.bordered) classes.push("wb-card-bordered");
+  if (options.elevated) classes.push("wb-card-elevated");
+  if (options.overlay) classes.push("wb-card-overlay");
   if (options.className) classes.push(options.className);
 
+  const surfaceStyles: string[] = [];
+  const radius = options.radius && options.radius.trim();
+  if (radius) surfaceStyles.push("--wb-card-radius:" + radius);
   const attrs = ['class="' + escapeAttr(classes.join(" ")) + '"'];
+  if (surfaceStyles.length) {
+    attrs.push('style="' + escapeAttr(surfaceStyles.join(";")) + '"');
+  }
   if (tag === "a") {
     attrs.push('href="' + escapeAttr(options.href || "") + '"');
     if (options.target) {

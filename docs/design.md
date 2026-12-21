@@ -85,13 +85,15 @@
 | `--wb-control-bg` | 深色 `rgba(255,255,255,0.08)` / 浅色 `rgba(0,0,0,0.06)` | 中性按钮轻微填充 |
 
 - 分隔线只画在内容之间，不包围整个区块
-- 普通卡片/面板靠背景色阶、间距和字号区分，不默认叠加边框和阴影
-- 只有浮层（Modal / Toast / Tooltip）使用阴影；浮层边缘保持低对比
+- 普通卡片/面板靠背景色阶、间距和字号区分，不默认叠加边框和阴影；需要外框或浮层表面时显式使用 `.wb-card-bordered`、`.wb-card-elevated`、`.wb-card-overlay`
+- 只有浮层（Modal / 浮层 Card / Toast / Tooltip）使用阴影；浮层边缘保持低对比
 - 中性按钮默认轻微填充、无描边；需要描边时显式使用 `.wb-btn-outline`
 - 状态边框只用于焦点、选中、错误、警告
 - 卡片套卡片时，内层优先用底色变化或单侧分隔线
 - 不在卡片上使用彩色顶边/左边强调条，除非表示真实状态
 - 不同时在大量卡片上叠加 `border + shadow + background`
+- Card 是表面原语，通过 `--wb-card-bg`、`--wb-card-radius`、`--wb-card-border-width`、`--wb-card-border-color`、`--wb-card-shadow` 和 `--wb-card-padding` 控制表面；默认值保持无外框、无阴影、`--radius-card`
+- Modal 与浮层 Card 复用 `.wb-card` 表面；Modal 通过 `.wb-modal` 覆盖弹窗圆角与浮层边框，浮层 Card 使用 `.wb-card-overlay`，两者仍保留各自的布局、定位和交互职责
 
 ## 按钮体系
 

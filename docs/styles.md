@@ -105,7 +105,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.scroll-area-thin` / `.scroll-area-hidden` | 滚动区域使用细滚动条 / 隐藏滚动条 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
 | `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
-| `.wb-modal` / `.wb-modal-sm/md/lg` / `.wb-modal-fill` | 标准模态弹窗卡片与尺寸 |
+| `.wb-modal` / `.wb-modal-sm/md/lg` / `.wb-modal-fill` | 标准模态弹窗布局与尺寸，表面由 `.wb-card` 提供 |
 | `.wb-modal-header` / `.wb-modal-title` / `.wb-modal-subtitle` | 标准弹窗标题栏，默认无分隔线 |
 | `.wb-modal-header-divided` / `.wb-modal-footer-divided` | 可选标题栏底部 / 底部操作区顶部分隔线 |
 | `.wb-modal-divider` | 可插入内容块之间的独立分隔线 |
@@ -118,7 +118,10 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-disclosure-title` / `.wb-disclosure-subtitle` / `.wb-disclosure-subline` / `.wb-disclosure-tag` | 折叠项标题、副标题、说明和右侧标签 |
 | `.wb-disclosure-toggle` / `.wb-disclosure-chevron` | 展开收起按钮与箭头 |
 | `.wb-disclosure-body` / `.wb-disclosure-body-inner` / `.wb-disclosure-body-content` | 折叠内容与展开收起高度动画 |
-| `.wb-card` | 通用卡片容器，支持 surface / input 等变体 |
+| `.wb-card` | 通用卡片表面容器，支持 surface / input 等变体 |
+| `.wb-card-bordered` | 卡片静态外框预设，仅添加 `--wb-border-subtle` 外框 |
+| `.wb-card-elevated` | 卡片浮层阴影预设，仅添加 `--shadow-overlay` |
+| `.wb-card-overlay` | 覆盖层卡片表面预设：浮层外框 + 浮层阴影，弹窗和浮层 Card 复用 |
 | `.wb-card-row` / `.wb-card-row-content` | 行式卡片布局，可用于搜索结果和列表项 |
 | `.wb-card-media` / `.wb-card-main` / `.wb-card-title-row` | 行式卡片媒体、主内容和标题行 |
 | `.wb-card-title` / `.wb-card-subtitle` / `.wb-card-detail` / `.wb-card-trailing` | 行式卡片标题、副标题、详情和右侧指标 |
@@ -172,7 +175,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-scrim / --wb-scrim-soft
 --radius-card / --radius-modal / --radius-control-xs / --radius-control / --radius-control-lg
 --radius-chip / --radius-nested-min / --radius-pill
---wb-card-padding
+--wb-card-padding / --wb-card-bg
+--wb-card-radius / --wb-card-border-width / --wb-card-border-color / --wb-card-shadow
 --shadow-overlay
 --wb-motion-fast / --wb-motion-base / --wb-motion-slow
 --wb-ease-standard / --wb-ease-enter / --wb-ease-exit / --wb-ease-smooth
@@ -222,7 +226,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 - 内容分组优先用间距、字号和背景色阶区分，不默认四边框
 - 分隔线只画在内容之间，不包围整个区块
-- 浮层才使用阴影；普通卡片不再默认叠加明显边框
+- 浮层才使用阴影；普通卡片默认不叠加明显边框和阴影，可按需使用 `.wb-card-bordered`、`.wb-card-elevated`、`.wb-card-overlay`
+- 卡片表面可通过 `--wb-card-bg`、`--wb-card-radius`、`--wb-card-border-width`、`--wb-card-border-color`、`--wb-card-shadow`、`--wb-card-padding` 局部覆盖
 - 中性按钮默认轻微填充，不用描边；需要描边时使用 `.wb-btn-outline`
 - 强调色、危险色边框只用于焦点、选中、错误、警告等真实状态
 

@@ -167,7 +167,8 @@
             </div>
             <div id="card-demo"></div>
             <div class="demo-hint">
-              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。卡片默认没有外框和抬升，搜索结果只附加
+              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。卡片默认没有外框和抬升，可通过
+              bordered、elevated、overlay、radius 配置表面；搜索结果只附加
               wb-hover-border。
             </div>
           </section>
@@ -496,6 +497,19 @@
             wb.cardSection("通过 content、cardSection 和 cardDivider 组合。") +
             wb.cardDivider() +
             wb.cardSection("适合评分卡等自定义区块。")
+        }) +
+        wb.card({
+          bordered: true,
+          content:
+            wb.cardSection("带外框卡片") +
+            wb.cardSection("使用 bordered 或 .wb-card-bordered 添加静态外框。")
+        }) +
+        wb.card({
+          overlay: true,
+          radius: "var(--radius-modal)",
+          content:
+            wb.cardSection("浮层表面") +
+            wb.cardSection("overlay 复用浮层外框和阴影，radius 可覆盖圆角。")
         });
 
       const disclosureDemo = document.getElementById("disclosure-demo");
