@@ -164,6 +164,8 @@ function refreshToastVisibility(): void {
   const viewBottom = viewTop + region.clientHeight;
   toastStack.forEach(function (item) {
     if (item.closed()) return;
+    // 被 CSS 隐藏（例如任务遮罩期间隐藏的任务 Toast）时保持可见状态，避免恢复后倒计时无法启动
+    if (item.el.offsetHeight <= 0) return;
     const top = stack.offsetTop + item.el.offsetTop;
     const bottom = top + item.el.offsetHeight;
     const fullyVisible =
