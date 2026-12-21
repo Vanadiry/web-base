@@ -78,6 +78,18 @@
                   <img src="./refresh.svg" alt="" draggable="false" />
                 </span>
               </button>
+              <button
+                class="wb-btn wb-btn-ghost wb-btn-square"
+                type="button"
+                style="border-radius: var(--radius-pill)"
+                aria-label="常驻遮罩头像按钮"
+                title="常驻遮罩头像按钮"
+              >
+                <img src="./avatar.svg" alt="" draggable="false" />
+                <span class="wb-overlay wb-overlay-always" aria-hidden="true">
+                  <img src="./refresh.svg" alt="" draggable="false" />
+                </span>
+              </button>
             </div>
             <div class="demo-row" style="margin-top: 8px">
               <span class="topbar-meta">主操作</span>
@@ -106,14 +118,11 @@
               >
                 悬浮抬升 + 外框
               </button>
-              <button
-                class="wb-btn wb-btn-ghost wb-hover-border"
-                type="button"
-              >
+              <button class="wb-btn wb-btn-ghost wb-hover-border" type="button">
                 仅外框
               </button>
               <div
-                class="preview-panel wb-concentric wb-hover-lift wb-hover-border"
+                class="wb-card wb-concentric wb-hover-lift wb-hover-border"
                 style="flex: 1; min-width: 180px"
               >
                 <div class="setting-label">任意容器</div>
@@ -122,7 +131,7 @@
                 </div>
               </div>
               <div
-                class="preview-card wb-concentric wb-hover-lift"
+                class="wb-card wb-concentric wb-hover-lift"
                 style="flex: 1; min-width: 180px"
               >
                 <div class="setting-label">仅抬升</div>
@@ -146,7 +155,19 @@
               style="align-items: stretch"
             ></div>
             <div class="demo-hint">
-              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。
+              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。卡片默认没有外框和抬升，搜索结果只附加
+              wb-hover-border。
+            </div>
+          </section>
+
+          <section class="demo-section wide" id="disclosures">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">折叠项与文本框</h3>
+            </div>
+            <div id="disclosure-demo" class="wb-disclosure-list"></div>
+            <div class="demo-hint">
+              折叠项支持标题、副标题、说明、右侧标签、标题链接和展开内容；展开内容可以是任意元素，例如文本卡片。
             </div>
           </section>
 
@@ -424,7 +445,7 @@
           detail: "详情信息可以放在标题下方，右侧显示 ID 或数量。",
           trailing: "#123",
           highlight: "示例",
-          className: "wb-hover-lift wb-hover-border"
+          className: "wb-hover-border"
         }) +
         wb.card({
           text: "这是一段只有文本的卡片内容。\n可以在这里展示许可正文、日志或说明，并高亮关键词。",
@@ -432,6 +453,38 @@
           maxHeight: "72px",
           scrollbar: "thin"
         });
+
+      const disclosureDemo = document.getElementById("disclosure-demo");
+      disclosureDemo.innerHTML =
+        wb.disclosureItem({
+          title: "可折叠项",
+          subtitle: "副标题",
+          subline: "支持标题链接、回调动作、右侧标签和展开内容。",
+          tag: "示例",
+          titleHref: "https://github.com/Vanadiry/web-base",
+          titleTarget: "_blank",
+          content: wb.card({
+            text: "这是折叠内容中的文本卡片，支持独立滚动和关键词高亮。",
+            highlight: "文本",
+            maxHeight: "72px"
+          })
+        }) +
+        wb.disclosureItem({
+          title: "静态项",
+          subtitle: "无内容",
+          tag: "静态"
+        }) +
+        wb.disclosureItem({
+          title: "默认展开项",
+          subtitle: "带按钮",
+          tag: "展开",
+          open: true,
+          content: wb.card({
+            text: "默认展开的折叠内容。",
+            highlight: "折叠"
+          })
+        });
+      wb.bindDisclosures(disclosureDemo);
     </script>
   </body>
 </html>

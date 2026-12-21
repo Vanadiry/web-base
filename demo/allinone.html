@@ -25,16 +25,13 @@
               <h3 class="wb-section-title-label">第 1 层：页面卡片</h3>
             </div>
 
-            <div
-              class="preview-card wb-concentric"
-              style="display: grid; gap: 12px"
-            >
+            <div class="wb-card wb-concentric" style="display: grid; gap: 12px">
               <div class="wb-section-title">
                 <span class="wb-section-bar" aria-hidden="true"></span>
                 <h4 class="wb-section-title-label">第 2 层：卡片面板</h4>
               </div>
 
-              <div class="preview-panel wb-concentric">
+              <div class="wb-card wb-concentric">
                 <div class="demo-hint" style="margin-top: 0">
                   第 3 层：嵌套面板中的按钮、Tooltip 与反馈
                 </div>
@@ -79,10 +76,7 @@
                   </button>
                 </div>
 
-                <div
-                  class="preview-card wb-concentric"
-                  style="margin-top: 12px"
-                >
+                <div class="wb-card wb-concentric" style="margin-top: 12px">
                   <div class="wb-section-title" style="margin-bottom: 8px">
                     <span class="wb-section-bar" aria-hidden="true"></span>
                     <h4 class="wb-section-title-label">
@@ -110,10 +104,7 @@
                     </button>
                   </div>
 
-                  <div
-                    class="preview-panel wb-concentric"
-                    style="margin-top: 12px"
-                  >
+                  <div class="wb-card wb-concentric" style="margin-top: 12px">
                     <div class="wb-section-title" style="margin-bottom: 8px">
                       <span class="wb-section-bar" aria-hidden="true"></span>
                       <h4 class="wb-section-title-label">
@@ -130,7 +121,7 @@
                       >
                         外层滚动区域
                         <div
-                          class="preview-card wb-concentric"
+                          class="wb-card wb-concentric"
                           style="
                             margin-top: 8px;
                             padding: 10px;
@@ -139,7 +130,7 @@
                         >
                           第 6 层卡片：卡片内再嵌套卡片与滚动区域
                           <div
-                            class="preview-panel"
+                            class="wb-card"
                             style="margin-top: 8px; padding: 8px"
                           >
                             第 7 层面板：内部还有开关和滑动条
@@ -191,10 +182,7 @@
                     </span>
                   </div>
 
-                  <div
-                    class="preview-panel wb-concentric"
-                    style="margin-top: 12px"
-                  >
+                  <div class="wb-card wb-concentric" style="margin-top: 12px">
                     <div class="wb-section-title" style="margin-bottom: 8px">
                       <span class="wb-section-bar" aria-hidden="true"></span>
                       <h4 class="wb-section-title-label">
@@ -349,7 +337,7 @@
         let html = "";
         for (let i = 0; i < depth; i++) {
           html +=
-            '<div class="preview-card wb-concentric" style="margin-top: ' +
+            '<div class="wb-card wb-concentric" style="margin-top: ' +
             (i === 0 ? 0 : 8) +
             "px; padding: " +
             (10 + i * 2) +
@@ -442,11 +430,11 @@
       function openNestedModal(depth) {
         const safeDepth = Math.max(1, Math.min(depth, 12));
         const nestedBody =
-          '<div class="preview-card wb-concentric" style="display: grid; gap: 10px">' +
+          '<div class="wb-card wb-concentric" style="display: grid; gap: 10px">' +
           wb.sectionTitle("弹窗内第 " + safeDepth + " 层卡片", {
             as: "h4"
           }) +
-          '<div class="preview-panel wb-concentric">' +
+          '<div class="wb-card wb-concentric">' +
           '<div class="demo-hint" style="margin-top: 0">' +
           "弹窗内容中嵌套面板、按钮、开关、滑动条和滚动区域。" +
           "</div>" +

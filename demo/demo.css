@@ -230,19 +230,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 实时预览 */
-.preview-card {
-  padding: var(--wb-card-padding, 1rem);
-  border-radius: var(--radius-card);
-  background: var(--wb-surface);
-}
-.preview-panel {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border-radius: var(--radius-card);
-  background: var(--wb-surface-alt);
-}
 .preview-scroll {
   flex: 1;
   min-width: 200px;
