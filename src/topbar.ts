@@ -30,6 +30,10 @@ export interface TopbarOptions {
   restoreButtonId?: string;
   /** 可选实例标识，用于区分多个顶栏的菜单互斥 */
   instanceId?: string;
+  /** 初始化时是否直接收起，默认 false */
+  defaultCollapsed?: boolean;
+  /** 多个顶栏全部收起时是否合并为一个恢复条，默认 true */
+  mergeCollapsed?: boolean;
   expandLabel?: string;
   mobileBreakpoint?: number;
   collapseHeight?: number;
@@ -37,6 +41,9 @@ export interface TopbarOptions {
 
 interface TopbarController {
   root: HTMLElement;
+  shell: HTMLElement;
+  mergeCollapsed: boolean;
+  setMergedHidden: (hidden: boolean) => void;
   collapse: () => void;
   expand: () => void;
   toggle: () => void;
@@ -83,6 +90,22 @@ function resolveShell(
     if (el) return el;
   }
   return root.closest<HTMLElement>(".sticky") || root;
+}
+
+function isMergedCollapsed(): boolean {
+  return (
+    topbarControllers.length > 1 &&
+    topbarControllers.every(function (item) {
+      return item.mergeCollapsed && item.isCollapsed();
+    })
+  );
+}
+
+function syncCollapsedBars(): void {
+  const merged = isMergedCollapsed();
+  topbarControllers.forEach(function (item, index) {
+    item.setMergedHidden(merged && index > 0);
+  });
 }
 
 function initSingleTopbar(
@@ -205,7 +228,8 @@ function initSingleTopbar(
     }
     restoreEl.classList.add("header-restore");
     restoreEl.addEventListener("click", function () {
-      setCollapsed(false);
+      if (isMergedCollapsed()) expandAllTopbars();
+      else setCollapsed(false);
     });
     return restoreEl;
   }
@@ -227,6 +251,7 @@ function initSingleTopbar(
     if (collapsed === next || animating) return;
     if (next) ensureRestore();
     collapsed = next;
+    syncCollapsedBars();
     if (prefersReducedMotion()) {
       syncCollapsed(next);
       return;
@@ -268,8 +293,25 @@ function initSingleTopbar(
     }
   });
 
+  if (options.defaultCollapsed) {
+    collapsed = true;
+    ensureRestore();
+    syncCollapsed(true);
+  }
+
+  let restoredDisplay = "";
   topbarControllers.push({
     root: tb,
+    shell: shell,
+    mergeCollapsed: options.mergeCollapsed !== false,
+    setMergedHidden: function (hidden: boolean) {
+      if (hidden) {
+        if (!shell.style.display) restoredDisplay = shell.style.display;
+        shell.style.display = "none";
+      } else if (shell.style.display === "none") {
+        shell.style.display = restoredDisplay;
+      }
+    },
     collapse: function () {
       setMenuOpen(false);
       setCollapsed(true);
@@ -289,6 +331,7 @@ function initSingleTopbar(
       return collapsed;
     }
   });
+  syncCollapsedBars();
 }
 
 export type TopbarTarget = HTMLElement | string;

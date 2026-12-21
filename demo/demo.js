@@ -83,8 +83,41 @@ if (topbar) {
         <button class="wb-btn wb-btn-ghost" type="button" data-theme-color="miku" aria-label="葱绿主题" title="葱绿">
           <span class="color-dot color-miku"></span>
         </button>
+        <span class="wb-topbar-separator" aria-hidden="true"></span>
+        <button class="wb-btn wb-btn-ghost" type="button" id="demo-toggle-subtopbar" aria-label="切换次要顶栏" title="切换次要顶栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <button class="wb-btn wb-btn-ghost" type="button" data-topbar-collapse aria-label="收起主顶栏" title="收起主顶栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
       </div>
     </div>`;
+
+  const subTopbar = document.createElement("header");
+  subTopbar.id = "sub-topbar";
+  subTopbar.className = "wb-topbar";
+  subTopbar.innerHTML = `
+    <div class="wb-topbar-inner">
+      <div class="wb-topbar-group">
+        <span class="topbar-meta">次要顶栏</span>
+        <button class="wb-btn wb-btn-ghost wb-btn-xs" type="button" id="demo-sub-collapse-main">收起主顶栏</button>
+        <button class="wb-btn wb-btn-ghost wb-btn-xs" type="button" id="demo-sub-collapse-all">收起所有</button>
+        <button class="wb-btn wb-btn-ghost wb-btn-xs" type="button" id="demo-sub-expand-all">展开所有</button>
+      </div>
+      <div class="wb-topbar-spacer"></div>
+      <div class="wb-topbar-group">
+        <button class="wb-btn wb-btn-ghost" type="button" data-topbar-collapse aria-label="收起次要顶栏" title="收起次要顶栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>`;
+  topbar.insertAdjacentElement("afterend", subTopbar);
 
   function syncThemeButtons() {
     const mode = wb.getThemePreference();
@@ -141,6 +174,47 @@ if (tabs) {
         "</a>"
     )
     .join("");
+}
+
+if (topbar) {
+  const subTopbar = document.getElementById("sub-topbar");
+  const toggleSub = document.getElementById("demo-toggle-subtopbar");
+  if (toggleSub && subTopbar) {
+    toggleSub.addEventListener("click", function () {
+      wb.toggleTopbar("#sub-topbar");
+      toggleSub.setAttribute(
+        "aria-expanded",
+        String(!wb.isTopbarCollapsed("#sub-topbar"))
+      );
+    });
+  }
+  const collapseMainBtn = document.getElementById("demo-sub-collapse-main");
+  if (collapseMainBtn) {
+    collapseMainBtn.addEventListener("click", function () {
+      wb.collapseTopbar("#topbar");
+    });
+  }
+  const collapseAllBtn = document.getElementById("demo-sub-collapse-all");
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", function () {
+      wb.collapseAllTopbars();
+    });
+  }
+  const expandAllBtn = document.getElementById("demo-sub-expand-all");
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function () {
+      wb.expandAllTopbars();
+    });
+  }
+  wb.initTopbarBehavior({
+    root: "#topbar",
+    collapseButton: "[data-topbar-collapse]"
+  });
+  wb.initTopbarBehavior({
+    root: "#sub-topbar",
+    collapseButton: "[data-topbar-collapse]",
+    defaultCollapsed: true
+  });
 }
 
 export { wb, messages };

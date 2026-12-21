@@ -165,11 +165,7 @@
               <span class="wb-section-bar" aria-hidden="true"></span>
               <h3 class="wb-section-title-label">卡片与文本高亮</h3>
             </div>
-            <div
-              id="card-demo"
-              class="demo-row"
-              style="align-items: stretch"
-            ></div>
+            <div id="card-demo"></div>
             <div class="demo-hint">
               行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。卡片默认没有外框和抬升，搜索结果只附加
               wb-hover-border。
@@ -184,6 +180,31 @@
             <div id="disclosure-demo" class="wb-disclosure-list"></div>
             <div class="demo-hint">
               折叠项支持标题、副标题、说明、右侧标签、标题链接和展开内容；展开内容可以是任意元素，例如文本卡片。
+            </div>
+          </section>
+
+          <section class="demo-section wide" id="floating-cards">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">浮层卡片触发模式</h3>
+            </div>
+            <div class="demo-row">
+              <button class="wb-btn" type="button" id="btn-floating-hover">
+                悬浮只读
+              </button>
+              <button class="wb-btn" type="button" id="btn-floating-hover-pin">
+                悬浮 + 点击固定
+              </button>
+              <button class="wb-btn" type="button" id="btn-floating-click">
+                点击浮层
+              </button>
+              <button class="wb-btn" type="button" id="btn-floating-manual">
+                手动切换
+              </button>
+            </div>
+            <div class="demo-hint">
+              同一份 Card 内容通过 bindFloatingCard
+              附加不同触发方式：hover、hover-pin、click、manual。
             </div>
           </section>
 
@@ -330,6 +351,14 @@
               .scroll-area-frame，滚动条样式可用变量 --wb-scrollbar-* 调整。
             </div>
           </section>
+
+          <section class="demo-section wide" id="footer-demo-section">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">页脚</h3>
+            </div>
+            <div id="footer-demo"></div>
+          </section>
         </div>
       </div>
     </main>
@@ -468,6 +497,13 @@
           highlight: "文本",
           maxHeight: "72px",
           scrollbar: "thin"
+        }) +
+        wb.card({
+          content:
+            wb.cardSection("复杂卡片内容") +
+            wb.cardSection("通过 content、cardSection 和 cardDivider 组合。") +
+            wb.cardDivider() +
+            wb.cardSection("适合评分卡等自定义区块。")
         });
 
       const disclosureDemo = document.getElementById("disclosure-demo");
@@ -501,6 +537,62 @@
           })
         });
       wb.bindDisclosures(disclosureDemo);
+
+      const floatingCardContent = () =>
+        wb.card({
+          content:
+            wb.cardSection("浮层 Card") +
+            wb.cardSection("同一份内容，通过不同触发模式打开。") +
+            wb.cardDivider() +
+            wb.cardSection("内容与触发方式分离。")
+        });
+      [
+        ["btn-floating-hover", "hover"],
+        ["btn-floating-hover-pin", "hover-pin"],
+        ["btn-floating-click", "click"]
+      ].forEach(function (item) {
+        const trigger = document.getElementById(item[0]);
+        if (trigger) {
+          wb.bindFloatingCard(trigger, {
+            mode: item[1],
+            content: floatingCardContent
+          });
+        }
+      });
+      const manualTrigger = document.getElementById("btn-floating-manual");
+      if (manualTrigger) {
+        const manualHandle = wb.bindFloatingCard(manualTrigger, {
+          mode: "manual",
+          content: floatingCardContent
+        });
+        manualTrigger.addEventListener("click", function () {
+          manualHandle.toggle();
+        });
+      }
+
+      const footerDemo = document.getElementById("footer-demo");
+      if (footerDemo) {
+        footerDemo.innerHTML = wb.footer({
+          title: "web-base demo",
+          text: ["通用页脚由标题、说明文本、元信息行和文字操作组合。"],
+          meta: [
+            "示例版本",
+            {
+              label: "仓库",
+              href: "https://github.com/Vanadiry/web-base",
+              target: "_blank"
+            },
+            { label: "触发 Toast", action: "footer-toast" }
+          ]
+        });
+        footerDemo.addEventListener("click", function (event) {
+          const target = event.target.closest("[data-footer-action]");
+          if (!target) return;
+          wb.showInfo(
+            "Footer 操作：" + target.getAttribute("data-footer-action")
+          );
+        });
+      }
     </script>
   </body>
 </html>

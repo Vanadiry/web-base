@@ -20,7 +20,8 @@ body {
 }
 
 /* 顶栏：沿用应用现有样式 */
-#topbar {
+#topbar,
+#sub-topbar {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -214,6 +215,13 @@ body {
   background: var(--wb-input);
 }
 
+#card-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
 /* 主题变量色块 */
 .swatch-grid {
   display: grid;
@@ -265,8 +273,8 @@ body {
   .preview-scroll {
     min-width: 0;
   }
-  #card-demo > .wb-card {
-    flex: 1 1 100%;
+  #card-demo {
+    grid-template-columns: 1fr;
   }
   .aio-nest-card {
     padding: 4px !important;

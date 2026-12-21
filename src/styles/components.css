@@ -1151,6 +1151,7 @@ button.wb-card {
 }
 
 .header-shell.header-collapsed .header-restore,
+.header-shell.header-collapsed #header-restore,
 body.header-collapsed #header-restore {
   display: flex;
 }
@@ -1324,6 +1325,17 @@ html.light .wb-tooltip-close img {
 
 .wb-tooltip-pinned a:hover {
   text-decoration: underline;
+}
+
+.wb-tooltip:has(> .wb-card) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.wb-tooltip:has(> .wb-card) > .wb-card {
+  box-shadow: var(--shadow-overlay);
 }
 
 /* 通用小标题：主题色竖条 + 标题文字 */

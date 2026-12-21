@@ -736,7 +736,7 @@ initTopbarBehavior({
 - 多个顶栏时不会修改全局 `--topbar-h`，项目需按所有顶栏总高度自行设置
 - 减少动效时跳过高度动画
 
-`TopbarOptions` 支持 `root`、`menuButton`、`menu`、`menuChevron`、`collapseButton`、`restoreButton`、`shell`、`eventName`、`instanceId`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`），并保留旧版 `*Id` 配置。
+`TopbarOptions` 支持 `root`、`menuButton`、`menu`、`menuChevron`、`collapseButton`、`restoreButton`、`shell`、`eventName`、`instanceId`、`defaultCollapsed`（默认 `false`）、`mergeCollapsed`（默认 `true`）、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`），并保留旧版 `*Id` 配置。
 
 ### 编程控制收起
 
@@ -764,6 +764,8 @@ isTopbarCollapsed("[data-wb-topbar]");
 - `isTopbarCollapsed(target?)`：查询目标顶栏当前是否处于收起状态
 - 重复初始化同一顶栏根元素会被忽略
 - 收起时按需创建恢复按钮，并沿用高度动画和减少动效策略
+- 每个收起的顶栏都有自己的恢复指示条；当所有顶栏都开启 `mergeCollapsed` 且全部收起时，合并为最上方的一个指示条，点击后展开全部顶栏
+- 只要有一个顶栏关闭 `mergeCollapsed`，所有顶栏各自保留独立指示条
 
 ## 折叠项
 

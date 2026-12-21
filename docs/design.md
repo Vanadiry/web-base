@@ -119,6 +119,7 @@
 - 顶栏文字导航和图标动作直接复用 `.wb-btn .wb-btn-ghost`，不单独定义顶栏按钮尺寸
 - 顶栏布局按 macOS 工具栏思路组织：相关按钮放入 `.wb-topbar-group`，组间使用 `.wb-topbar-spacer` 或 `.wb-topbar-separator`，间距由 `--wb-topbar-*` 变量统一控制，不在单个元素上写特例 margin
 - 顶栏收起能力同时支持 DOM 收起按钮和编程 API，可按单个、指定或全部顶栏收起/展开，且没有收起按钮时也可以编程收起
+- 每个收起的顶栏都有独立恢复指示条；全部顶栏收起且开启合并时可合并为一个指示条，点击恢复全部
 - `.wb-btn-square` 将按钮锁定为宽高相等的方形并清空内边距；可用 `--wb-btn-width` / `--wb-btn-height` 手动固定尺寸，图片内容使用 `<img>`，支持 SVG、PNG、JPG、WebP、GIF、APNG 等任意图片及动态图片，在方形按钮内铺满并按 `object-fit: cover` 裁切
 - 圆形按钮不新增单独样式，结合 `.wb-btn-square` 与 `border-radius: var(--radius-pill)` 即可
 - 按钮或媒体表面遮罩使用 `.wb-overlay`，默认在 hover、focus-visible、`.is-active` 或 `aria-pressed="true"` 时显示，可叠加任意图标或动态图片，通过 `buttonOverlay()` 生成
