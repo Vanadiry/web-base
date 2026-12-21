@@ -9,6 +9,7 @@ import {
   prefersReducedMotion,
   motionDuration,
   motionEasing,
+  buttonOverlay,
   copyToClipboard,
   absoluteUrl,
   isAllowedUrl,
@@ -47,6 +48,29 @@ setTimeout(removeOverlay, motionDuration(200));
 ```ts
 el.animate(frames, { duration: 300, easing: motionEasing("smooth") });
 ```
+
+## 遮罩
+
+### `buttonOverlay(options?)`
+
+生成按钮或媒体表面的遮罩层 HTML，用于放置图标、文字或内描边。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `iconName` | `string` | — | 通过 `configure().icons` 解析图标 |
+| `iconFallback` | `string` | — | `iconName` 未配置时的回退路径 |
+| `html` | `string` | — | 自定义遮罩内容，优先级高于 `iconName` |
+| `always` | `boolean` | `false` | 是否始终显示遮罩 |
+| `border` | `boolean` | `false` | 是否显示内描边 |
+| `className` | `string` | — | 附加 class |
+
+```ts
+const html =
+  '<img src="./avatar.svg" alt="">' +
+  buttonOverlay({ iconName: "refresh", border: true });
+```
+
+遮罩样式可通过 `--wb-overlay-*` 变量控制，默认只在悬停、聚焦、`.is-active` 或 `aria-pressed="true"` 时显示。
 
 ## 剪贴板
 

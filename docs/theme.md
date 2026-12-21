@@ -63,6 +63,8 @@ disposeTheme(); // 移除系统主题监听
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
 - 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
 - 卡片内边距：`--wb-card-padding`（默认 `1rem`，参与嵌套圆角计算）
+- 遮罩：`--wb-overlay-bg`、`--wb-overlay-color`、`--wb-overlay-icon-size`、`--wb-overlay-border-width`、`--wb-overlay-border-color`
+- 状态轮廓：`--wb-state-ring`、`--wb-state-ring-width`、`--wb-state-ring-offset`
 - 动效：`--wb-motion-fast`（`120ms`）、`--wb-motion-base`（`200ms`）、`--wb-motion-slow`（`300ms`）、`--wb-ease-standard`、`--wb-ease-enter`、`--wb-ease-exit`、`--wb-ease-smooth`
 - 控件尺寸：`--wb-control-height-xs`、`--wb-control-height`、`--wb-control-height-lg`、`--wb-control-padding-x-xs`、`--wb-control-padding-x`、`--wb-control-padding-x-lg`、`--wb-icon-button-size`（默认跟随 `--wb-control-height`）
 - 响应式断点：`--breakpoint-md: 800px`

@@ -258,6 +258,26 @@ test("slider html / fill sync / bind", () => {
   assert.equal(styleProps.get("--wb-slider-fill"), "50%");
 });
 
+test("buttonOverlay helper", () => {
+  wb.configure({ icons: { refresh: "/refresh.svg" } });
+  const byName = wb.buttonOverlay({
+    iconName: "refresh",
+    always: true,
+    border: true,
+    className: "extra"
+  });
+  assert.match(
+    byName,
+    /class="wb-overlay wb-overlay-always wb-overlay-bordered extra"/
+  );
+  assert.match(byName, /src="\/refresh\.svg"/);
+  assert.match(byName, /aria-hidden="true"/);
+
+  const custom = wb.buttonOverlay({ html: "<svg></svg>" });
+  assert.match(custom, /<svg><\/svg>/);
+  assert.equal(wb.buttonOverlay().includes("wb-overlay-always"), false);
+});
+
 test("sectionTitle helper", () => {
   const html = wb.sectionTitle("A&B", {
     extra: '<span class="count">3</span>',

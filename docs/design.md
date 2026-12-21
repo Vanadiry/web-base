@@ -119,6 +119,8 @@
 - 顶栏文字导航和图标动作直接复用 `.wb-btn .wb-btn-ghost`，不单独定义顶栏按钮尺寸
 - `.wb-btn-square` 将按钮锁定为宽高相等的方形并清空内边距；可用 `--wb-btn-width` / `--wb-btn-height` 手动固定尺寸，图片内容使用 `<img>`，支持 SVG、PNG、JPG、WebP、GIF、APNG 等任意图片及动态图片，在方形按钮内铺满并按 `object-fit: cover` 裁切
 - 圆形按钮不新增单独样式，结合 `.wb-btn-square` 与 `border-radius: var(--radius-pill)` 即可
+- 按钮或媒体表面遮罩使用 `.wb-overlay`，默认在 hover、focus-visible、`.is-active` 或 `aria-pressed="true"` 时显示，可叠加任意图标或动态图片，通过 `buttonOverlay()` 生成
+- 遮罩与状态边框分离：遮罩负责覆盖层内容与内描边，固定 Tooltip 等状态通过 `--wb-state-ring*` 共享状态轮廓
 - 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
 - 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`

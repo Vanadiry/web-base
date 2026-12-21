@@ -78,6 +78,9 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-btn-danger-outline` | 危险淡底描边按钮，属于 Soft 重量，适合中止、取消任务 |
 | `.wb-icon-btn` | 图标按钮，默认尺寸跟随 `--wb-control-height`（`2rem`） |
 | `.wb-icon-btn-xs` / `.wb-icon-btn-lg` | 图标按钮尺寸变体，分别跟随小按钮 / 大按钮高度 |
+| `.wb-overlay` | 按钮或媒体表面的遮罩层，默认在悬停、聚焦、激活时显示 |
+| `.wb-overlay-always` / `.wb-overlay.is-visible` | 始终显示遮罩 |
+| `.wb-overlay-bordered` | 遮罩显示 1px 内描边 |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
 | `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |
@@ -124,6 +127,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-surface-raised
 --wb-input
 --wb-active / --wb-active-raised
+--wb-overlay-bg / --wb-overlay-color / --wb-overlay-icon-size / --wb-overlay-border-width / --wb-overlay-border-color
+--wb-state-ring / --wb-state-ring-width / --wb-state-ring-offset
 --wb-text
 --wb-sub
 --wb-sub-dim

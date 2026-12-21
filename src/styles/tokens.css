@@ -7,6 +7,9 @@
   --wb-input: #151515;
   --wb-active: #303030;
   --wb-active-raised: #272727;
+  --wb-state-ring: var(--wb-primary);
+  --wb-state-ring-width: 1px;
+  --wb-state-ring-offset: 2px;
   --wb-text: rgba(255, 255, 255, 0.88);
   --wb-sub: rgba(255, 255, 255, 0.52);
   --wb-sub-dim: rgba(255, 255, 255, 0.3);
@@ -20,6 +23,11 @@
   --wb-border-floating: var(--wb-bord-mid);
   --wb-border-control: var(--wb-bord-strong);
   --wb-control-bg: rgba(255, 255, 255, 0.08);
+  --wb-overlay-bg: rgba(0, 0, 0, 0.45);
+  --wb-overlay-color: #ffffff;
+  --wb-overlay-icon-size: 1rem;
+  --wb-overlay-border-width: 0px;
+  --wb-overlay-border-color: var(--wb-border-control);
   --wb-primary: #d4d4d4;
   --wb-primary-solid: #d4d4d4;
   --wb-primary-contrast: #1c1c1c;
