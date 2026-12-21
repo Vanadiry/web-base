@@ -128,7 +128,7 @@ body {
 
 .page-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 24px 32px;
 }
 .demo-section {
@@ -260,4 +260,55 @@ body {
   border: 1px solid var(--wb-bord-strong);
   border-radius: 4px;
   flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  #page-scroll {
+    padding: 16px 0;
+  }
+  .page {
+    padding: 0 12px;
+  }
+  .topbar-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .topbar-inner h1 {
+    font-size: 16px;
+  }
+  .topbar-actions {
+    gap: 2px;
+  }
+  .topbar-tabs {
+    margin-left: 4px;
+  }
+  .demo-row {
+    gap: 6px;
+  }
+  .adjuster-grid {
+    grid-template-columns: 1fr;
+  }
+  .swatch-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .demo-slider-wrap {
+    max-width: none;
+    width: 100%;
+  }
+  .demo-scroll-box,
+  .preview-scroll {
+    min-width: 0;
+  }
+  #card-demo > .wb-card {
+    flex: 1 1 100%;
+  }
+  .aio-nest-card {
+    padding: 4px !important;
+  }
+  .aio-nest-card .demo-slider-wrap {
+    min-width: 0 !important;
+  }
+  .aio-nest-card .wb-section-title-label {
+    font-size: 0.6875rem;
+  }
 }
