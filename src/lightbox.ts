@@ -149,8 +149,12 @@ export function showLightbox(src: string, options: LightboxOptions = {}): void {
 
   function updateImageBounds(): void {
     const viewport = stageViewport();
-    wrap.style.maxWidth = Math.floor(viewport.width) + "px";
-    wrap.style.maxHeight = Math.floor(viewport.height) + "px";
+    const maxWidth = Math.floor(viewport.width) + "px";
+    const maxHeight = Math.floor(viewport.height) + "px";
+    wrap.style.maxWidth = maxWidth;
+    wrap.style.maxHeight = maxHeight;
+    img.style.maxWidth = maxWidth;
+    img.style.maxHeight = maxHeight;
   }
 
   updateImageBounds();
