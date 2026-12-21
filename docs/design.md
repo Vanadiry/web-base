@@ -143,11 +143,12 @@
 
 ## 表单控件
 
-- 文本输入与多行文本使用 `.wb-input` / `.wb-textarea`
+- 文本输入、多行文本和下拉选单分别使用 `.wb-input` / `.wb-textarea` / `.wb-select`
 - 高度、内边距、圆角沿用 `--wb-control-height*`、`--wb-control-padding-x*` 和 `--radius-control*` 档位
 - 背景使用 `--wb-input`，描边使用 `--wb-border-control`，主文字使用 `--wb-text`，placeholder 使用 `--wb-sub-dim`
+- 下拉箭头由 `.wb-select` 通过 CSS mask 内置，颜色使用 `--wb-sub` / 可覆盖的 `--wb-select-arrow-color`，不依赖业务项目图标资源
 - 焦点轮廓沿用全局 `:focus-visible`；禁用状态降低透明度；`aria-invalid="true"` 使用危险色描边
-- 不在页面中另写输入框高度、焦点环或错误描边特例
+- 不在页面中另写输入框高度、焦点环、错误描边或下拉箭头特例
 
 - 控件由表面原语、结构和行为控制器组合而成，完整构成见 [控件构成](./composition.md)
 - Card 只负责表面；Modal 与浮层 Card 复用 Card 表面，但分别保留自己的布局、定位、关闭和焦点行为

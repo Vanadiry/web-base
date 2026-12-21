@@ -1422,7 +1422,8 @@ html.light .wb-tooltip-close img {
 
 /* 表单输入控件 */
 .wb-input,
-.wb-textarea {
+.wb-textarea,
+.wb-select > select {
   box-sizing: border-box;
   min-width: 0;
   height: var(--wb-input-height, var(--wb-control-height, 2rem));
@@ -1448,24 +1449,76 @@ html.light .wb-tooltip-close img {
   resize: vertical;
 }
 
+.wb-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  --wb-select-arrow-inset: var(--wb-control-padding-x, 0.625rem);
+}
+
+.wb-select > select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding-right: calc(var(--wb-select-arrow-inset) + 1.125rem);
+  cursor: pointer;
+}
+
+.wb-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--wb-select-arrow-inset);
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  background-color: var(--wb-select-arrow-color, var(--wb-sub));
+  -webkit-mask: var(
+      --wb-select-arrow,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    )
+    center / contain no-repeat;
+  mask: var(
+      --wb-select-arrow,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    )
+    center / contain no-repeat;
+  pointer-events: none;
+  transition:
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-select:has(> select:hover:not(:disabled))::after {
+  background-color: var(--wb-text);
+}
+
 .wb-input::placeholder,
 .wb-textarea::placeholder {
   color: var(--wb-sub-dim);
 }
 
 .wb-input:hover:not(:disabled),
-.wb-textarea:hover:not(:disabled) {
+.wb-textarea:hover:not(:disabled),
+.wb-select > select:hover:not(:disabled) {
   border-color: var(--wb-bord-xstrong);
 }
 
 .wb-input:disabled,
-.wb-textarea:disabled {
+.wb-textarea:disabled,
+.wb-select > select:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
+.wb-select:has(> select:disabled)::after {
+  opacity: 0.5;
+}
+
 .wb-input[aria-invalid="true"],
-.wb-textarea[aria-invalid="true"] {
+.wb-textarea[aria-invalid="true"],
+.wb-select > select[aria-invalid="true"] {
   border-color: var(--wb-danger);
 }
 
@@ -1479,6 +1532,28 @@ html.light .wb-tooltip-close img {
 .wb-input-lg {
   --wb-input-height: var(--wb-control-height-lg, 2.5rem);
   padding: 0 var(--wb-control-padding-x-lg, 1.25rem);
+  border-radius: var(--radius-control-lg, var(--radius-control));
+  font-size: 0.875rem;
+}
+
+.wb-select-xs {
+  --wb-select-arrow-inset: var(--wb-control-padding-x-xs, 0.5rem);
+}
+
+.wb-select-xs > select {
+  height: var(--wb-control-height-xs, 1.5rem);
+  padding-left: var(--wb-control-padding-x-xs, 0.5rem);
+  border-radius: var(--radius-control-xs, var(--radius-control));
+  font-size: 0.75rem;
+}
+
+.wb-select-lg {
+  --wb-select-arrow-inset: var(--wb-control-padding-x, 0.625rem);
+}
+
+.wb-select-lg > select {
+  height: var(--wb-control-height-lg, 2.5rem);
+  padding-left: var(--wb-control-padding-x-lg, 1.25rem);
   border-radius: var(--radius-control-lg, var(--radius-control));
   font-size: 0.875rem;
 }

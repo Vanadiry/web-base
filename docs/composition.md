@@ -146,8 +146,8 @@ Tooltip 是“紧凑信息表面 + 悬浮/固定控制器”，不复用 Card �
 
 ### 表单输入
 
-- **结构**：`<input class="wb-input">` 或 `<textarea class="wb-textarea">`，尺寸修饰使用 `.wb-input-xs` / `.wb-input-lg`
-- **样式**：高度、内边距、圆角、描边和背景沿用控件尺寸与表面变量
+- **结构**：`<input class="wb-input">`、`<textarea class="wb-textarea">` 或 `.wb-select > select`；输入框尺寸修饰使用 `.wb-input-xs` / `.wb-input-lg`，下拉选单使用 `.wb-select-xs` / `.wb-select-lg`
+- **样式**：高度、内边距、圆角、描边和背景沿用控件尺寸与表面变量；`.wb-select` 自动绘制下拉箭头并预留空间
 - **状态**：hover 增强描边、disabled 降低透明度、`aria-invalid="true"` 使用危险色描边；焦点轮廓沿用全局 `:focus-visible`
 
 ### Switch 与 Slider

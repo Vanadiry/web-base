@@ -200,7 +200,7 @@
                                 aria-hidden="true"
                             ></span>
                             <h3 class="wb-section-title-label">
-                                输入框与文本域
+                                输入框、文本域与下拉选单
                             </h3>
                         </div>
                         <div class="demo-row" style="align-items: stretch">
@@ -247,9 +247,46 @@
                                 rows="3"
                                 placeholder="多行文本输入"
                             ></textarea>
+                            <span
+                                class="wb-select"
+                                style="max-width: 200px; width: 100%"
+                            >
+                                <select aria-label="默认下拉选单">
+                                    <option>默认下拉选单</option>
+                                    <option>选项 A</option>
+                                    <option>选项 B</option>
+                                </select>
+                            </span>
+                            <span
+                                class="wb-select wb-select-xs"
+                                style="max-width: 160px; width: 100%"
+                            >
+                                <select aria-label="小号下拉选单">
+                                    <option>小号</option>
+                                    <option>选项 A</option>
+                                </select>
+                            </span>
+                            <span
+                                class="wb-select wb-select-lg"
+                                style="max-width: 200px; width: 100%"
+                            >
+                                <select aria-label="大号下拉选单">
+                                    <option>大号下拉选单</option>
+                                    <option>选项 A</option>
+                                </select>
+                            </span>
+                            <span
+                                class="wb-select"
+                                style="max-width: 160px; width: 100%"
+                            >
+                                <select aria-label="禁用下拉选单" disabled>
+                                    <option>禁用状态</option>
+                                </select>
+                            </span>
                         </div>
                         <div class="demo-hint">
-                            输入框与文本域共用控件高度、圆角、描边和表面变量；焦点轮廓沿用全局
+                            输入框、文本域和下拉选单共用控件高度、圆角、描边和表面变量；.wb-select
+                            内置下拉箭头并自动预留空间；焦点轮廓沿用全局
                             :focus-visible，错误状态通过 aria-invalid 设置。
                         </div>
                     </section>
