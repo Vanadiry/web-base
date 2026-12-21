@@ -146,6 +146,45 @@
   color: var(--wb-text);
 }
 
+.wb-btn-underline {
+  background: transparent;
+  color: var(--wb-sub);
+}
+
+.wb-btn-underline::after {
+  content: "";
+  position: absolute;
+  left: var(--wb-btn-underline-inset, 0px);
+  right: var(--wb-btn-underline-inset, 0px);
+  bottom: 0;
+  height: var(--wb-btn-underline-width, 2px);
+  border-radius: var(--radius-pill);
+  background: var(--wb-btn-underline-color, var(--wb-primary));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-btn-underline:hover:not(:disabled) {
+  background: transparent;
+  color: var(--wb-text);
+}
+
+.wb-btn-underline.is-active,
+.wb-btn-underline[aria-pressed="true"],
+.wb-btn-underline[aria-selected="true"],
+.wb-btn-underline[aria-current="page"] {
+  background: transparent;
+  color: var(--wb-text);
+}
+
+.wb-btn-underline.is-active::after,
+.wb-btn-underline[aria-pressed="true"]::after,
+.wb-btn-underline[aria-selected="true"]::after,
+.wb-btn-underline[aria-current="page"]::after {
+  opacity: 1;
+}
+
 .wb-btn:disabled {
   opacity: 0.5;
   cursor: default;
@@ -1595,6 +1634,7 @@ html.light .wb-tooltip-close img {
   .progress-card,
   .progress-fill,
   .wb-btn,
+  .wb-btn-underline::after,
   .wb-icon-btn,
   .wb-overlay,
   .wb-hover-lift,

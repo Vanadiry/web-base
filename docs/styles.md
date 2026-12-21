@@ -74,6 +74,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | --- | --- |
 | `.wb-btn` | 通用中性按钮，轻微填充、无默认描边、统一字重 `500`，默认高度 `--wb-control-height`（`2rem`） |
 | `.wb-btn-outline` | 轻填充加边界的中性按钮，用于复杂背景或需要明确边界的场景 |
+| `.wb-btn-underline` | 无底色、无边框的下划线按钮，选中或激活时显示底部主题色横线 |
 | `.wb-btn-xs` | 小按钮，高度 `--wb-control-height-xs`（`1.5rem`），用于多选、重新抽取等紧凑操作 |
 | `.wb-btn-lg` | 大按钮，高度 `--wb-control-height-lg`（`2.5rem`），用于结束任务、进度面板中止等主操作 |
 | `.wb-btn-square` | 锁定为宽高相等的方形按钮，清空内边距；可配合 `--wb-btn-width`、`--wb-btn-height` 固定尺寸，图片内容使用 `<img>` 支持任意静态或动态图片，铺满并按 `object-fit: cover` 裁切 |
@@ -145,6 +146,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-active / --wb-active-raised
 --wb-overlay-bg / --wb-overlay-color / --wb-overlay-icon-size / --wb-overlay-border-width / --wb-overlay-border-color
 --wb-hover-lift-distance / --wb-hover-border-color / --wb-hover-border-width
+--wb-btn-underline-color / --wb-btn-underline-width / --wb-btn-underline-inset
 --wb-state-ring / --wb-state-ring-width / --wb-state-ring-offset
 --wb-text
 --wb-sub

@@ -105,7 +105,7 @@
 
 变体按视觉重量分层：
 
-- Ghost：`.wb-btn-ghost` 透明无边框；`.wb-icon-btn` 透明图标按钮，按下态用强调色，可用 `aria-pressed`
+- Ghost：`.wb-btn-ghost` 透明无边框；`.wb-btn-underline` 无底色文字按钮，选中时底部显示主题色横线；`.wb-icon-btn` 透明图标按钮，按下态用强调色，可用 `aria-pressed`
 - Soft：`.wb-btn` 中性轻微填充；`.wb-btn-outline` 轻填充加边界，用于复杂背景或需要明确边界的场景；`.wb-btn-danger-outline` 危险淡底加同色系描边
 - Solid：`.wb-btn-primary` 实心主要色；`.wb-btn-danger` 实心危险色
 
