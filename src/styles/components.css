@@ -1344,15 +1344,22 @@ html.light .wb-tooltip-close img {
   text-decoration: underline;
 }
 
-.wb-tooltip:has(> .wb-card) {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+.wb-floating-card {
+  max-width: calc(
+    100vw - 32px - var(--safe-left, 0px) - var(--safe-right, 0px)
+  );
+  max-height: calc(
+    100vh - 32px - var(--safe-top, 0px) - var(--safe-bottom, 0px)
+  );
+  max-height: calc(
+    100dvh - 32px - var(--safe-top, 0px) - var(--safe-bottom, 0px)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.wb-tooltip:has(> .wb-card) > .wb-card {
-  box-shadow: var(--shadow-overlay);
+.wb-floating-card > .wb-card-content > :first-child {
+  padding-right: 1.5rem;
 }
 
 /* 通用小标题：主题色竖条 + 标题文字 */

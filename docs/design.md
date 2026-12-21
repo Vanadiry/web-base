@@ -147,16 +147,17 @@
 - 支持合并计数、进度条、倒计时、`done()` 状态切换、不可见时暂停倒计时
 - 超出视口时内部滚动并隐藏滚动条；默认 `overflow: visible`，仅 `.is-scrollable` 时启用滚动
 
-### Card 与浮层
+### Card 与 Tooltip
 
-- Card 负责内容和表面，Tooltip/Popover 只负责锚点定位、显示隐藏和交互策略
-- 页面内评分卡等复杂内容使用 Card + `cardSection` + `cardDivider`；不进入浮层控制器
-- `bindFloatingCard` 支持 `hover`、`hover-pin`、`click`、`manual` 四种触发模式
-- `hover` 只读不可交互；`hover-pin` 先悬浮预览再点击固定；`click` 直接打开可交互浮层
-- 顶栏下拉、溢出菜单、详情小窗可复用 `click` 模式；评分卡作为普通 Card 使用
+- Tooltip 是小型信息展示层，保持紧凑样式，支持悬浮只读与固定模式，不承载复杂卡片表面
+- Card 是内容卡片，可以作为页面内静态元素，也可以作为点击打开的浮层
+- Card 禁止悬浮触发；浮层 Card 只能点击打开，打开后可交互，点击触发器、外部、Esc 或关闭按钮关闭
+- 页面内评分卡等复杂内容使用 Card + `cardSection` + `cardDivider`
+- 顶栏按钮点击展示的内容使用浮层 Card；顶栏溢出内容后续使用可固定 Tooltip
 
 ### Tooltip
 
+- 保持小型信息展示定位，与 Card 的内容卡片样式区分
 - 支持标题、小标题、正文、全宽分隔线、链接行组合
 - 分隔线横跨 Tooltip 左右边缘；链接只做普通展示，不提供悬浮、点击、下划线效果
 - 自动处理视口边界翻转和长内容换行

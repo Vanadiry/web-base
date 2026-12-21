@@ -186,25 +186,15 @@
           <section class="demo-section wide" id="floating-cards">
             <div class="wb-section-title" style="margin-bottom: 10px">
               <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">浮层卡片触发模式</h3>
+              <h3 class="wb-section-title-label">点击浮层卡片</h3>
             </div>
             <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-floating-hover">
-                悬浮只读
-              </button>
-              <button class="wb-btn" type="button" id="btn-floating-hover-pin">
-                悬浮 + 点击固定
-              </button>
               <button class="wb-btn" type="button" id="btn-floating-click">
-                点击浮层
-              </button>
-              <button class="wb-btn" type="button" id="btn-floating-manual">
-                手动切换
+                点击打开 Card
               </button>
             </div>
             <div class="demo-hint">
-              同一份 Card 内容通过 bindFloatingCard
-              附加不同触发方式：hover、hover-pin、click、manual。
+              Card 只作为静态元素或点击打开的浮层；悬浮信息展示使用 Tooltip。
             </div>
           </section>
 
@@ -541,34 +531,14 @@
       wb.bindDisclosures(disclosureDemo);
 
       const floatingCardContent = () =>
-        wb.card({
-          content:
-            wb.cardSection("浮层 Card") +
-            wb.cardSection("同一份内容，通过不同触发模式打开。") +
-            wb.cardDivider() +
-            wb.cardSection("内容与触发方式分离。")
-        });
-      [
-        ["btn-floating-hover", "hover"],
-        ["btn-floating-hover-pin", "hover-pin"],
-        ["btn-floating-click", "click"]
-      ].forEach(function (item) {
-        const trigger = document.getElementById(item[0]);
-        if (trigger) {
-          wb.bindFloatingCard(trigger, {
-            mode: item[1],
-            content: floatingCardContent
-          });
-        }
-      });
-      const manualTrigger = document.getElementById("btn-floating-manual");
-      if (manualTrigger) {
-        const manualHandle = wb.bindFloatingCard(manualTrigger, {
-          mode: "manual",
+        wb.cardSection("浮层 Card") +
+        wb.cardSection("点击触发器打开或关闭，点击外部或按 Esc 也可关闭。") +
+        wb.cardDivider() +
+        wb.cardSection("内容直接放入 Card 表面。");
+      const floatingTrigger = document.getElementById("btn-floating-click");
+      if (floatingTrigger) {
+        wb.bindFloatingCard(floatingTrigger, {
           content: floatingCardContent
-        });
-        manualTrigger.addEventListener("click", function () {
-          manualHandle.toggle();
         });
       }
 

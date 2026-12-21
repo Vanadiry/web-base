@@ -32,7 +32,7 @@
 | 折叠项 | `src/disclosure.ts` | 可折叠行 HTML、展开收起与交互绑定 |
 | 页脚 | `src/footer.ts` | 标题、说明文本、元信息行和文字操作 |
 | 卡片 | `src/card.ts` | 通用卡片、行式卡片、文本卡片、文本高亮与 `textBox` 兼容辅助 |
-| 浮层 | `src/floating.ts` | 悬浮与固定浮层实例、定位动画、关闭策略和 `bindFloatingCard` |
+| 浮层 | `src/floating.ts` | Tooltip 悬浮与固定实例、点击打开的浮层 Card、定位动画和关闭策略 |
 | 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |
 | Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
 | 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |

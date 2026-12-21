@@ -4,8 +4,11 @@ import { iconSrc } from "./icons";
 import { markLayer } from "./layers";
 import { escapeAttr, motionEasing, prefersReducedMotion } from "./utils";
 
+type FloatingKind = "tooltip" | "card";
+
 interface FloatingInstance {
   el: HTMLDivElement;
+  kind: FloatingKind;
   interactive: boolean;
   visible: boolean;
   anchor: Element | null;
@@ -45,19 +48,23 @@ function closeButtonHtml(): string {
 }
 
 function createInstance(
+  kind: FloatingKind,
   interactive: boolean,
   parent: FloatingInstance | null = null
 ): FloatingInstance {
   const el = document.createElement("div");
   el.className =
-    "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay" +
-    (interactive ? " wb-tooltip-pinned" : " pointer-events-none");
-  el.setAttribute("role", "tooltip");
+    kind === "card"
+      ? "wb-card wb-floating-card fixed shadow-overlay"
+      : "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay" +
+        (interactive ? " wb-tooltip-pinned" : " pointer-events-none");
+  el.setAttribute("role", kind === "card" ? "dialog" : "tooltip");
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";
   const inst: FloatingInstance = {
     el: el,
+    kind: kind,
     interactive: interactive,
     visible: false,
     anchor: null,
@@ -83,7 +90,7 @@ function createInstance(
 
 function getHoverInstance(): FloatingInstance {
   if (!hoverInstance || !document.body.contains(hoverInstance.el)) {
-    hoverInstance = createInstance(false);
+    hoverInstance = createInstance("tooltip", false);
   }
   return hoverInstance;
 }
@@ -231,17 +238,22 @@ function showHoverInstance(target: Element, content: string): void {
 function createPinnedInstance(
   target: Element,
   content: string,
-  animate: boolean
+  animate: boolean,
+  kind: FloatingKind
 ): FloatingInstance {
   if (hoverInstance) animateOut(hoverInstance, true);
   const parent =
     pinnedInstances.find(function (inst) {
       return inst.visible && inst.el.contains(target);
     }) || null;
-  const inst = createInstance(true, parent);
+  const inst = createInstance(kind, true, parent);
   pinnedInstances.push(inst);
   const el = inst.el;
-  el.innerHTML = content + closeButtonHtml();
+  const body =
+    kind === "card"
+      ? '<div class="wb-card-content">' + content + "</div>"
+      : content;
+  el.innerHTML = body + closeButtonHtml();
   el.style.pointerEvents = "";
   el.style.opacity = "0";
   markLayer(el, "tooltip", getConfig().zIndex.tooltip);
@@ -402,19 +414,27 @@ function hasPinnedAnchor(target: Element): boolean {
   });
 }
 
-function openPinned(target: Element, content: string): void {
+function openPinned(
+  target: Element,
+  content: string,
+  kind: FloatingKind = "tooltip"
+): void {
   if (!content || isPinnedVisibleFor(target)) return;
-  createPinnedInstance(target, content, !isHoverVisibleFor(target));
+  createPinnedInstance(target, content, !isHoverVisibleFor(target), kind);
 }
 
-function togglePinned(target: Element, content: string): void {
+function togglePinned(
+  target: Element,
+  content: string,
+  kind: FloatingKind = "tooltip"
+): void {
   if (!content) return;
   if (isPinnedVisibleFor(target)) {
     if (hoverInstance) animateOut(hoverInstance, true);
     closePinnedFor(target);
     return;
   }
-  createPinnedInstance(target, content, !isHoverVisibleFor(target));
+  createPinnedInstance(target, content, !isHoverVisibleFor(target), kind);
 }
 
 export function showHoverFloating(target: Element, content: string): void {
@@ -441,14 +461,10 @@ export function isFloatingPinned(): boolean {
   });
 }
 
-export type FloatingCardMode = "hover" | "hover-pin" | "click" | "manual";
-
 export interface FloatingCardOptions {
-  /** 卡片内容 HTML 或返回 HTML 的函数 */
+  /** 卡片内容 HTML 或返回 HTML 的函数，内容直接放入 Card 表面 */
   content: string | (() => string);
-  /** hover 悬浮只读，hover-pin 悬浮预览加点击固定，click 点击固定，manual 手动控制 */
-  mode?: FloatingCardMode;
-  /** click 和 hover-pin 模式下点击时阻止默认行为，默认 true */
+  /** 点击时阻止默认行为，默认 true */
   preventDefault?: boolean;
 }
 
@@ -463,12 +479,11 @@ export interface FloatingCardHandle {
   destroy: () => void;
 }
 
-// 将任意元素的浮层行为绑定为 Card，底层统一使用悬浮与固定实例
+// 将任意元素绑定为点击打开的浮层 Card；悬浮展示仍然使用 Tooltip
 export function bindFloatingCard(
   trigger: HTMLElement,
   options: FloatingCardOptions
 ): FloatingCardHandle {
-  const mode = options.mode || "hover";
   const preventDefault = options.preventDefault !== false;
   let content = options.content;
 
@@ -478,59 +493,22 @@ export function bindFloatingCard(
   }
 
   function open(): void {
-    const html = text();
-    if (!html) return;
-    if (mode === "hover") showHoverFloating(trigger, html);
-    else openPinned(trigger, html);
+    openPinned(trigger, text(), "card");
   }
 
   function close(): void {
-    hideHoverFor(trigger);
     closePinnedFor(trigger);
   }
 
   function toggle(): void {
-    const html = text();
-    if (!html) return;
-    if (mode === "hover") {
-      if (isHoverVisibleFor(trigger)) hideHoverFor(trigger);
-      else showHoverFloating(trigger, html);
-    } else {
-      togglePinned(trigger, html);
-    }
+    togglePinned(trigger, text(), "card");
   }
 
-  const onEnter = (): void => {
-    if (mode === "hover" || mode === "hover-pin") {
-      showHoverFloating(trigger, text());
-    }
-  };
-  const onLeave = (): void => {
-    if (mode === "hover" || mode === "hover-pin") hideHoverFor(trigger);
-  };
-  const onFocus = (): void => {
-    if (mode === "hover" || mode === "hover-pin") {
-      showHoverFloating(trigger, text());
-    }
-  };
-  const onBlur = (): void => {
-    if (mode === "hover" || mode === "hover-pin") hideHoverFor(trigger);
-  };
   const onClick = (event: MouseEvent): void => {
-    if (mode !== "click" && mode !== "hover-pin") return;
     if (preventDefault) event.preventDefault();
-    togglePinned(trigger, text());
+    togglePinned(trigger, text(), "card");
   };
-
-  if (mode === "hover" || mode === "hover-pin") {
-    trigger.addEventListener("mouseenter", onEnter);
-    trigger.addEventListener("mouseleave", onLeave);
-    trigger.addEventListener("focus", onFocus);
-    trigger.addEventListener("blur", onBlur);
-  }
-  if (mode === "click" || mode === "hover-pin") {
-    trigger.addEventListener("click", onClick);
-  }
+  trigger.addEventListener("click", onClick);
 
   return {
     trigger: trigger,
@@ -538,7 +516,7 @@ export function bindFloatingCard(
     close: close,
     toggle: toggle,
     isOpen: function () {
-      return isHoverVisibleFor(trigger) || isPinnedVisibleFor(trigger);
+      return isPinnedVisibleFor(trigger);
     },
     isPinned: function () {
       return isPinnedVisibleFor(trigger);
@@ -547,10 +525,6 @@ export function bindFloatingCard(
       content = next;
     },
     destroy: function () {
-      trigger.removeEventListener("mouseenter", onEnter);
-      trigger.removeEventListener("mouseleave", onLeave);
-      trigger.removeEventListener("focus", onFocus);
-      trigger.removeEventListener("blur", onBlur);
       trigger.removeEventListener("click", onClick);
       close();
     }

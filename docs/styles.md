@@ -93,6 +93,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
 | `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |
 | `.wb-tooltip-link-row` / `.wb-tooltip-link` | Tooltip 内普通展示的链接行，无悬浮交互 |
+| `.wb-card-clamp` | 基于 CSS 变量 `--wb-card-lines` 的多行截断 |
+| `.wb-floating-card` | 点击打开的浮层 Card 表面，限制视口尺寸并支持内部滚动 |
 | `.wb-link-highlight` / `.wb-link-highlight-success` | 链接/命令高亮文本片段，颜色可用 `--wb-link-highlight-color` / `--wb-link-highlight-command-color` 覆盖 |
 | `.wb-section-title` / `.wb-section-bar` / `.wb-section-title-label` | 带主题色竖条的小标题，支持 `--wb-section-*` 变量 |
 | `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |

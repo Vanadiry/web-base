@@ -392,28 +392,33 @@ el.addEventListener("mouseleave", hideTooltip);
 
 ### 浮层卡片绑定
 
-`bindFloatingCard(trigger, options)` 把任意元素绑定为浮层 Card，统一处理触发、关闭和层级：
+`bindFloatingCard(trigger, options)` 把任意元素绑定为点击打开的浮层 Card，统一处理触发、关闭和层级：
 
 ```ts
-import { bindFloatingCard, card, closeTooltip } from "@vanadiry/web-base";
+import {
+  bindFloatingCard,
+  cardSection,
+  cardDivider
+} from "@vanadiry/web-base";
 
 const handle = bindFloatingCard(button, {
-  mode: "click",
   content: () =>
-    card({
-      content: cardSection("标题") + cardDivider() + cardSection("内容")
-    })
+    cardSection("标题") + cardDivider() + cardSection("内容")
 });
 ```
 
-`mode` 支持：
+Card 只支持两种形态：
 
-- `hover`：悬浮只读预览，移出关闭，`pointer-events: none`
-- `hover-pin`：悬浮预览，点击固定/取消固定，固定后可交互
-- `click`：点击打开/关闭，打开后即可交互
-- `manual`：不自动绑定事件，通过返回值的 `open` / `close` / `toggle` 控制
+- 静态元素：直接使用 `card()` 或 `.wb-card`
+- 浮层 Card：使用 `bindFloatingCard()` 绑定点击触发器，点击打开/关闭
 
-返回句柄包含 `trigger`、`open()`、`close()`、`toggle()`、`isOpen()`、`isPinned()`、`setContent()`、`destroy()`。`bindFloatingCard` 是显式模式绑定，不受 `tooltip.pinnable` 影响；旧的 `pinTooltip` 仍受该配置控制。
+`bindFloatingCard` 只绑定点击触发，内容会放入 `.wb-card` 表面内部；悬浮信息展示使用 Tooltip API：
+
+- Tooltip：`showTooltip` / `hideTooltip`，只读悬浮小窗
+- 固定 Tooltip：`pinTooltip`，受 `tooltip.pinnable` 控制
+- 浮层 Card：`bindFloatingCard`，点击打开的可交互卡片
+
+返回句柄包含 `trigger`、`open()`、`close()`、`toggle()`、`isOpen()`、`isPinned()`、`setContent()`、`destroy()`；点击外部、Esc 和关闭按钮沿用统一浮层关闭策略。
 
 ### 组合内容块
 
