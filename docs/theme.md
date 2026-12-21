@@ -61,7 +61,7 @@ disposeTheme(); // 移除系统主题监听
 - 状态色：`--wb-success`、`--wb-success-bg`、`--wb-warning`、`--wb-warning-bg`、`--wb-danger`、`--wb-danger-bg`（`--wb-danger` 会随主题色调整：默认红色、粉色偏玫红、葱绿偏珊瑚红；`--wb-toast-error` 复用 `--wb-danger`）
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
-- 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
+- 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
 - 卡片内边距：`--wb-card-padding`（默认 `1rem`，参与嵌套圆角计算）
 - 控件尺寸：`--wb-control-height-xs`、`--wb-control-height`、`--wb-control-height-lg`、`--wb-control-padding-x-xs`、`--wb-control-padding-x`、`--wb-control-padding-x-lg`、`--wb-icon-button-size`
 - 响应式断点：`--breakpoint-md: 800px`

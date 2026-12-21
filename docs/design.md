@@ -59,16 +59,18 @@
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
 | `--radius-chip` | `0.375rem`（6px） | 徽章、小标题条、小标签 |
-| `--radius-control` | `0.5rem`（8px） | 独立控件、按钮、输入框、列表行 |
+| `--radius-control-xs` | `0.375rem`（6px） | 小按钮 `.wb-btn-xs` |
+| `--radius-control` | `0.5rem`（8px） | 默认按钮、独立控件、输入框、列表行 |
+| `--radius-control-lg` | `0.625rem`（10px） | 大按钮 `.wb-btn-lg` |
 | `--radius-card` | `0.75rem`（12px） | 普通卡片、面板 |
 | `--radius-modal` | `0.875rem`（14px） | 弹窗 |
 | `--radius-nested-min` | `0.375rem`（6px） | 嵌套圆角下限 |
 | `--radius-pill` | `9999px` | Switch、进度条、胶囊元素 |
 | `--wb-card-padding` | `1rem`（16px） | 卡片内边距，参与嵌套计算 |
 
-- `.wb-concentric` 计算 `--radius-nested = max(--radius-nested-min, 外层圆角 - --wb-card-padding)`，并把内部 `--radius-control` 映射为 `--radius-nested`
+- `.wb-concentric` 计算 `--radius-nested = max(--radius-nested-min, 外层圆角 - --wb-card-padding)`，并把内部三档控件圆角 `--radius-control-xs`、`--radius-control`、`--radius-control-lg` 都映射为 `--radius-nested`
 - 弹窗 `.wb-modal` 自动以 `--radius-modal` 作为外层圆角
-- 弹窗内按钮、关闭按钮、链接行、许可行、正文框继承同心圆角；页面独立控件仍用 `--radius-control`
+- 弹窗内按钮、关闭按钮、链接行、许可行、正文框继承同心圆角；页面独立按钮按尺寸使用三档控件圆角
 - 计算结果小于 `--radius-nested-min` 时必须回退到最小值，不能压成直角
 - 仅使用 CSS `border-radius` 圆弧，不依赖 squircle
 
@@ -103,7 +105,8 @@
 变体：`.wb-btn` 中性轻微填充；`.wb-btn-outline` 显式中性描边；`.wb-btn-primary` 实心主要色；`.wb-btn-danger` 实心危险色；`.wb-btn-danger-outline` 危险描边；`.wb-btn-ghost` 透明无边框；`.wb-icon-btn` 透明图标按钮（按下态用强调色，可用 `aria-pressed`）。
 
 - 高度只从以上档位选择，不按页面另写高度
-- 弹窗 `.wb-concentric` 内按钮继承同心圆角；页面独立按钮使用 `--radius-control`
+- 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
+- 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
 
 ## 组件规则
 
