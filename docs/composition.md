@@ -43,7 +43,7 @@ Tooltip（小型信息）
 | Disclosure | `.wb-disclosure-*` | 展开收起、标题链接/动作、`inert` | `disclosureItem()`、`bindDisclosures()` |
 | Footer | `.wb-footer*` | 元信息行、链接、回调操作 | `footer()` |
 | Topbar | `.wb-topbar*` 壳层与布局原语 | 窄屏菜单、收起/恢复、多实例 | `initTopbarBehavior()`、顶栏控制 API |
-| Lightbox | 全屏遮罩 + 图片舞台 | 缩放、拖拽、关闭、焦点归还 | `showLightbox()` |
+| Lightbox | 全屏遮罩 + 图片舞台 + 可选信息面板 | 缩放、拖拽、响应式侧栏/底部信息、关闭、焦点归还 | `showLightbox()` |
 | Loading | `#load-bar` | 并发加载计数 | `beginLoading()`、`withLoading()` |
 
 ## 基础原语
@@ -122,8 +122,10 @@ Tooltip 是“紧凑信息表面 + 悬浮/固定控制器”，不复用 Card �
 
 ### Lightbox
 
-- **结构**：全屏遮罩 + 图片舞台 + 关闭/缩放控制器。
-- **行为**：`showLightbox()` 负责打开/退出动画、滚轮/双指缩放、双击复位、拖拽平移、关闭与焦点归还，并通过动态层级参与浮层堆叠。
+- **结构**：全屏遮罩 + 图片舞台 + 可选 `.wb-lightbox-info` 信息面板 + `.modal-close` 样式关闭按钮。
+- **布局**：宽屏时信息面板从右侧滑入为独立滚动的 `.wb-lightbox-info-scroll`，标题在关闭按钮下方；窄屏时从下方滑入位于图片下方，标题与关闭按钮同行并位于其左侧，正文位于下方行；信息内容超出基准高度后滚动整个灯箱布局，图片随之向上移动。
+- **行为**：`showLightbox()` 负责打开/退出动画、滚轮/双指缩放、双击复位、拖拽平移、Esc/遮罩关闭、焦点限制与归还，并通过动态层级参与浮层堆叠。
+- **中心点**：图片舞台、图片居中、缩放和拖拽边界均按除去侧栏/底部区域后的图片舞台尺寸计算。
 
 ## 内容与布局组件
 

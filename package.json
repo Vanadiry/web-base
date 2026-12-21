@@ -1,6 +1,6 @@
 {
   "name": "@vanadiry/web-base",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "description": "Shared frontend foundation extracted from vSoft.",
   "type": "module",

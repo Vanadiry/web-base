@@ -1,188 +1,256 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo - 弹窗与浮层</title>
-    <link rel="stylesheet" href="../dist/style.css" />
-    <link rel="stylesheet" href="./demo.css" />
-  </head>
-  <body class="app-shell" data-page="overlays">
-    <header id="topbar"></header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>web-base demo - 弹窗与浮层</title>
+        <link rel="stylesheet" href="../dist/style.css" />
+        <link rel="stylesheet" href="./demo.css" />
+    </head>
+    <body class="app-shell" data-page="overlays">
+        <header id="topbar"></header>
 
-    <main id="page-scroll">
-      <div class="page">
-        <h2 class="page-title">弹窗与浮层</h2>
-        <p class="page-desc">
-          标准弹窗、确认弹窗、外部链接弹窗、第三方许可弹窗、Lightbox、独占和半独占进度面板。
-        </p>
+        <main id="page-scroll">
+            <div class="page">
+                <h2 class="page-title">弹窗与浮层</h2>
+                <p class="page-desc">
+                    标准弹窗、确认弹窗、外部链接弹窗、第三方许可弹窗、Lightbox、独占和半独占进度面板。
+                </p>
 
-        <div class="page-grid">
-          <section class="demo-section wide" id="modals">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">弹窗与预览</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn" type="button" id="btn-modal">
-                普通弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-modal-wide">
-                宽弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-modal-divided">
-                带分隔线弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-confirm">
-                确认弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-external">
-                外部链接弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-licenses">
-                第三方许可弹窗
-              </button>
-              <button class="wb-btn" type="button" id="btn-lightbox">
-                图片预览
-              </button>
-            </div>
-            <div class="demo-hint">
-              普通弹窗默认使用 md 尺寸；确认弹窗使用 sm 尺寸；宽弹窗使用 lg
-              尺寸；许可弹窗使用 lg 与 fill；分隔线默认关闭，通过
-              headerDivider、footerDivider 开启，或使用 modalDivider() 插入。
-            </div>
-          </section>
+                <div class="page-grid">
+                    <section class="demo-section wide" id="modals">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">弹窗与预览</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button class="wb-btn" type="button" id="btn-modal">
+                                普通弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-modal-wide"
+                            >
+                                宽弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-modal-divided"
+                            >
+                                带分隔线弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-confirm"
+                            >
+                                确认弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-external"
+                            >
+                                外部链接弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-licenses"
+                            >
+                                第三方许可弹窗
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-lightbox"
+                            >
+                                图片预览
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-lightbox-info"
+                            >
+                                图片预览（带信息）
+                            </button>
+                        </div>
+                        <div class="demo-hint">
+                            普通弹窗默认使用 md 尺寸；确认弹窗使用 sm
+                            尺寸；宽弹窗使用 lg 尺寸；许可弹窗使用 lg 与
+                            fill；分隔线默认关闭，通过
+                            headerDivider、footerDivider 开启，或使用
+                            modalDivider() 插入。 图片预览支持传入 info
+                            内容：宽屏显示在右侧独立滚动侧栏，窄屏显示在底部并随整页滚动。
+                        </div>
+                    </section>
 
-          <section class="demo-section wide" id="progress">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">进度面板</h3>
+                    <section class="demo-section wide" id="progress">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">进度面板</h3>
+                        </div>
+                        <div class="demo-row">
+                            <button
+                                class="wb-btn wb-btn-primary"
+                                type="button"
+                                id="btn-progress-exclusive"
+                            >
+                                独占进度面板
+                            </button>
+                            <button
+                                class="wb-btn"
+                                type="button"
+                                id="btn-progress-topbar"
+                            >
+                                半独占进度面板
+                            </button>
+                        </div>
+                        <div class="demo-hint">
+                            半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
+                        </div>
+                    </section>
+                </div>
             </div>
-            <div class="demo-row">
-              <button
-                class="wb-btn wb-btn-primary"
-                type="button"
-                id="btn-progress-exclusive"
-              >
-                独占进度面板
-              </button>
-              <button class="wb-btn" type="button" id="btn-progress-topbar">
-                半独占进度面板
-              </button>
-            </div>
-            <div class="demo-hint">
-              半独占模式只覆盖顶栏下方，顶栏按钮在任务期间仍可点击；两者都支持中止回调与状态配色。
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
+        </main>
 
-    <script type="module">
-      import { wb } from "./demo.js";
+        <script type="module">
+            import { wb } from "./demo.js";
 
-      document.getElementById("btn-modal").onclick = () => {
-        wb.createModal({
-          title: "演示弹窗",
-          body: '<p class="wb-modal-message">这是通过 createModal 创建的标准弹窗，支持 Esc、点击遮罩或右上角叉号关闭。</p>'
-        });
-      };
-      document.getElementById("btn-modal-wide").onclick = () => {
-        wb.createModal({
-          title: "宽弹窗",
-          subtitle: 'size: "lg"，约 800px 宽',
-          size: "lg",
-          body:
-            '<p class="wb-modal-message">宽弹窗适合列表、表格或较长的内容。</p>' +
-            wb.modalDivider() +
-            '<p class="wb-modal-message">内容区默认使用细滚动条。</p>'
-        });
-      };
-      document.getElementById("btn-modal-divided").onclick = () => {
-        wb.createModal({
-          title: "带分隔线弹窗",
-          subtitle: "标题栏与底部操作区均显示分隔线",
-          headerDivider: true,
-          footerDivider: true,
-          body:
-            '<p class="wb-modal-message">第一段内容。</p>' +
-            wb.modalDivider() +
-            '<p class="wb-modal-message">第二段内容，也可以按需继续插入更多分隔线。</p>',
-          footer:
-            '<button type="button" class="wb-btn flex-1" data-modal-close>关闭</button>' +
-            '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-close>完成</button>'
-        });
-      };
-      document.getElementById("btn-confirm").onclick = () =>
-        wb.confirmDialog(
-          "确认执行这个演示操作吗？",
-          () => wb.showSuccess("已确认"),
-          { title: "确认操作" }
-        );
-      document.getElementById("btn-external").onclick = () =>
-        wb.openExternalUrl("https://github.com/Vanadiry/web-base");
-      document.getElementById("btn-licenses").onclick = () => {
-        wb.openLicensesModal();
-      };
-      document.getElementById("btn-lightbox").onclick = () =>
-        wb.showLightbox(
-          "data:image/svg+xml," +
-            encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">' +
-                '<rect width="480" height="280" fill="#2a2a2a"/>' +
-                '<text x="240" y="145" font-size="24" text-anchor="middle" fill="#d4d4d4">web-base Lightbox</text>' +
-                "</svg>"
-            )
-        );
+            document.getElementById("btn-modal").onclick = () => {
+                wb.createModal({
+                    title: "演示弹窗",
+                    body: '<p class="wb-modal-message">这是通过 createModal 创建的标准弹窗，支持 Esc、点击遮罩或右上角叉号关闭。</p>'
+                });
+            };
+            document.getElementById("btn-modal-wide").onclick = () => {
+                wb.createModal({
+                    title: "宽弹窗",
+                    subtitle: 'size: "lg"，约 800px 宽',
+                    size: "lg",
+                    body:
+                        '<p class="wb-modal-message">宽弹窗适合列表、表格或较长的内容。</p>' +
+                        wb.modalDivider() +
+                        '<p class="wb-modal-message">内容区默认使用细滚动条。</p>'
+                });
+            };
+            document.getElementById("btn-modal-divided").onclick = () => {
+                wb.createModal({
+                    title: "带分隔线弹窗",
+                    subtitle: "标题栏与底部操作区均显示分隔线",
+                    headerDivider: true,
+                    footerDivider: true,
+                    body:
+                        '<p class="wb-modal-message">第一段内容。</p>' +
+                        wb.modalDivider() +
+                        '<p class="wb-modal-message">第二段内容，也可以按需继续插入更多分隔线。</p>',
+                    footer:
+                        '<button type="button" class="wb-btn flex-1" data-modal-close>关闭</button>' +
+                        '<button type="button" class="wb-btn wb-btn-primary flex-1" data-modal-close>完成</button>'
+                });
+            };
+            document.getElementById("btn-confirm").onclick = () =>
+                wb.confirmDialog(
+                    "确认执行这个演示操作吗？",
+                    () => wb.showSuccess("已确认"),
+                    { title: "确认操作" }
+                );
+            document.getElementById("btn-external").onclick = () =>
+                wb.openExternalUrl("https://github.com/Vanadiry/web-base");
+            document.getElementById("btn-licenses").onclick = () => {
+                wb.openLicensesModal();
+            };
+            const demoLightboxImage =
+                "data:image/svg+xml," +
+                encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">' +
+                        '<rect width="480" height="280" fill="#2a2a2a"/>' +
+                        '<text x="240" y="145" font-size="24" text-anchor="middle" fill="#d4d4d4">web-base Lightbox</text>' +
+                        "</svg>"
+                );
+            document.getElementById("btn-lightbox").onclick = () =>
+                wb.showLightbox(demoLightboxImage);
+            document.getElementById("btn-lightbox-info").onclick = () =>
+                wb.showLightbox(demoLightboxImage, {
+                    ariaLabel: "图片预览（带信息）",
+                    title: "动画人设（变身前）",
+                    info:
+                        '<div class="demo-lightbox-info">' +
+                        '<p class="demo-lightbox-body">这是图片的附加信息区域。宽屏时显示在右侧可滚动侧栏中，窄屏时显示在底部；内容在标题和两行正文范围内时不会出现多余滚动，超出时会滚动整个内容区，将图片向上推来展示更多内容。</p>' +
+                        '<p class="demo-lightbox-body">可以在这里放入任意元素，例如出处链接、标签、操作按钮或其他说明。</p>' +
+                        '<div class="demo-lightbox-actions">' +
+                        '<a class="wb-btn wb-btn-outline" href="https://github.com/Vanadiry/web-base" target="_blank" rel="noopener">查看出处</a>' +
+                        "</div>" +
+                        "</div>"
+                });
 
-      let demoProgress = null;
-      let demoTimer = 0;
-      function startProgress(mode) {
-        clearInterval(demoTimer);
-        if (demoProgress && !demoProgress.closed()) demoProgress.close();
-        let percent = 0;
-        let stage = 0;
-        const handle = wb.createProgressPanel({
-          title: mode === "topbar" ? "半独占进度面板" : "独占进度面板",
-          mode,
-          status: "准备中",
-          detail: "",
-          cancel: () => {
-            if (handle.closed()) return;
-            clearInterval(demoTimer);
-            handle.setStatus("正在终止");
-            handle.setTone("warning");
-            setTimeout(() => {
-              if (!handle.closed()) handle.close();
-            }, 500);
-          },
-          cancelText: "中止任务"
-        });
-        demoProgress = handle;
-        demoTimer = setInterval(function () {
-          if (handle.closed()) {
-            clearInterval(demoTimer);
-            return;
-          }
-          percent = Math.min(100, percent + 10);
-          stage++;
-          handle.setStatus("演示任务进行中");
-          handle.setProgress(percent, "阶段 " + stage + "，" + percent + "%");
-          if (percent >= 100) {
-            clearInterval(demoTimer);
-            handle.setStatus("完成");
-            handle.setTone("success");
-            handle.setDetail("");
-            setTimeout(() => {
-              if (!handle.closed()) handle.close();
-            }, 800);
-          }
-        }, 300);
-      }
-      document.getElementById("btn-progress-exclusive").onclick = () =>
-        startProgress("exclusive");
-      document.getElementById("btn-progress-topbar").onclick = () =>
-        startProgress("topbar");
-    </script>
-  </body>
+            let demoProgress = null;
+            let demoTimer = 0;
+            function startProgress(mode) {
+                clearInterval(demoTimer);
+                if (demoProgress && !demoProgress.closed())
+                    demoProgress.close();
+                let percent = 0;
+                let stage = 0;
+                const handle = wb.createProgressPanel({
+                    title:
+                        mode === "topbar" ? "半独占进度面板" : "独占进度面板",
+                    mode,
+                    status: "准备中",
+                    detail: "",
+                    cancel: () => {
+                        if (handle.closed()) return;
+                        clearInterval(demoTimer);
+                        handle.setStatus("正在终止");
+                        handle.setTone("warning");
+                        setTimeout(() => {
+                            if (!handle.closed()) handle.close();
+                        }, 500);
+                    },
+                    cancelText: "中止任务"
+                });
+                demoProgress = handle;
+                demoTimer = setInterval(function () {
+                    if (handle.closed()) {
+                        clearInterval(demoTimer);
+                        return;
+                    }
+                    percent = Math.min(100, percent + 10);
+                    stage++;
+                    handle.setStatus("演示任务进行中");
+                    handle.setProgress(
+                        percent,
+                        "阶段 " + stage + "，" + percent + "%"
+                    );
+                    if (percent >= 100) {
+                        clearInterval(demoTimer);
+                        handle.setStatus("完成");
+                        handle.setTone("success");
+                        handle.setDetail("");
+                        setTimeout(() => {
+                            if (!handle.closed()) handle.close();
+                        }, 800);
+                    }
+                }, 300);
+            }
+            document.getElementById("btn-progress-exclusive").onclick = () =>
+                startProgress("exclusive");
+            document.getElementById("btn-progress-topbar").onclick = () =>
+                startProgress("topbar");
+        </script>
+    </body>
 </html>

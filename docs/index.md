@@ -35,7 +35,7 @@
 | 卡片 | `src/card.ts` | 通用卡片、行式卡片、文本卡片、文本高亮与 `textBox` 兼容辅助 |
 | 浮层 | `src/floating.ts` | Tooltip 悬浮与固定实例、点击打开的浮层 Card、定位动画和关闭策略 |
 | 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |
-| Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
+| Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放、侧栏/底部信息 |
 | 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |
 | 顶栏 | `src/topbar.ts` | 窄屏菜单开合、矮屏顶栏收起与恢复 |
 | Tooltip | `src/tooltip.ts` | 提示内容块与 `showTooltip` / `pinTooltip` 兼容接口 |

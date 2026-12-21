@@ -81,6 +81,12 @@
 | `.scroll-area-thin` / `.scroll-area-hidden` | 滚动区域使用细滚动条 / 隐藏滚动条 |
 | `.thin-scroll` | 自定义细滚动条，按 `--wb-scrollbar-*` 变量渲染，悬停颜色加深 |
 | `.scrollbar-hidden` | 隐藏滚动条但保留滚动能力 |
+| `.wb-lightbox` / `.wb-lightbox-layout` / `.wb-lightbox-stage` | 图片预览根遮罩、响应式布局与图片舞台 |
+| `.wb-lightbox-media` / `.wb-lightbox-image` | 图片容器与预览图片，限制在图片舞台内并支持缩放 |
+| `.wb-lightbox-info` / `.wb-lightbox-info-scroll` / `.wb-lightbox-info-content` | 预览信息面板：宽屏右侧独立滚动，窄屏位于底部随整体滚动 |
+| `.wb-lightbox-title` / `.wb-lightbox-info-body` | 信息面板标题与正文容器，标题位置随宽窄屏切换 |
+| `.wb-lightbox-close` | 预览右上角关闭按钮，复用 `.modal-close` 风格 |
+| `--wb-lightbox-sidebar-width` / `--wb-lightbox-mobile-info-height` | 宽屏侧栏宽度（默认 `360px`）/ 窄屏底部信息基准高度（默认 `8.5rem`） |
 | `.wb-modal` / `.wb-modal-sm/md/lg` / `.wb-modal-fill` | 标准模态弹窗布局与尺寸，表面由 `.wb-card` 提供 |
 | `.wb-modal-header` / `.wb-modal-title` / `.wb-modal-subtitle` | 标准弹窗标题栏，默认无分隔线 |
 | `.wb-modal-header-divided` / `.wb-modal-footer-divided` | 可选标题栏底部 / 底部操作区顶部分隔线 |

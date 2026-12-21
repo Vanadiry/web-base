@@ -290,3 +290,22 @@ body {
     font-size: 0.6875rem;
   }
 }
+
+/* Lightbox 信息面板示例内容 */
+.demo-lightbox-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.demo-lightbox-body {
+  margin: 0;
+  color: var(--wb-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.demo-lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
