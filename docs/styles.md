@@ -141,6 +141,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --radius-chip / --radius-nested-min / --radius-pill
 --wb-card-padding
 --shadow-overlay
+--wb-motion-fast / --wb-motion-base / --wb-motion-slow
+--wb-ease-standard / --wb-ease-enter / --wb-ease-exit / --wb-ease-smooth
 --wb-scrollbar-size / --wb-scrollbar-radius
 --wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
 --wb-control-height-xs / --wb-control-height / --wb-control-height-lg

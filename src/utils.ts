@@ -27,6 +27,29 @@ export function motionDuration(ms: number): number {
   return prefersReducedMotion() ? 0 : ms;
 }
 
+const MOTION_EASE_FALLBACK = {
+  standard: "cubic-bezier(0.4, 0, 0.2, 1)",
+  enter: "cubic-bezier(0.16, 1, 0.3, 1)",
+  exit: "cubic-bezier(0.4, 0, 1, 1)",
+  smooth: "cubic-bezier(0.22, 1, 0.36, 1)"
+};
+
+export type MotionEasingName = keyof typeof MOTION_EASE_FALLBACK;
+
+// 读取当前主题的标准化缓动曲线，供 Web Animations API 等 JS 动画使用
+export function motionEasing(name: MotionEasingName = "standard"): string {
+  if (
+    typeof document === "undefined" ||
+    typeof getComputedStyle !== "function"
+  ) {
+    return MOTION_EASE_FALLBACK[name];
+  }
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue("--wb-ease-" + name)
+    .trim();
+  return value || MOTION_EASE_FALLBACK[name];
+}
+
 // 复制文本；失败时返回 rejected promise，由调用方提示
 export function copyToClipboard(text: string): Promise<void> {
   if (navigator.clipboard && navigator.clipboard.writeText) {

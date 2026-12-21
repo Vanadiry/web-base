@@ -2,7 +2,12 @@ import { getConfig } from "./config";
 import { t } from "./i18n";
 import { iconSrc } from "./icons";
 import { markLayer } from "./layers";
-import { escapeHtml, motionDuration, prefersReducedMotion } from "./utils";
+import {
+  escapeHtml,
+  motionDuration,
+  motionEasing,
+  prefersReducedMotion
+} from "./utils";
 
 export interface ToastOptions {
   title: string;
@@ -252,7 +257,7 @@ function animateToastMove(
       ],
       {
         duration: 300,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+        easing: motionEasing("smooth")
       }
     );
     item.el._toastMoveAnim = anim;
@@ -281,7 +286,7 @@ function toastAnimateOut(el: ToastElement): void {
   const reduceMotion = prefersReducedMotion();
   el.style.transition = reduceMotion
     ? "none"
-    : "opacity 300ms ease, transform 300ms ease";
+    : "opacity var(--wb-motion-base) var(--wb-ease-exit), transform var(--wb-motion-base) var(--wb-ease-exit)";
   el.style.position = "fixed";
   el.style.left = rect.left + "px";
   el.style.top = rect.top + "px";
@@ -345,7 +350,7 @@ export function createToast(options: ToastOptions): ToastHandle {
     "toast-card shrink-0 min-w-[240px] max-w-full rounded-control overflow-hidden text-sm";
   if (!reduceMotion) {
     el.style.transition =
-      "opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)";
+      "opacity var(--wb-motion-base) var(--wb-ease-standard), transform var(--wb-motion-slow) var(--wb-ease-smooth)";
   }
   el.style.opacity = reduceMotion ? "1" : "0";
   el.style.transform = reduceMotion
@@ -473,7 +478,7 @@ export function createToast(options: ToastOptions): ToastHandle {
     barMode = mode;
     barFill.style.transition =
       mode === "progress" && !prefersReducedMotion()
-        ? "transform 0.2s linear"
+        ? "transform var(--wb-motion-base) linear"
         : "none";
     if (mode === "progress") {
       bar.removeAttribute("aria-hidden");
@@ -668,7 +673,7 @@ export function createToast(options: ToastOptions): ToastHandle {
           { transform: "translateX(3px)" },
           { transform: "translateX(0)" }
         ],
-        { duration: 350, easing: "ease" }
+        { duration: 300, easing: motionEasing("standard") }
       );
     }
     refreshToastLayout(el);

@@ -20,8 +20,11 @@ export function showLightbox(src: string): void {
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-label", t("links.imagePreview"));
   overlay.className =
-    "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm" +
-    (reduceMotion ? "" : " transition-opacity duration-200");
+    "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm";
+  if (!reduceMotion) {
+    overlay.style.transition =
+      "opacity var(--wb-motion-base) var(--wb-ease-standard)";
+  }
   overlay.style.opacity = reduceMotion ? "1" : "0";
 
   const wrap = document.createElement("div");
@@ -34,13 +37,17 @@ export function showLightbox(src: string): void {
     "block border border-bord-light bg-surface-alt shadow-overlay";
   img.style.cssText =
     "max-width:90vw;max-height:90vh;max-height:min(90vh,90dvh);object-fit:contain;opacity:0;transform:scale(.95);" +
-    (reduceMotion ? "" : "transition:opacity .25s ease,transform .25s ease");
+    (reduceMotion
+      ? ""
+      : "transition:opacity var(--wb-motion-base) var(--wb-ease-standard),transform var(--wb-motion-slow) var(--wb-ease-smooth)");
   wrap.appendChild(img);
 
   const bar = document.createElement("div");
   bar.style.cssText =
     "position:fixed;top:calc(16px + var(--safe-top));left:calc(16px + var(--safe-left));z-index:10;opacity:0;" +
-    (reduceMotion ? "" : "transition:opacity .25s ease");
+    (reduceMotion
+      ? ""
+      : "transition:opacity var(--wb-motion-base) var(--wb-ease-standard)");
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.textContent = t("common.close");
@@ -62,9 +69,9 @@ export function showLightbox(src: string): void {
     img.style.transform = "scale(1)";
     bar.style.opacity = "1";
   });
-  setTimeout(function () {
+  let clearImgTransitionTimer = window.setTimeout(function () {
     img.style.transition = "";
-  }, motionDuration(300));
+  }, motionDuration(320));
 
   let lightboxClosed = false;
   function handleLightboxKey(e: KeyboardEvent): void {
@@ -76,11 +83,20 @@ export function showLightbox(src: string): void {
   function closeLightbox(): void {
     if (lightboxClosed) return;
     lightboxClosed = true;
+    clearTimeout(clearImgTransitionTimer);
     unlockScroll();
     document.removeEventListener("keydown", handleLightboxKey);
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerup", onPointerUp);
     window.removeEventListener("pointercancel", onPointerUp);
+    if (!reduceMotion) {
+      overlay.style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit)";
+      img.style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit), transform var(--wb-motion-base) var(--wb-ease-exit)";
+      bar.style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit)";
+    }
     overlay.style.opacity = "0";
     img.style.opacity = "0";
     img.style.transform = "scale(.95)";
@@ -120,6 +136,7 @@ export function showLightbox(src: string): void {
   let downY = 0;
   let moved = false;
   let lastTapTime = 0;
+  let downOnBackdrop = false;
 
   overlay.style.touchAction = "none";
   img.draggable = false;
@@ -176,6 +193,8 @@ export function showLightbox(src: string): void {
   function onPointerDown(e: PointerEvent): void {
     if (bar.contains(e.target as Node)) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (pointers.size === 0) downOnBackdrop = e.target === overlay;
+    else downOnBackdrop = false;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
       downX = e.clientX;
@@ -258,6 +277,12 @@ export function showLightbox(src: string): void {
     }
     if (pointers.size === 0) {
       dragging = false;
+      if (!moved && downOnBackdrop && e.type === "pointerup") {
+        downOnBackdrop = false;
+        closeLightbox();
+        return;
+      }
+      downOnBackdrop = false;
       if (!moved && e.pointerType !== "mouse") {
         const now = Date.now();
         if (now - lastTapTime < 300) {

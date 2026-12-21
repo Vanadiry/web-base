@@ -238,13 +238,18 @@ export function createProgressPanel(
     inerted.forEach(function (node) {
       node.removeAttribute("inert");
     });
-    overlay.style.opacity = "0";
-    card.style.opacity = "0";
-    card.style.transform = "scale(.95)";
     if (reduceMotion) {
       overlay.style.transition = "none";
       card.style.transition = "none";
+    } else {
+      overlay.style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit)";
+      card.style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit), transform var(--wb-motion-base) var(--wb-ease-exit)";
     }
+    overlay.style.opacity = "0";
+    card.style.opacity = "0";
+    card.style.transform = "scale(.95)";
     setTimeout(function () {
       overlay.remove();
     }, motionDuration(200));

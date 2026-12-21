@@ -68,7 +68,7 @@
   pointer-events: none;
   background: rgba(0, 0, 0, 0.2);
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .toast-bar.is-active {
@@ -104,10 +104,10 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    opacity 0.15s ease;
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    border-color var(--wb-motion-fast) var(--wb-ease-standard),
+    color var(--wb-motion-fast) var(--wb-ease-standard),
+    opacity var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .wb-btn:hover:not(:disabled) {
@@ -220,8 +220,8 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .wb-icon-btn:hover:not(:disabled) {
@@ -387,7 +387,7 @@
   min-width: 0;
   padding: 0.375rem 0.5rem;
   border-radius: var(--radius-control);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .wb-modal-link-row:hover {
@@ -413,7 +413,7 @@
   border-radius: var(--radius-control);
   background: transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .modal-close:hover {
@@ -425,7 +425,7 @@
   width: 20px;
   height: 20px;
   opacity: 0.6;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .modal-close:hover img {
@@ -469,7 +469,7 @@ html.light .modal-close img {
 .wb-license-summary {
   cursor: pointer;
   list-style: none;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .wb-license-summary:hover {
@@ -543,7 +543,7 @@ html.light .modal-close img {
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg);
-  transition: transform 0.15s ease;
+  transition: transform var(--wb-motion-fast) var(--wb-ease-standard);
   opacity: 0.7;
 }
 
@@ -591,7 +591,7 @@ html.light .modal-close img {
   z-index: 9999;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--wb-motion-base) var(--wb-ease-standard);
   pointer-events: none;
 }
 
@@ -631,11 +631,11 @@ html.light .modal-close img {
 
 /* 窄屏下拉菜单出现和收起 */
 .nav-menu-open {
-  animation: navMenuIn 0.16s ease-out;
+  animation: navMenuIn var(--wb-motion-base) var(--wb-ease-enter);
 }
 
 .nav-menu-closing {
-  animation: navMenuOut 0.12s ease-in forwards;
+  animation: navMenuOut var(--wb-motion-fast) var(--wb-ease-exit) forwards;
 }
 
 @keyframes navMenuIn {
@@ -708,7 +708,7 @@ body.header-collapsed {
 
 .header-shell.header-animating {
   overflow: hidden;
-  transition: height 0.25s ease;
+  transition: height var(--wb-motion-base) var(--wb-ease-standard);
 }
 
 /* Tooltip 内容块 */
@@ -842,7 +842,7 @@ body.header-collapsed {
   flex-shrink: 0;
   border-radius: var(--wb-switch-radius, 9999px);
   background: var(--wb-bord-strong);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .switch::after {
@@ -855,7 +855,7 @@ body.header-collapsed {
   border-radius: var(--wb-switch-thumb-radius, 9999px);
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease;
+  transition: transform var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .switch-input:checked + .switch,
@@ -911,7 +911,7 @@ body.header-collapsed {
   border-radius: var(--wb-slider-thumb-radius, 9999px);
   background: var(--wb-slider-color, var(--wb-primary));
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .slider::-moz-range-track {
@@ -933,7 +933,7 @@ body.header-collapsed {
   border-radius: var(--wb-slider-thumb-radius, 9999px);
   background: var(--wb-slider-color, var(--wb-primary));
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
 .slider:focus-visible {
@@ -983,7 +983,7 @@ body.header-collapsed {
 }
 
 .fade-in {
-  animation: imgFadeIn 0.35s ease;
+  animation: imgFadeIn var(--wb-motion-slow) var(--wb-ease-enter);
 }
 
 /* 通用进度面板 */
@@ -999,7 +999,7 @@ body.header-collapsed {
   background: var(--wb-scrim);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  transition: opacity 0.2s ease;
+  transition: opacity var(--wb-motion-base) var(--wb-ease-standard);
 }
 
 .progress-overlay-exclusive {
@@ -1019,8 +1019,8 @@ body.header-collapsed {
   text-align: center;
   outline: none;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity var(--wb-motion-base) var(--wb-ease-standard),
+    transform var(--wb-motion-slow) var(--wb-ease-smooth);
 }
 
 .progress-card-wide {
@@ -1055,8 +1055,8 @@ body.header-collapsed {
   border-radius: var(--radius-pill);
   background: var(--wb-toast-progress);
   transition:
-    width 0.2s linear,
-    background-color 0.2s ease;
+    width var(--wb-motion-base) linear,
+    background-color var(--wb-motion-base) var(--wb-ease-standard);
 }
 
 .progress-fill.progress-tone-success {

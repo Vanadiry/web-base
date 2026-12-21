@@ -338,6 +338,7 @@ showLightbox("/image.png");
 ```
 
 - 全屏预览，关闭按钮位于左上角
+- 点击图片外部或关闭按钮退出，退出动画与 Modal 使用相同的退出曲线与缩放
 - 支持滚轮缩放、触屏双指缩放、双击/双击复位、放大后拖拽平移
 - 自动锁定滚动并归还焦点
 - 使用 `zIndex.lightbox`，无障碍标签使用 `links.imagePreview`
@@ -364,7 +365,7 @@ el.addEventListener("mouseleave", hideTooltip);
 
 - `showTooltip(event, html?)`：有 `html` 时使用指定内容；否则从目标最近的 `[data-tip]` 读取
 - 自动判断上方/下方位置并限制在视口内，长内容自动换行
-- `hideTooltip()`：淡出隐藏
+- 出现时淡入并轻微上移，隐藏时快速淡出
 - 层级使用 `zIndex.tooltip`
 
 ### 组合内容块

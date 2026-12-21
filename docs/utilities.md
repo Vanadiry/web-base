@@ -8,6 +8,7 @@ import {
   escapeAttr,
   prefersReducedMotion,
   motionDuration,
+  motionEasing,
   copyToClipboard,
   absoluteUrl,
   isAllowedUrl,
@@ -37,6 +38,14 @@ import {
 
 ```ts
 setTimeout(removeOverlay, motionDuration(200));
+```
+
+### `motionEasing(name?)`
+
+读取 `--wb-ease-*` 对应的当前缓动曲线，供 Web Animations API 等 JS 动画使用。`name` 支持 `standard`、`enter`、`exit`、`smooth`，默认 `standard`。
+
+```ts
+el.animate(frames, { duration: 300, easing: motionEasing("smooth") });
 ```
 
 ## 剪贴板

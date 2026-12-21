@@ -129,7 +129,7 @@ export function initTopbarBehavior(options: TopbarOptions = {}): void {
         animTimer = window.setTimeout(function () {
           document.body.classList.add("header-collapsed");
           finishAnim();
-        }, 260);
+        }, 220);
         return;
       }
       document.body.classList.remove("header-collapsed");

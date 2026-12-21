@@ -141,6 +141,7 @@
 - 支持标题、小标题、正文、全宽分隔线、链接行组合
 - 分隔线横跨 Tooltip 左右边缘；链接只做普通展示，不提供悬浮、点击、下划线效果
 - 自动处理视口边界翻转和长内容换行
+- 出现使用淡入与 4px 轻微位移，隐藏使用更短更直接的退出曲线
 
 ### Switch 与 Slider
 
@@ -183,7 +184,10 @@
 
 ## 动效与可访问性
 
-- 动效只服务于状态反馈和空间连续性；常见时长 150–300ms；必须支持 `prefers-reduced-motion`
+- 动效只服务于状态反馈和空间连续性，不做无意义装饰；必须支持 `prefers-reduced-motion`
+- 时长分三档：`--wb-motion-fast`（`120ms`）用于颜色与按压反馈，`--wb-motion-base`（`200ms`）用于遮罩、菜单与淡入淡出，`--wb-motion-slow`（`300ms`）用于弹窗、Toast、进度卡片等浮层
+- 缓动分语义：`--wb-ease-standard` 用于常规状态变化，`--wb-ease-enter` 用于进入，`--wb-ease-exit` 用于离开，`--wb-ease-smooth` 为无回弹平滑 spring，支持 `linear()` 的浏览器自动启用近似曲线
+- 颜色和悬停反馈保持短促，弹窗、Toast、进度卡片使用平滑 spring 曲线；加载条和旋转指示器使用 `linear`
 - Toast 使用 FLIP 位移表现堆叠变化；加载条延迟显示避免闪烁
 - 全局 `:focus-visible` 使用强调色轮廓
 - Modal / 进度面板 / Lightbox 管理焦点、Esc 关闭和背景 `inert`

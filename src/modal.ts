@@ -286,8 +286,11 @@ export function showModal(
   const reduceMotion = prefersReducedMotion();
   const el = document.createElement("div") as ModalElement;
   el.className =
-    "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm" +
-    (reduceMotion ? "" : " transition-opacity duration-200");
+    "fixed inset-0 flex items-center justify-center bg-scrim-soft backdrop-blur-sm";
+  if (!reduceMotion) {
+    el.style.transition =
+      "opacity var(--wb-motion-base) var(--wb-ease-standard)";
+  }
   el.style.opacity = reduceMotion ? "1" : "0";
 
   // 只有按下和松开都落在遮罩本身才关闭，避免拖选文本误关
@@ -337,13 +340,14 @@ export function showModal(
   const cardClass =
     "wb-modal wb-concentric wb-modal-" +
     size +
-    (opts.fill ? " wb-modal-fill" : "") +
-    (reduceMotion ? "" : " transition-all duration-200");
+    (opts.fill ? " wb-modal-fill" : "");
   el.innerHTML =
     '<div class="' +
     cardClass +
     '" role="dialog" aria-modal="true"' +
-    (reduceMotion ? "" : ' style="opacity:0;transform:scale(.95)"') +
+    (reduceMotion
+      ? ""
+      : ' style="opacity:0;transform:scale(.95);transition:opacity var(--wb-motion-base) var(--wb-ease-standard),transform var(--wb-motion-slow) var(--wb-ease-smooth)"') +
     '><div class="wb-modal-content">' +
     html +
     "</div></div>";
@@ -393,6 +397,12 @@ export function closeModal(el: HTMLElement | null): void {
     el.style.transition = "none";
     if (el.firstElementChild) {
       (el.firstElementChild as HTMLElement).style.transition = "none";
+    }
+  } else {
+    el.style.transition = "opacity var(--wb-motion-base) var(--wb-ease-exit)";
+    if (el.firstElementChild) {
+      (el.firstElementChild as HTMLElement).style.transition =
+        "opacity var(--wb-motion-base) var(--wb-ease-exit), transform var(--wb-motion-base) var(--wb-ease-exit)";
     }
   }
   el.style.opacity = "0";
