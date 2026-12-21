@@ -6,7 +6,7 @@
   --topbar-h: 48px;
 }
 
-/* 页面滚动限制在顶栏下方，顶栏不占滚动条宽度 */
+/* 页面滚动限制在顶栏下方，始终预留滚动条槽位避免布局横向跳动 */
 body.app-shell {
   height: 100vh;
   height: 100dvh;
@@ -25,6 +25,7 @@ body.app-shell > .sticky {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* 全局禁用文本选中，通过 .select-text 开白名单；style.disableSelection 可关闭 */

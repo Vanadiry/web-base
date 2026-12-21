@@ -24,6 +24,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
+  overflow: hidden;
+  scrollbar-gutter: stable;
   background: var(--wb-surface-raised);
   border-bottom: 1px solid var(--wb-divider);
 }
