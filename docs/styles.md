@@ -95,6 +95,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-tooltip-link-row` / `.wb-tooltip-link` | Tooltip 内普通展示的链接行，无悬浮交互 |
 | `.wb-card-clamp` | 基于 CSS 变量 `--wb-card-lines` 的多行截断 |
 | `.wb-floating-card` | 点击打开的浮层 Card 表面，限制视口尺寸并支持内部滚动 |
+| `.wb-floating-close` / `.wb-tooltip-close` | 固定浮层与浮层 Card 的关闭按钮，保留旧类名兼容 |
+| `[data-wb-floating-open="true"]` | 已打开浮层的触发器状态轮廓，保留 `data-wb-tooltip-pinned` 兼容 |
 | `.wb-link-highlight` / `.wb-link-highlight-success` | 链接/命令高亮文本片段，颜色可用 `--wb-link-highlight-color` / `--wb-link-highlight-command-color` 覆盖 |
 | `.wb-section-title` / `.wb-section-bar` / `.wb-section-title-label` | 带主题色竖条的小标题，支持 `--wb-section-*` 变量 |
 | `.scroll-area` | 独立滚动容器，负责 `min-height: 0`、独立纵向滚动、`overscroll-behavior: contain` |

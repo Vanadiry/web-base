@@ -2,42 +2,63 @@ import { getConfig } from "./config";
 import { t } from "./i18n";
 import { iconSrc } from "./icons";
 import { markLayer } from "./layers";
+import { modalFocusables } from "./modal";
 import { escapeAttr, motionEasing, prefersReducedMotion } from "./utils";
 
 type FloatingKind = "tooltip" | "card";
+type FloatingSide = "top" | "bottom" | "left" | "right";
+
+export type FloatingPlacement = "auto" | FloatingSide;
+export type FloatingAlign = "start" | "center" | "end";
+
+interface FloatingLayoutOptions {
+  placement?: FloatingPlacement;
+  align?: FloatingAlign;
+  width?: number | string;
+  id?: string;
+  ariaLabel?: string;
+}
 
 interface FloatingInstance {
   el: HTMLDivElement;
   kind: FloatingKind;
   interactive: boolean;
+  placement: FloatingPlacement;
+  align: FloatingAlign;
   visible: boolean;
   anchor: Element | null;
-  baseTransform: string;
+  enterX: string;
   enterY: string;
   anim: Animation | null;
   parent: FloatingInstance | null;
 }
 
 let hoverInstance: FloatingInstance | null = null;
-let pinnedInstances: FloatingInstance[] = [];
-let pinnedListenersBound = false;
+let openInstances: FloatingInstance[] = [];
+let openListenersBound = false;
 let repositionRaf = 0;
+let floatingIdSeq = 0;
 
 const ENTER_DURATION = 200;
 const EXIT_DURATION = 120;
 
-function idleTransform(inst: FloatingInstance): string {
-  return inst.baseTransform + " translateY(0px) scale(1)";
+function nextFloatingId(prefix = "wb-floating"): string {
+  floatingIdSeq += 1;
+  return prefix + "-" + floatingIdSeq;
+}
+
+function idleTransform(): string {
+  return "translate(0px, 0px) scale(1)";
 }
 
 function hiddenTransform(inst: FloatingInstance): string {
-  return inst.baseTransform + " translateY(" + inst.enterY + ") scale(0.98)";
+  return "translate(" + inst.enterX + ", " + inst.enterY + ") scale(0.98)";
 }
 
 function closeButtonHtml(): string {
   const label = t("common.close");
   return (
-    '<button type="button" class="wb-tooltip-close" data-wb-tooltip-close aria-label="' +
+    '<button type="button" class="wb-floating-close wb-tooltip-close" data-wb-floating-close data-wb-tooltip-close aria-label="' +
     escapeAttr(label) +
     '" title="' +
     escapeAttr(label) +
@@ -47,10 +68,19 @@ function closeButtonHtml(): string {
   );
 }
 
+function normalizeWidth(width: number | string | undefined): string {
+  if (width === undefined || width === null) return "";
+  if (typeof width === "number") {
+    return isFinite(width) && width > 0 ? width + "px" : "";
+  }
+  return String(width).trim();
+}
+
 function createInstance(
   kind: FloatingKind,
   interactive: boolean,
-  parent: FloatingInstance | null = null
+  parent: FloatingInstance | null = null,
+  options: FloatingLayoutOptions = {}
 ): FloatingInstance {
   const el = document.createElement("div");
   el.className =
@@ -59,6 +89,13 @@ function createInstance(
       : "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay" +
         (interactive ? " wb-tooltip-pinned" : " pointer-events-none");
   el.setAttribute("role", kind === "card" ? "dialog" : "tooltip");
+  if (kind === "card") {
+    el.id = options.id || nextFloatingId("wb-floating-card");
+    el.tabIndex = -1;
+    if (options.ariaLabel) el.setAttribute("aria-label", options.ariaLabel);
+  }
+  const width = normalizeWidth(options.width);
+  if (width) el.style.width = width;
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";
@@ -66,9 +103,11 @@ function createInstance(
     el: el,
     kind: kind,
     interactive: interactive,
+    placement: options.placement || "auto",
+    align: options.align || (kind === "card" ? "start" : "center"),
     visible: false,
     anchor: null,
-    baseTransform: "",
+    enterX: "0px",
     enterY: "4px",
     anim: null,
     parent: parent
@@ -76,10 +115,13 @@ function createInstance(
   if (interactive) {
     el.addEventListener("click", function (event) {
       const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest("[data-wb-tooltip-close]")) {
+      if (
+        target &&
+        target.closest("[data-wb-floating-close], [data-wb-tooltip-close]")
+      ) {
         event.preventDefault();
         event.stopPropagation();
-        closePinnedInstance(inst, true);
+        closeInteractiveInstance(inst, true, true);
       }
     });
   }
@@ -97,7 +139,11 @@ function getHoverInstance(): FloatingInstance {
 
 function layoutInstance(inst: FloatingInstance, anchor: Element): void {
   const tip = inst.el;
-  const maxW = window.innerWidth - 32;
+  const margin = 16;
+  const gap = 8;
+  const viewportW = window.innerWidth;
+  const viewportH = window.innerHeight;
+  const maxW = Math.max(0, viewportW - margin * 2);
   const rect = anchor.getBoundingClientRect();
 
   tip.style.display = "block";
@@ -108,52 +154,80 @@ function layoutInstance(inst: FloatingInstance, anchor: Element): void {
   tip.style.overflowWrap = "";
   tip.style.left = "0px";
   tip.style.top = "0px";
-  tip.style.transform = "";
   tip.style.right = "";
+  tip.style.bottom = "";
+  tip.style.transform = "none";
 
-  const naturalW = tip.getBoundingClientRect().width;
-  if (inst.interactive || naturalW > maxW) {
-    if (naturalW > maxW) tip.style.maxWidth = maxW + "px";
+  if (inst.kind === "card" || inst.interactive) {
     tip.style.whiteSpace = "normal";
     tip.style.overflowWrap = "break-word";
+    tip.style.maxWidth = maxW + "px";
+  } else {
+    const naturalW = tip.getBoundingClientRect().width;
+    if (naturalW > maxW) {
+      tip.style.whiteSpace = "normal";
+      tip.style.overflowWrap = "break-word";
+      tip.style.maxWidth = maxW + "px";
+    }
   }
 
-  const left = rect.left + rect.width / 2;
-  let above = true;
-  let baseTransform = "translate(-50%, -100%)";
-  tip.style.left = left + "px";
-  tip.style.top = rect.top - 8 + "px";
-  tip.style.transform = baseTransform;
+  const tipRect = tip.getBoundingClientRect();
+  const tipW = tipRect.width;
+  const tipH = tipRect.height;
+  const spaceTop = rect.top - gap - margin;
+  const spaceBottom = viewportH - rect.bottom - gap - margin;
+  const spaceLeft = rect.left - gap - margin;
+  const spaceRight = viewportW - rect.right - gap - margin;
+  const fits: Record<FloatingSide, boolean> = {
+    top: spaceTop >= tipH,
+    bottom: spaceBottom >= tipH,
+    left: spaceLeft >= tipW,
+    right: spaceRight >= tipW
+  };
+
+  let side: FloatingSide;
+  if (inst.placement !== "auto") {
+    side = inst.placement;
+  } else {
+    const prefer: FloatingSide = inst.kind === "card" ? "bottom" : "top";
+    const opposite: FloatingSide = prefer === "bottom" ? "top" : "bottom";
+    if (fits[prefer]) side = prefer;
+    else if (fits[opposite]) side = opposite;
+    else side = spaceBottom >= spaceTop ? "bottom" : "top";
+  }
+
+  let x = 0;
+  let y = 0;
+  if (side === "top" || side === "bottom") {
+    if (inst.align === "start") x = rect.left;
+    else if (inst.align === "end") x = rect.right - tipW;
+    else x = rect.left + rect.width / 2 - tipW / 2;
+    y = side === "top" ? rect.top - gap - tipH : rect.bottom + gap;
+  } else {
+    if (inst.align === "start") y = rect.top;
+    else if (inst.align === "end") y = rect.bottom - tipH;
+    else y = rect.top + rect.height / 2 - tipH / 2;
+    x = side === "left" ? rect.left - gap - tipW : rect.right + gap;
+  }
+
+  const maxX = Math.max(margin, viewportW - margin - tipW);
+  const maxY = Math.max(margin, viewportH - margin - tipH);
+  x = Math.min(Math.max(x, margin), maxX);
+  y = Math.min(Math.max(y, margin), maxY);
+
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
   tip.style.visibility = "";
 
-  let tipRect = tip.getBoundingClientRect();
-  if (tipRect.top < 16) {
-    tip.style.top = rect.bottom + 8 + "px";
-    baseTransform = "translate(-50%, 0)";
-    tip.style.transform = baseTransform;
-    above = false;
-    tipRect = tip.getBoundingClientRect();
-  }
-  if (tipRect.right > window.innerWidth - 16) {
-    tip.style.left = "auto";
-    tip.style.right = "16px";
-    baseTransform = above ? "translate(0, -100%)" : "translate(0, 0)";
-    tip.style.transform = baseTransform;
-  }
-  if (tipRect.left < 16) {
-    tip.style.left = "16px";
-    baseTransform = above ? "translate(0, -100%)" : "translate(0, 0)";
-    tip.style.transform = baseTransform;
-  }
-
-  inst.baseTransform = baseTransform;
-  inst.enterY = above ? "4px" : "-4px";
+  inst.enterX = side === "left" ? "4px" : side === "right" ? "-4px" : "0px";
+  inst.enterY = side === "top" ? "4px" : side === "bottom" ? "-4px" : "0px";
+  tip.style.setProperty("--wb-tooltip-enter-x", inst.enterX);
   tip.style.setProperty("--wb-tooltip-enter-y", inst.enterY);
 }
 
 function animateIn(inst: FloatingInstance): void {
   const el = inst.el;
-  const idle = idleTransform(inst);
+  const idle = idleTransform();
   const hidden = hiddenTransform(inst);
   el.style.transform = idle;
   el.style.opacity = "1";
@@ -190,7 +264,7 @@ function animateOut(inst: FloatingInstance, immediate = false): void {
     inst.anim.cancel();
     inst.anim = null;
   }
-  const idle = idleTransform(inst);
+  const idle = idleTransform();
   const hidden = hiddenTransform(inst);
   el.style.opacity = "0";
   el.style.transform = hidden;
@@ -235,19 +309,66 @@ function showHoverInstance(target: Element, content: string): void {
   animateIn(inst);
 }
 
-function createPinnedInstance(
+function setTriggerState(
+  target: Element,
+  inst: FloatingInstance,
+  open: boolean
+): void {
+  if (open) {
+    target.setAttribute("data-wb-floating-open", "true");
+    target.setAttribute("data-wb-tooltip-pinned", "true");
+  } else {
+    target.removeAttribute("data-wb-floating-open");
+    target.removeAttribute("data-wb-tooltip-pinned");
+  }
+  if (inst.kind === "card") {
+    target.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+}
+
+function focusOpenedInstance(inst: FloatingInstance): void {
+  if (inst.kind !== "card") return;
+  const items = modalFocusables(inst.el);
+  const first = items[0] || inst.el;
+  if (typeof first.focus !== "function") return;
+  try {
+    first.focus({ preventScroll: true });
+  } catch (_error) {
+    first.focus();
+  }
+}
+
+function restoreTriggerFocus(inst: FloatingInstance): void {
+  if (inst.kind !== "card" || !inst.anchor) return;
+  const active = document.activeElement;
+  const shouldRestore =
+    !!active && (inst.el.contains(active) || active === document.body);
+  if (!shouldRestore) return;
+  const target = inst.anchor as HTMLElement;
+  if (typeof target.focus !== "function" || !document.body.contains(target)) {
+    return;
+  }
+  try {
+    target.focus({ preventScroll: true });
+  } catch (_error) {
+    target.focus();
+  }
+}
+
+function createInteractiveInstance(
   target: Element,
   content: string,
   animate: boolean,
-  kind: FloatingKind
+  kind: FloatingKind,
+  options: FloatingLayoutOptions
 ): FloatingInstance {
   if (hoverInstance) animateOut(hoverInstance, true);
   const parent =
-    pinnedInstances.find(function (inst) {
+    openInstances.find(function (inst) {
       return inst.visible && inst.el.contains(target);
     }) || null;
-  const inst = createInstance(kind, true, parent);
-  pinnedInstances.push(inst);
+  const inst = createInstance(kind, true, parent, options);
+  openInstances.push(inst);
   const el = inst.el;
   const body =
     kind === "card"
@@ -259,15 +380,16 @@ function createPinnedInstance(
   markLayer(el, "tooltip", getConfig().zIndex.tooltip);
   layoutInstance(inst, target);
   inst.anchor = target;
-  target.setAttribute("data-wb-tooltip-pinned", "true");
+  setTriggerState(target, inst, true);
   if (animate) {
     animateIn(inst);
   } else {
-    el.style.transform = idleTransform(inst);
+    el.style.transform = idleTransform();
     el.style.opacity = "1";
     inst.visible = true;
   }
-  bindPinnedListeners();
+  bindOpenListeners();
+  focusOpenedInstance(inst);
   return inst;
 }
 
@@ -275,7 +397,7 @@ function collectDescendants(
   inst: FloatingInstance,
   result: FloatingInstance[]
 ): void {
-  pinnedInstances.forEach(function (item) {
+  openInstances.forEach(function (item) {
     if (item.parent === inst) {
       result.push(item);
       collectDescendants(item, result);
@@ -283,62 +405,67 @@ function collectDescendants(
   });
 }
 
-function closePinnedInstance(inst: FloatingInstance, cascade: boolean): void {
+function closeInteractiveInstance(
+  inst: FloatingInstance,
+  cascade: boolean,
+  restoreFocus = true
+): void {
   const targets = [inst];
   if (cascade) collectDescendants(inst, targets);
-  targets.forEach(function (item) {
-    const index = pinnedInstances.indexOf(item);
-    if (index < 0) return;
-    pinnedInstances.splice(index, 1);
+  targets.forEach(function (item, index) {
+    const position = openInstances.indexOf(item);
+    if (position < 0) return;
+    openInstances.splice(position, 1);
     if (item.anchor) {
-      item.anchor.removeAttribute("data-wb-tooltip-pinned");
+      setTriggerState(item.anchor, item, false);
+      if (restoreFocus && index === 0) restoreTriggerFocus(item);
     }
     item.anchor = null;
     animateOut(item);
   });
-  if (!pinnedInstances.length) unbindPinnedListeners();
+  if (!openInstances.length) unbindOpenListeners();
 }
 
-function closeAllPinned(): void {
-  const items = pinnedInstances.slice();
-  pinnedInstances = [];
+function closeAllOpen(): void {
+  const items = openInstances.slice();
+  openInstances = [];
   items.forEach(function (item) {
     if (item.anchor) {
-      item.anchor.removeAttribute("data-wb-tooltip-pinned");
+      setTriggerState(item.anchor, item, false);
     }
     item.anchor = null;
     animateOut(item);
   });
-  unbindPinnedListeners();
+  unbindOpenListeners();
 }
 
 function onPointerDown(event: PointerEvent): void {
-  if (!pinnedInstances.length) return;
+  if (!openInstances.length) return;
   const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
   const layer = target.closest("[data-wb-layer]");
   if (layer && layer.getAttribute("data-wb-layer") !== "tooltip") return;
-  const top = pinnedInstances[pinnedInstances.length - 1];
+  const top = openInstances[openInstances.length - 1];
   if (top.el.contains(target)) return;
   if (top.anchor && top.anchor.contains(target)) return;
-  for (const inst of pinnedInstances) {
+  for (const inst of openInstances) {
     if (inst.anchor && inst.anchor.contains(target)) return;
   }
-  closePinnedInstance(top, true);
+  closeInteractiveInstance(top, true, false);
 }
 
 function onKeyDown(event: KeyboardEvent): void {
-  if (event.key !== "Escape" || !pinnedInstances.length) return;
-  closePinnedInstance(pinnedInstances[pinnedInstances.length - 1], true);
+  if (event.key !== "Escape" || !openInstances.length) return;
+  closeInteractiveInstance(openInstances[openInstances.length - 1], true, true);
 }
 
-function repositionPinned(): void {
+function repositionOpen(): void {
   repositionRaf = 0;
-  const instances = pinnedInstances.slice();
+  const instances = openInstances.slice();
   instances.forEach(function (inst) {
     if (!inst.visible) return;
     if (!inst.anchor || !document.body.contains(inst.anchor)) {
-      closePinnedInstance(inst, true);
+      closeInteractiveInstance(inst, true, false);
       return;
     }
     if (inst.anim) {
@@ -348,27 +475,27 @@ function repositionPinned(): void {
     const el = inst.el;
     el.style.opacity = "1";
     layoutInstance(inst, inst.anchor);
-    el.style.transform = idleTransform(inst);
+    el.style.transform = idleTransform();
   });
 }
 
 function scheduleReposition(): void {
   if (repositionRaf) return;
-  repositionRaf = requestAnimationFrame(repositionPinned);
+  repositionRaf = requestAnimationFrame(repositionOpen);
 }
 
-function bindPinnedListeners(): void {
-  if (pinnedListenersBound) return;
-  pinnedListenersBound = true;
+function bindOpenListeners(): void {
+  if (openListenersBound) return;
+  openListenersBound = true;
   document.addEventListener("pointerdown", onPointerDown, true);
   document.addEventListener("keydown", onKeyDown, true);
   window.addEventListener("resize", scheduleReposition);
   window.addEventListener("scroll", scheduleReposition, true);
 }
 
-function unbindPinnedListeners(): void {
-  if (!pinnedListenersBound) return;
-  pinnedListenersBound = false;
+function unbindOpenListeners(): void {
+  if (!openListenersBound) return;
+  openListenersBound = false;
   document.removeEventListener("pointerdown", onPointerDown, true);
   document.removeEventListener("keydown", onKeyDown, true);
   window.removeEventListener("resize", scheduleReposition);
@@ -387,8 +514,8 @@ function isHoverVisibleFor(target: Element): boolean {
   );
 }
 
-function isPinnedVisibleFor(target: Element): boolean {
-  return pinnedInstances.some(function (inst) {
+function isInteractiveVisibleFor(target: Element): boolean {
+  return openInstances.some(function (inst) {
     return inst.visible && inst.anchor === target;
   });
 }
@@ -397,15 +524,15 @@ function hideHoverFor(target: Element): void {
   if (isHoverVisibleFor(target)) animateOut(hoverInstance!);
 }
 
-function closePinnedFor(target: Element): void {
-  const existing = pinnedInstances.find(function (inst) {
+function closeForTarget(target: Element): void {
+  const existing = openInstances.find(function (inst) {
     return inst.visible && inst.anchor === target;
   });
-  if (existing) closePinnedInstance(existing, true);
+  if (existing) closeInteractiveInstance(existing, true, true);
 }
 
-function hasPinnedAnchor(target: Element): boolean {
-  return pinnedInstances.some(function (inst) {
+function hasOpenAnchor(target: Element): boolean {
+  return openInstances.some(function (inst) {
     return (
       inst.visible &&
       inst.anchor &&
@@ -414,31 +541,45 @@ function hasPinnedAnchor(target: Element): boolean {
   });
 }
 
-function openPinned(
+function openInteractive(
   target: Element,
   content: string,
-  kind: FloatingKind = "tooltip"
+  kind: FloatingKind = "tooltip",
+  options: FloatingLayoutOptions = {}
 ): void {
-  if (!content || isPinnedVisibleFor(target)) return;
-  createPinnedInstance(target, content, !isHoverVisibleFor(target), kind);
+  if (!content || isInteractiveVisibleFor(target)) return;
+  createInteractiveInstance(
+    target,
+    content,
+    !isHoverVisibleFor(target),
+    kind,
+    options
+  );
 }
 
-function togglePinned(
+function toggleInteractive(
   target: Element,
   content: string,
-  kind: FloatingKind = "tooltip"
+  kind: FloatingKind = "tooltip",
+  options: FloatingLayoutOptions = {}
 ): void {
   if (!content) return;
-  if (isPinnedVisibleFor(target)) {
+  if (isInteractiveVisibleFor(target)) {
     if (hoverInstance) animateOut(hoverInstance, true);
-    closePinnedFor(target);
+    closeForTarget(target);
     return;
   }
-  createPinnedInstance(target, content, !isHoverVisibleFor(target), kind);
+  createInteractiveInstance(
+    target,
+    content,
+    !isHoverVisibleFor(target),
+    kind,
+    options
+  );
 }
 
 export function showHoverFloating(target: Element, content: string): void {
-  if (!content || hasPinnedAnchor(target)) return;
+  if (!content || hasOpenAnchor(target)) return;
   showHoverInstance(target, content);
 }
 
@@ -447,16 +588,16 @@ export function hideHoverFloating(): void {
 }
 
 export function togglePinnedFloating(target: Element, content: string): void {
-  togglePinned(target, content);
+  toggleInteractive(target, content);
 }
 
 export function closeFloating(): void {
   if (hoverInstance) animateOut(hoverInstance, true);
-  closeAllPinned();
+  closeAllOpen();
 }
 
 export function isFloatingPinned(): boolean {
-  return pinnedInstances.some(function (inst) {
+  return openInstances.some(function (inst) {
     return inst.visible;
   });
 }
@@ -466,6 +607,14 @@ export interface FloatingCardOptions {
   content: string | (() => string);
   /** 点击时阻止默认行为，默认 true */
   preventDefault?: boolean;
+  /** 相对触发器的打开方向，默认 auto：优先下方，空间不足时翻转 */
+  placement?: FloatingPlacement;
+  /** 卡片与触发器的对齐方式，默认 start */
+  align?: FloatingAlign;
+  /** 卡片宽度，数字按 px 处理；默认由内容决定 */
+  width?: number | string;
+  /** 卡片无障碍标签，默认读取触发器 aria-label 或文本 */
+  ariaLabel?: string;
 }
 
 export interface FloatingCardHandle {
@@ -479,34 +628,70 @@ export interface FloatingCardHandle {
   destroy: () => void;
 }
 
+function triggerLabel(trigger: HTMLElement): string {
+  const aria = trigger.getAttribute("aria-label");
+  if (aria && aria.trim()) return aria.trim();
+  const text = (trigger.textContent || "").replace(/\s+/g, " ").trim();
+  return text || t("common.info");
+}
+
+function restoreAttribute(
+  el: HTMLElement,
+  name: string,
+  value: string | null
+): void {
+  if (value === null) el.removeAttribute(name);
+  else el.setAttribute(name, value);
+}
+
 // 将任意元素绑定为点击打开的浮层 Card；悬浮展示仍然使用 Tooltip
 export function bindFloatingCard(
   trigger: HTMLElement,
   options: FloatingCardOptions
 ): FloatingCardHandle {
   const preventDefault = options.preventDefault !== false;
+  const cardId = nextFloatingId("wb-floating-card");
+  const previousAttrs = {
+    haspopup: trigger.getAttribute("aria-haspopup"),
+    expanded: trigger.getAttribute("aria-expanded"),
+    controls: trigger.getAttribute("aria-controls")
+  };
   let content = options.content;
+
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", cardId);
 
   function text(): string {
     const value = typeof content === "function" ? content() : content;
     return value == null ? "" : String(value);
   }
 
+  function layoutOptions(): FloatingLayoutOptions {
+    return {
+      id: cardId,
+      ariaLabel: options.ariaLabel || triggerLabel(trigger),
+      placement: options.placement,
+      align: options.align,
+      width: options.width
+    };
+  }
+
   function open(): void {
-    openPinned(trigger, text(), "card");
+    openInteractive(trigger, text(), "card", layoutOptions());
   }
 
   function close(): void {
-    closePinnedFor(trigger);
+    closeForTarget(trigger);
   }
 
   function toggle(): void {
-    togglePinned(trigger, text(), "card");
+    toggleInteractive(trigger, text(), "card", layoutOptions());
   }
 
   const onClick = (event: MouseEvent): void => {
     if (preventDefault) event.preventDefault();
-    togglePinned(trigger, text(), "card");
+    toggleInteractive(trigger, text(), "card", layoutOptions());
   };
   trigger.addEventListener("click", onClick);
 
@@ -516,10 +701,10 @@ export function bindFloatingCard(
     close: close,
     toggle: toggle,
     isOpen: function () {
-      return isPinnedVisibleFor(trigger);
+      return isInteractiveVisibleFor(trigger);
     },
     isPinned: function () {
-      return isPinnedVisibleFor(trigger);
+      return isInteractiveVisibleFor(trigger);
     },
     setContent: function (next) {
       content = next;
@@ -527,6 +712,9 @@ export function bindFloatingCard(
     destroy: function () {
       trigger.removeEventListener("click", onClick);
       close();
+      restoreAttribute(trigger, "aria-haspopup", previousAttrs.haspopup);
+      restoreAttribute(trigger, "aria-expanded", previousAttrs.expanded);
+      restoreAttribute(trigger, "aria-controls", previousAttrs.controls);
     }
   };
 }

@@ -380,7 +380,7 @@ el.addEventListener("mouseleave", hideTooltip);
 配置 `tooltip.pinnable: true` 后，可以用 `pinTooltip` 固定 Tooltip：
 
 - 固定状态右上角显示关闭按钮，按钮绝对定位，不改变 Tooltip 宽度
-- 触发器添加 `data-wb-tooltip-pinned="true"` 并显示主题色轮廓
+- 触发器添加 `data-wb-floating-open="true"`（保留旧属性 `data-wb-tooltip-pinned="true"` 兼容）并显示主题色轮廓
 - 从同一触发器的悬浮预览切换为固定时不重播进入动画，固定期间该触发器不再显示悬浮预览
 - 点击外部每次只关闭最上层固定 Tooltip，按 `Esc` 也只关闭最上层
 - 固定状态恢复指针事件，内部按钮可交互，也可以继续嵌套悬浮 Tooltip
@@ -417,6 +417,23 @@ Card 只支持两种形态：
 - Tooltip：`showTooltip` / `hideTooltip`，只读悬浮小窗
 - 固定 Tooltip：`pinTooltip`，受 `tooltip.pinnable` 控制
 - 浮层 Card：`bindFloatingCard`，点击打开的可交互卡片
+
+`FloatingCardOptions`：
+
+- `content: string | (() => string)`：卡片内容，放入 `.wb-card-content`
+- `preventDefault?: boolean`：点击时阻止默认行为，默认 `true`
+- `placement?: "auto" \| "top" \| "bottom" \| "left" \| "right"`：打开方向，默认 `auto`，Card 优先下方并在空间不足时翻转
+- `align?: "start" \| "center" \| "end"`：与触发器的对齐方式，默认 `start`
+- `width?: number \| string`：卡片宽度，数字按 `px` 处理；默认由内容决定
+- `ariaLabel?: string`：卡片无障碍标签，默认读取触发器的 `aria-label` 或文本
+
+无障碍与关闭行为：
+
+- 触发器自动获得 `aria-haspopup="dialog"`、`aria-expanded` 和 `aria-controls`
+- 打开时焦点移入卡片内第一个可聚焦元素，没有可聚焦元素时聚焦卡片本身
+- 关闭后焦点回到触发器；点击外部关闭时不会抢占新点击目标的焦点
+- 关闭按钮使用 `.wb-floating-close`，同时保留 `.wb-tooltip-close` / `data-wb-tooltip-close` 兼容
+- 打开期间触发器添加 `data-wb-floating-open="true"`，同时保留 `data-wb-tooltip-pinned="true"` 兼容
 
 返回句柄包含 `trigger`、`open()`、`close()`、`toggle()`、`isOpen()`、`isPinned()`、`setContent()`、`destroy()`；点击外部、Esc 和关闭按钮沿用统一浮层关闭策略。
 

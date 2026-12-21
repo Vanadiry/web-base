@@ -538,7 +538,10 @@
       const floatingTrigger = document.getElementById("btn-floating-click");
       if (floatingTrigger) {
         wb.bindFloatingCard(floatingTrigger, {
-          content: floatingCardContent
+          content: floatingCardContent,
+          placement: "bottom",
+          align: "start",
+          width: 320
         });
       }
 

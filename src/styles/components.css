@@ -1213,12 +1213,14 @@ body.header-collapsed {
   padding-right: 1.5rem;
 }
 
+[data-wb-floating-open="true"],
 [data-wb-tooltip-pinned="true"] {
   outline: var(--wb-state-ring-width, 1px) solid
     var(--wb-state-ring, var(--wb-primary));
   outline-offset: var(--wb-state-ring-offset, 2px);
 }
 
+.wb-floating-close,
 .wb-tooltip-close {
   position: absolute;
   top: 6px;
@@ -1239,11 +1241,13 @@ body.header-collapsed {
     color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
+.wb-floating-close:hover,
 .wb-tooltip-close:hover {
   background: var(--wb-active);
   color: var(--wb-text);
 }
 
+.wb-floating-close img,
 .wb-tooltip-close img {
   display: block;
   width: 14px;
@@ -1252,10 +1256,12 @@ body.header-collapsed {
   transition: opacity var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
+.wb-floating-close:hover img,
 .wb-tooltip-close:hover img {
   opacity: 1;
 }
 
+html.light .wb-floating-close img,
 html.light .wb-tooltip-close img {
   filter: invert(1);
 }
@@ -1742,6 +1748,7 @@ html.light .wb-tooltip-close img {
   .wb-overlay,
   .wb-hover-lift,
   .wb-hover-border,
+  .wb-floating-close,
   .wb-tooltip-close,
   .wb-modal,
   .wb-modal-link-row,

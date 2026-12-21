@@ -154,6 +154,8 @@
 - Card 禁止悬浮触发；浮层 Card 只能点击打开，打开后可交互，点击触发器、外部、Esc 或关闭按钮关闭
 - 页面内评分卡等复杂内容使用 Card + `cardSection` + `cardDivider`
 - 顶栏按钮点击展示的内容使用浮层 Card；顶栏溢出内容后续使用可固定 Tooltip
+- 浮层 Card 支持显式 `placement`、`align`、`width`，默认优先在触发器下方左对齐，空间不足时自动翻转
+- 浮层 Card 触发器维护 `aria-haspopup`、`aria-expanded`、`aria-controls`；打开时聚焦卡片内容，关闭后归还触发器焦点
 
 ### Tooltip
 
@@ -164,7 +166,7 @@
 - 出现使用淡入与 4px 轻微位移，隐藏使用更短更直接的退出曲线
 - 悬浮模式保持不可交互，只用于查看；固定模式才恢复指针事件并显示右上角关闭按钮
 - 固定 Tooltip 可包含按钮等交互元素，内部可继续嵌套悬浮 Tooltip，点击外部或按 Esc 关闭
-- 固定触发器使用 `data-wb-tooltip-pinned` 标记并显示主题色轮廓，关闭按钮不占用额外宽度，悬浮预览切固定时不重播动画
+- 固定触发器使用 `data-wb-floating-open` 标记并显示主题色轮廓，同时保留 `data-wb-tooltip-pinned` 兼容；关闭按钮不占用额外宽度，悬浮预览切固定时不重播动画
 - 固定 Tooltip 支持多层嵌套，子层挂在父层内部按钮下并自动获得更高层级，关闭父层级联关闭子层
 - 点击外部每次只关闭最上层固定 Tooltip；其他浮层上的点击交给该浮层处理，不会连带关闭下层 Tooltip
 
