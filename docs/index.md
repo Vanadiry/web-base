@@ -8,11 +8,12 @@
 
 - [快速开始与接入](./getting-started.md)
 - [设计与视觉规范](./design.md)
-- [配置项](./config.md)
-- [主题与设计变量](./theme.md)
-- [多语言](./i18n.md)
+- [控件构成](./composition.md)
 - [组件与模块 API](./components.md)
 - [样式说明](./styles.md)
+- [主题与设计变量](./theme.md)
+- [配置项](./config.md)
+- [多语言](./i18n.md)
 - [工具函数](./utilities.md)
 
 ## 模块总览

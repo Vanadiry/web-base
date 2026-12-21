@@ -6,7 +6,7 @@
 
 - `tokens.css`：默认黑白灰主题、粉色（Pink）和葱绿（Miku Green）主题、`--wb-*` 变量及 Tailwind `@theme` 映射
 - `base.css`：页面骨架、焦点环、可选全局选中/光标/滚动条规则
-- `components.css`：Toast、弹窗关闭按钮、许可折叠项、加载条、顶栏动效、Switch、进度面板等
+- `components.css`：通用组件、控件表面、浮层、布局原语与响应式样式
 
 ## 基础布局
 
@@ -25,48 +25,14 @@
 
 ## 全局基础样式开关
 
-可通过 `configure({ style: ... })` 或 `applyStyleConfig()` 控制。默认全部开启（保持完整行为）：
+`configure({ style: ... })`、`applyStyleConfig()` 与 `<html>` 属性映射见 [配置项 § style](./config.md#style)。
 
-| 配置 | 默认 | 关闭后 | `<html>` 属性 |
-| --- | --- | --- | --- |
-| `disableSelection` | `true` | 恢复浏览器默认文本选中 | `data-wb-allow-selection` |
-| `customCursor` | `true` | 不覆盖光标 | `data-wb-native-cursor` |
-| `customScrollbar` | `true` | 使用浏览器原生滚动条 | `data-wb-native-scrollbar` |
-| `disableImageDrag` | `true` | 允许图片拖拽/默认选中 | `data-wb-allow-image-drag` |
+样式侧约定：
 
-CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则用 `:where()` 降低优先级，避免覆盖组件自身设置），所以：
-
-- 只引入 CSS 且不调用 `configure()` 时，默认行为仍然生效
-- 调用 `configure({ style: { customScrollbar: false } })` 会设置对应属性并关闭规则
-- SSR 场景下 `configure()` 不会访问不存在的 `document`，客户端可再次调用 `applyStyleConfig()`
-
-`.select-text` 是显式白名单；输入框、文本域、下拉框始终允许文本选中。`.thin-scroll` 是显式细滚动条类，始终可用；`.scrollbar-hidden` 可隐藏滚动条但保留滚动能力。两者都可独立于全局滚动条开关使用。
-
-内置弹窗、外部链接弹窗、进度面板、图片预览等操作按钮统一使用 `.wb-btn` 高度；图标按钮使用 `.wb-icon-btn`。可通过变量统一覆盖尺寸：
-
-```css
-:root {
-  --wb-control-height-xs: 1.5rem;
-  --wb-control-height: 2rem;
-  --wb-control-height-lg: 2.5rem;
-  --wb-control-padding-x-xs: 0.5rem;
-  --wb-control-padding-x: 0.625rem;
-  --wb-control-padding-x-lg: 1.25rem;
-  --wb-icon-button-size: 2rem;
-}
-```
-
-滚动条外观可通过 CSS 变量统一覆盖：
-
-```css
-:root {
-  --wb-scrollbar-size: 6px;
-  --wb-scrollbar-radius: 9999px;
-  --wb-scrollbar-track: transparent;
-  --wb-scrollbar-thumb: var(--wb-sub-dim);
-  --wb-scrollbar-thumb-hover: var(--wb-sub);
-}
-```
+- 只引入 CSS 且不调用 `configure()` 时，默认全局行为仍然生效
+- `.select-text` 是显式文本选中白名单；输入框、文本域、下拉框始终允许选中
+- `.thin-scroll` 是显式细滚动条类，始终可用；`.scrollbar-hidden` 隐藏滚动条但保留滚动能力
+- `.scroll-area` 负责组件内部的独立滚动，页面骨架滚动由 `#page-scroll` 负责
 
 ## 通用类名
 
@@ -118,7 +84,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-disclosure-title` / `.wb-disclosure-subtitle` / `.wb-disclosure-subline` / `.wb-disclosure-tag` | 折叠项标题、副标题、说明和右侧标签 |
 | `.wb-disclosure-toggle` / `.wb-disclosure-chevron` | 展开收起按钮与箭头 |
 | `.wb-disclosure-body` / `.wb-disclosure-body-inner` / `.wb-disclosure-body-content` | 折叠内容与展开收起高度动画 |
-| `.wb-card` | 通用卡片表面容器，支持 surface / input 等变体 |
+| `.wb-card` | 通用卡片表面容器，可组合行式、文本、复杂内容和表面修饰 |
 | `.wb-card-bordered` | 卡片静态外框预设，仅添加 `--wb-border-subtle` 外框 |
 | `.wb-card-elevated` | 卡片浮层阴影预设，仅添加 `--shadow-overlay` |
 | `.wb-card-overlay` | 覆盖层卡片表面预设：浮层外框 + 浮层阴影，弹窗和浮层 Card 复用 |
@@ -146,121 +112,26 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 
 ## 设计变量
 
-完整变量定义见 `src/styles/tokens.css`。常用变量：
+完整变量分组、主题覆盖和 Tailwind `@theme` 映射见 [主题与设计变量](./theme.md)。`components.css` 只消费 `--wb-*` 与 `--radius-*` 变量，不重复定义主题色值。
 
-```css
---wb-bg
---wb-surface
---wb-surface-alt
---wb-surface-raised
---wb-input
---wb-active / --wb-active-raised
---wb-overlay-bg / --wb-overlay-color / --wb-overlay-icon-size / --wb-overlay-border-width / --wb-overlay-border-color
---wb-hover-lift-distance / --wb-hover-border-color / --wb-hover-border-width
---wb-btn-underline-color / --wb-btn-underline-width / --wb-btn-underline-inset
---wb-state-ring / --wb-state-ring-width / --wb-state-ring-offset
---wb-text
---wb-sub
---wb-sub-dim
---wb-bord / --wb-bord-light / --wb-bord-mid / --wb-bord-strong / --wb-bord-xstrong
---wb-divider / --wb-border-subtle / --wb-border-floating / --wb-border-control
---wb-control-bg
---wb-primary / --wb-primary-solid / --wb-primary-bg / --wb-primary-glow
---wb-success / --wb-success-bg
---wb-warning / --wb-warning-bg
---wb-danger / --wb-danger-bg
---wb-toast-progress / --wb-toast-progress-bg
---wb-toast-success / --wb-toast-success-bg
---wb-toast-error / --wb-toast-error-bg
---wb-toast-warning / --wb-toast-warning-bg
---wb-scrim / --wb-scrim-soft
---radius-card / --radius-modal / --radius-control-xs / --radius-control / --radius-control-lg
---radius-chip / --radius-nested-min / --radius-pill
---wb-card-padding / --wb-card-bg
---wb-card-radius / --wb-card-border-width / --wb-card-border-color / --wb-card-shadow
---wb-card-font-size / --wb-card-title-size / --wb-card-line-height
---shadow-overlay
---wb-motion-fast / --wb-motion-base / --wb-motion-slow
---wb-ease-standard / --wb-ease-enter / --wb-ease-exit / --wb-ease-smooth
---wb-scrollbar-size / --wb-scrollbar-radius
---wb-scrollbar-track / --wb-scrollbar-thumb / --wb-scrollbar-thumb-hover
---wb-control-height-xs / --wb-control-height / --wb-control-height-lg
---wb-control-padding-x-xs / --wb-control-padding-x / --wb-control-padding-x-lg
---wb-icon-button-size
---wb-slider-height / --wb-slider-color
---wb-slider-track-height / --wb-slider-track-radius
---wb-slider-thumb-size / --wb-slider-thumb-radius
---wb-slider-fill
---wb-link-highlight-color / --wb-link-highlight-command-color
-```
+## 描边、层级与圆角
 
-默认主题为黑白灰，`:root` 对应深色中性色，`html.light` 对应浅色中性色；`pink` 和 `miku` 只覆盖强调色相关变量以及对应表面色。
+描边语义、层级和圆角体系见 [设计与视觉规范](./design.md#描边与层级) 与 [圆角体系](./design.md#圆角体系)。
 
-### Tailwind 映射
+- 控件圆角使用 `--radius-control-xs` / `--radius-control` / `--radius-control-lg`，在页面、卡片和弹窗中保持一致
+- `.wb-card` 使用 `--wb-card-radius`（默认 `--radius-card`）；`.wb-modal` 通过它覆盖为 `--radius-modal`
+- `.wb-concentric` 只计算 `--radius-nested` 供自定义嵌套面板使用，不覆盖内置控件圆角
 
-`tokens.css` 通过 Tailwind v4 `@theme` 映射：
-
-```css
---color-bg: var(--wb-bg);
---color-surface-alt: var(--wb-surface-alt);
---color-text: var(--wb-text);
---color-sub: var(--wb-sub);
---color-primary: var(--wb-primary);
---radius-card: 0.75rem;
---shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-```
-
-如果项目自行使用 Tailwind v4，可在项目主题中参考同样映射，或直接用 `var(--wb-*)` 编写样式。
-
-## 描边与层级
-
-描边按语义分层，避免所有块共用同一根 1px 线：
-
-| 变量 | 默认映射 | 用途 |
-| --- | --- | --- |
-| `--wb-divider` | `var(--wb-bord-light)` | 列表行、标题栏、底部操作区等分隔线 |
-| `--wb-border-subtle` | `var(--wb-bord-mid)` | 可选的低对比容器边缘 |
-| `--wb-border-floating` | `var(--wb-bord-mid)` | 弹窗、Tooltip 等浮层边缘 |
-| `--wb-border-control` | `var(--wb-bord-strong)` | 明确需要描边的控件，如 `.wb-btn-outline`、危险描边 |
-| `--wb-control-bg` | 深色 `rgba(255,255,255,0.08)` / 浅色 `rgba(0,0,0,0.06)` | 中性按钮的轻微填充背景 |
-
-使用原则：
-
-- 内容分组优先用间距、字号和背景色阶区分，不默认四边框
-- 分隔线只画在内容之间，不包围整个区块
-- 浮层才使用阴影；普通卡片默认不叠加明显边框和阴影，可按需使用 `.wb-card-bordered`、`.wb-card-elevated`、`.wb-card-overlay`
-- 卡片表面可通过 `--wb-card-bg`、`--wb-card-radius`、`--wb-card-border-width`、`--wb-card-border-color`、`--wb-card-shadow`、`--wb-card-padding` 局部覆盖
-- 中性按钮默认轻微填充，不用描边；需要描边时使用 `.wb-btn-outline`
-- 强调色、危险色边框只用于焦点、选中、错误、警告等真实状态
-
-## 嵌套圆角
-
-采用同心圆角（concentric corners）规则：外层圆角为 `R`，内层元素到外层对应边缘的间距为 `p` 时，内外圆角共享同一圆心，内层圆角为：
-
-```text
-r = max(最小圆角, R - p)
-```
-
-`web-base` 提供：
-
-- `.wb-concentric`：加在卡片/容器上，计算 `--radius-nested` 供自定义嵌套面板使用，不覆盖内置控件的圆角 token
-- `--radius-nested`：由容器计算出的自定义嵌套圆角（普通卡片用 `max(--radius-nested-min, --radius-card - --wb-card-padding)`，弹窗用 `--radius-modal` 作为外层圆角）
-- `--radius-modal`：弹窗圆角，默认 `0.875rem`（14px）
-- `--radius-control-xs` / `--radius-control` / `--radius-control-lg`：按钮与控件圆角，默认 `0.375rem`、`0.5rem`、`0.625rem`，分别对应 `6px`、`8px`、`10px`；在页面、卡片和弹窗内保持一致
-- `--radius-nested-min`：计算结果过小时的最小圆角兜底，默认 `0.375rem`
-- `--wb-card-padding`：容器内边距，默认 `1rem`，参与计算
-
-`.wb-modal` 已自动应用 `.wb-concentric`，可基于 `--radius-modal` 计算 `--radius-nested` 供自定义嵌套面板使用；内置按钮、关闭按钮、链接行、许可悬浮行和正文框始终使用自己的 `--radius-control*` 圆角，不会因为放入弹窗而突然变小或变大。
-
-自定义卡片可以使用同样的变量组合：
+自定义嵌套面板示例：
 
 ```css
 .my-card {
   padding: var(--wb-card-padding);
-  border-radius: var(--radius-card);
+  border-radius: var(--wb-card-radius, var(--radius-card));
+  --wb-concentric-outer-radius: var(--wb-card-radius, var(--radius-card));
   --radius-nested: max(
     var(--radius-nested-min),
-    calc(var(--radius-card) - var(--wb-card-padding))
+    calc(var(--wb-concentric-outer-radius) - var(--wb-card-padding))
   );
 }
 .my-card .child-panel {

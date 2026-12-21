@@ -61,13 +61,18 @@ disposeTheme(); // 移除系统主题监听
 - 状态色：`--wb-success`、`--wb-success-bg`、`--wb-warning`、`--wb-warning-bg`、`--wb-danger`、`--wb-danger-bg`（`--wb-danger` 会随主题色调整：默认红色、粉色偏玫红、葱绿偏珊瑚红；`--wb-toast-error` 复用 `--wb-danger`）
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
-- 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
+- 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
 - 卡片表面：`--wb-card-padding`、`--wb-card-radius`、`--wb-card-border-width`、`--wb-card-border-color`、`--wb-card-bg`、`--wb-card-shadow`
 - 卡片文字：`--wb-card-font-size`、`--wb-card-title-size`、`--wb-card-line-height`
-- 遮罩：`--wb-overlay-bg`、`--wb-overlay-color`、`--wb-overlay-icon-size`、`--wb-overlay-border-width`、`--wb-overlay-border-color`
+- 遮罩与悬浮：`--wb-overlay-bg`、`--wb-overlay-color`、`--wb-overlay-icon-size`、`--wb-overlay-border-width`、`--wb-overlay-border-color`、`--wb-hover-lift-distance`、`--wb-hover-border-color`、`--wb-hover-border-width`
+- 按钮：`--wb-btn-underline-color`、`--wb-btn-underline-width`、`--wb-btn-underline-inset`
 - 状态轮廓：`--wb-state-ring`、`--wb-state-ring-width`、`--wb-state-ring-offset`
 - 动效：`--wb-motion-fast`（`120ms`）、`--wb-motion-base`（`200ms`）、`--wb-motion-slow`（`300ms`）、`--wb-ease-standard`、`--wb-ease-enter`、`--wb-ease-exit`、`--wb-ease-smooth`
 - 控件尺寸：`--wb-control-height-xs`、`--wb-control-height`、`--wb-control-height-lg`、`--wb-control-padding-x-xs`、`--wb-control-padding-x`、`--wb-control-padding-x-lg`、`--wb-icon-button-size`（默认跟随 `--wb-control-height`）
+- 滚动条：`--wb-scrollbar-size`、`--wb-scrollbar-radius`、`--wb-scrollbar-track`、`--wb-scrollbar-thumb`、`--wb-scrollbar-thumb-hover`
+- 顶栏：`--topbar-h`、`--wb-topbar-padding-x`、`--wb-topbar-group-gap`、`--wb-topbar-item-gap`、`--safe-top/right/bottom/left`
+- 滑动条：`--wb-slider-height`、`--wb-slider-track-height`、`--wb-slider-track-radius`、`--wb-slider-thumb-size`、`--wb-slider-thumb-radius`、`--wb-slider-color`、`--wb-slider-fill`
+- 链接高亮：`--wb-link-highlight-color`、`--wb-link-highlight-command-color`
 - 响应式断点：`--breakpoint-md: 800px`
 
 `tokens.css` 同时通过 Tailwind `@theme` 将变量映射为 `--color-*`，例如 `--color-bg: var(--wb-bg)`，因此可以使用 `bg-bg`、`bg-surface-alt`、`text-text`、`text-sub`、`border-bord`、`text-primary` 等工具类。

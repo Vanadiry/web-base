@@ -2,7 +2,7 @@
 
 > 本文由AI生成。
 
-本文档记录 `web-base` 的视觉语言、token 约定和组件规则，供开发和接入时遵循。
+本文档记录 `web-base` 的视觉语言、token 约定和控件视觉规则，供开发和接入时遵循。
 
 ## 设计原则
 
@@ -120,7 +120,7 @@
 - 高度只从以上档位选择，不按页面另写高度
 - 图标按钮与普通按钮共用高度档位，不再按使用位置单独定义尺寸
 - 顶栏文字导航和图标动作直接复用 `.wb-btn .wb-btn-ghost`，不单独定义顶栏按钮尺寸
-- 顶栏布局按 macOS 工具栏思路组织：相关按钮放入 `.wb-topbar-group`，组间使用 `.wb-topbar-spacer` 或 `.wb-topbar-separator`，间距由 `--wb-topbar-*` 变量统一控制，不在单个元素上写特例 margin
+- 顶栏布局按桌面工具栏思路组织：相关按钮放入 `.wb-topbar-group`，组间使用 `.wb-topbar-spacer` 或 `.wb-topbar-separator`，间距由 `--wb-topbar-*` 变量统一控制，不在单个元素上写特例 margin
 - 顶栏收起能力同时支持 DOM 收起按钮和编程 API，可按单个、指定或全部顶栏收起/展开，且没有收起按钮时也可以编程收起
 - 每个收起的顶栏都有独立恢复指示条；全部顶栏收起且开启合并时可合并为一个指示条，点击恢复全部
 - `.wb-btn-square` 将按钮锁定为宽高相等的方形并清空内边距；可用 `--wb-btn-width` / `--wb-btn-height` 手动固定尺寸，图片内容使用 `<img>`，支持 SVG、PNG、JPG、WebP、GIF、APNG 等任意图片及动态图片，在方形按钮内铺满并按 `object-fit: cover` 裁切
@@ -128,29 +128,10 @@
 - 按钮或媒体表面遮罩使用 `.wb-overlay`，默认在 hover、focus-visible、`.is-active` 或 `aria-pressed="true"` 时显示，可叠加任意图标或动态图片，通过 `buttonOverlay()` 生成
 - 遮罩与状态边框分离：遮罩负责覆盖层内容与内描边，固定 Tooltip 等状态通过 `--wb-state-ring*` 共享状态轮廓
 - 可点击卡片和按钮的悬浮反馈拆成两个独立效果：`.wb-hover-lift` 负责向上平移 2px，`.wb-hover-border` 负责主题色外框；两者可单独或组合附加到任意按钮、卡片或容器
-- 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
-- 按钮在页面、卡片和弹窗内保持同一组尺寸圆角：`6px` / `8px` / `10px`
+- 按钮与图标按钮圆角随尺寸分为 `6px`、`8px`、`10px`，并在页面、卡片和弹窗内保持一致
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`
 
-## 组件规则
-
-### Modal
-
-- 结构：卡片 + 可选标题栏 + body + 可选 footer；尺寸 `sm` 440px / `md` 520px / `lg` 800px / `fill` 85vh
-- 卡片：`surface-alt` 背景 + 浮层阴影 + 低对比浮层边缘；body 内滚动使用细滚动条
-- header/footer 分隔线默认关闭，通过 `headerDivider` / `footerDivider` 开启，或使用 `modalDivider()`
-- 关闭按钮统一使用叉号 `.modal-close`
-- 弹窗内按钮等内置控件保持自身尺寸圆角，不强制和外层弹窗圆角等大；自定义嵌套面板可使用 `--radius-nested`
-
-### Toast
-
-- 右下角固定堆叠，默认 `maxVisible: 100`
-- 使用专用阴影 `.toast-card`，不用大范围 `shadow-overlay`，避免视口边缘硬切
-- 新 Toast 滑入，已有 Toast 平滑上移让位；关闭时剩余 Toast 平滑下移补位
-- 支持合并计数、进度条、倒计时、`done()` 状态切换、不可见时暂停倒计时
-- 超出视口时内部滚动并隐藏滚动条；默认 `overflow: visible`，仅 `.is-scrollable` 时启用滚动
-
-### Card 文字层级
+## 卡片文字层级
 
 - 卡片标题、复杂卡片区块标题使用 14px / `--wb-text` / 600 字重
 - 卡片正文、说明、副标题、详情和文本卡片统一使用 12px / `--wb-sub` / 1.6 行高
@@ -158,71 +139,15 @@
 - `.wb-card-bordered`、`.wb-card-elevated`、`.wb-card-overlay` 只改变卡片表面，不改变文字层级
 - 按钮、控件使用 13px，卡片正文不使用 11px 或 13px 等零散字号
 
-### Card 与 Tooltip
+## 控件视觉约束
 
-- Tooltip 是小型信息展示层，保持紧凑样式，支持悬浮只读与固定模式，不承载复杂卡片表面
-- Card 是内容卡片，可以作为页面内静态元素，也可以作为点击打开的浮层
-- Card 禁止悬浮触发；浮层 Card 只能点击打开，打开后可交互，点击触发器、外部、Esc 或关闭按钮关闭
-- 页面内评分卡等复杂内容使用 Card + `cardSection` + `cardDivider`
-- 顶栏按钮点击展示的内容使用浮层 Card；顶栏溢出内容后续使用可固定 Tooltip
-- 浮层 Card 支持显式 `placement`、`align`、`width`，默认优先在触发器下方左对齐，空间不足时自动翻转
-- 浮层 Card 触发器维护 `aria-haspopup`、`aria-expanded`、`aria-controls`；打开时聚焦卡片内容，关闭后归还触发器焦点
-
-### Tooltip
-
-- 保持小型信息展示定位，与 Card 的内容卡片样式区分
-- 支持标题、小标题、正文、全宽分隔线、链接行组合
-- 分隔线横跨 Tooltip 左右边缘；链接只做普通展示，不提供悬浮、点击、下划线效果
-- 自动处理视口边界翻转和长内容换行
-- 出现使用淡入与 4px 轻微位移，隐藏使用更短更直接的退出曲线
-- 悬浮模式保持不可交互，只用于查看；固定模式才恢复指针事件并显示右上角关闭按钮
-- 固定 Tooltip 可包含按钮等交互元素，内部可继续嵌套悬浮 Tooltip，点击外部或按 Esc 关闭
-- 固定触发器使用 `data-wb-floating-open` 标记并显示主题色轮廓，同时保留 `data-wb-tooltip-pinned` 兼容；关闭按钮不占用额外宽度，悬浮预览切固定时不重播动画
-- 固定 Tooltip 支持多层嵌套，子层挂在父层内部按钮下并自动获得更高层级，关闭父层级联关闭子层
-- 点击外部每次只关闭最上层固定 Tooltip；其他浮层上的点击交给该浮层处理，不会连带关闭下层 Tooltip
-
-### Switch 与 Slider
-
-- `.switch-input` 用固定定位隐藏，避免 `sr-only` 在滚动容器内撑出根页面滚动；圆角变量 `--wb-switch-radius` / `--wb-switch-thumb-radius`
-- Slider 使用原生 `input[type=range]`，API 为 `sliderHtml` / `syncSlider` / `bindSlider`
-- Slider 变量：`--wb-slider-height`、`--wb-slider-track-height`、`--wb-slider-track-radius`、`--wb-slider-thumb-size`、`--wb-slider-thumb-radius`、`--wb-slider-color`、`--wb-slider-fill`
-
-### 滚动区域
-
-- `.scroll-area` 负责独立滚动、`min-height: 0`、`overscroll-behavior: contain`
-- `.scroll-area-thin` / `.scroll-area-hidden` 控制滚动条；需要圆角/背景时套 `.scroll-area-frame`
-- 滚动条变量：`--wb-scrollbar-size`、`--wb-scrollbar-radius`、`--wb-scrollbar-track`、`--wb-scrollbar-thumb`、`--wb-scrollbar-thumb-hover`
-
-### 折叠项与文本框
-
-- 折叠项由列表、头部、主体三层组成，支持标题、副标题、说明、右侧标签和可选标题链接/按钮
-- 头部整行可点击，标题链接/按钮点击不触发展开；展开内容使用 `inert` 防止折叠时被聚焦
-- 展开收起使用 `grid-template-rows` 高度过渡，箭头同步旋转，减少动效时跳过动画
-- 卡片统一使用 `.wb-card`：搜索/列表结果是 `.wb-card-row`，许可正文等纯文本是 `.wb-text-box`
-- 行式卡片支持媒体/图标、标题、副标题、详情、右侧指标和整卡链接或回调
-- 文本卡片支持独立滚动、最大高度、任意文本/html 和可选的 `highlightText` 关键词高亮
-- 高亮先转义文本再包裹 `.wb-text-highlight`，不直接拼接未转义内容
-
-### Footer
-
-- 使用语义化 `<footer>` 和 `.wb-footer`，顶部使用 `--wb-divider` 分隔线，不使用 Card 阴影或背景
-- 标题 `.wb-footer-title`、普通说明 `.wb-footer-text`、元信息行 `.wb-footer-row`
-- 元信息项自动用 `.wb-footer-separator` 分隔，窄屏自动换行
-- 操作使用 `.wb-footer-link` 文字样式，套用 `<button>` 或 `<a>`，不使用完整按钮高度
-- 不内置版本、许可、仓库等业务字段，由调用方传入内容和 `data-footer-action` 回调
-
-### 第三方许可
-
-- 许可弹窗由 `createModal`、`disclosureItem`、`textBox`、`scroll-area` 组合而成
-- 列表行、作者、副标题、许可标签、来源按钮和折叠箭头使用通用折叠项布局
-- 正文框使用 `--wb-input` 底色，过长时内部滚动并裁剪圆角
-
-### 链接与命令高亮
-
-- `highlightLink(text, options)`：`kind: "url" | "command" | "path"`；`hostOnly` 只高亮域名，`tone: "success"` 使用成功色
-- `url` 高亮域名 + 路径最后一段文件名；`command` 高亮首个非空白单词；`path` 高亮文件名
-- 高亮类：`.wb-link-highlight` / `.wb-link-highlight-success`
-- 弹窗链接行、Tooltip 链接行均可复用
+- 控件由表面原语、结构和行为控制器组合而成，完整构成见 [控件构成](./composition.md)
+- Card 只负责表面；Modal 与浮层 Card 复用 Card 表面，但分别保留自己的布局、定位、关闭和焦点行为
+- Tooltip 使用独立的小型信息表面，不承载 Card 内容；Card 只能是静态元素或点击打开的浮层
+- Modal / 浮层 Card / Toast / Tooltip 等浮层使用语义阴影；普通卡片默认无外框、无阴影，需要时显式使用表面修饰
+- 控件在页面、卡片和弹窗内保持自身尺寸圆角，不因外层容器改变
+- 顶栏、页脚、弹窗 body 和 Card 内容都由项目传入，库只提供结构、样式和交互
+- 顶栏布局按桌面工具栏思路组织，具体 API 见 [组件与模块 API](./components.md)
 
 ## 浮层层级与组合
 

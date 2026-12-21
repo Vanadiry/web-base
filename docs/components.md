@@ -2,7 +2,7 @@
 
 > 本文由AI生成。
 
-所有模块都从包入口导出：
+所有模块都从包入口导出。控件由哪些表面、结构和行为组合而成，见 [控件构成](./composition.md)；视觉规范见 [设计与视觉规范](./design.md)。
 
 ```ts
 import { showModal, confirmDialog, showSuccess, createProgressPanel } from "@vanadiry/web-base";
@@ -63,9 +63,7 @@ const modal = createModal({
 - `ariaLabel?`：无标题时的无障碍标签
 - `headerDivider?` / `footerDivider?`：是否显示标题栏底部 / 底部操作区顶部分隔线，默认均为 `false`
 
-弹窗对话框同时组合 `.wb-card` 与 `.wb-card-overlay` 表面类：背景、边框、圆角、阴影和内边距由 Card 提供；`.wb-modal` 只保留尺寸、布局、内容滚动结构，以及将 `--wb-card-radius`、`--wb-card-border-color`、`--wb-card-shadow` 覆盖为弹窗值的职责。
-
-弹窗卡片会自动带上 `.wb-concentric`，并基于 `--radius-modal` 计算 `--radius-nested` 供自定义嵌套面板使用；内置按钮、关闭按钮、链接行和正文框保持各自的 `--radius-control*` 圆角，在页面、卡片和弹窗中保持一致。`--radius-modal` 默认 `0.875rem`（14px），普通卡片仍使用 `--radius-card`（默认 `12px`）。
+弹窗对话框组合 `.wb-card wb-card-overlay wb-modal wb-concentric`：Card 提供背景、边框、圆角、阴影和内边距；`.wb-modal` 负责尺寸、布局、内容滚动结构，并将 `--wb-card-radius` 覆盖为 `--radius-modal`（默认 `0.875rem`）。内置按钮、关闭按钮、链接行和正文框保持各自的 `--radius-control*` 圆角；`--radius-nested` 仅用于自定义嵌套面板。完整构成见 [控件构成 § Modal](./composition.md#modal)。
 
 分隔线默认不显示。可以按需开关，也可以把分隔线当成独立内容块插入：
 
