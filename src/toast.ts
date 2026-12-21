@@ -412,7 +412,6 @@ export function createToast(options: ToastOptions): ToastHandle {
   let remainingMs = 0;
   let startedAt = 0;
   let countdownOnDone: (() => void) | null = null;
-  let barRaf = 0;
   let hovered = false;
   let focused = false;
   let visible = true;
@@ -444,7 +443,7 @@ export function createToast(options: ToastOptions): ToastHandle {
       clearTimeout(timer);
       timer = null;
     }
-    stopBarLoop();
+    barFill.style.transition = "none";
     document.removeEventListener("visibilitychange", onVisibilityChange);
     if (prefersReducedMotion()) {
       cleanup();
@@ -496,36 +495,35 @@ export function createToast(options: ToastOptions): ToastHandle {
     }
   }
 
-  function stopBarLoop(): void {
-    if (barRaf) {
-      cancelAnimationFrame(barRaf);
-      barRaf = 0;
-    }
+  function clampRatio(value: number): number {
+    return Math.max(0, Math.min(1, value));
   }
 
-  function renderCountdown(): void {
+  function paintCountdown(ratio: number): void {
     barFill.style.transition = "none";
+    barFill.style.transform = "scaleX(" + clampRatio(ratio) + ")";
+  }
+
+  function pinCountdown(): void {
     if (prefersReducedMotion()) {
-      barFill.style.transform = "scaleX(1)";
+      paintCountdown(1);
       return;
     }
-    let rem = remainingMs;
-    if (timer) {
-      rem = Math.max(0, remainingMs - (Date.now() - startedAt));
-    }
-    let ratio = countdownMs > 0 ? rem / countdownMs : 0;
-    ratio = Math.max(0, Math.min(1, ratio));
-    barFill.style.transform = "scaleX(" + ratio + ")";
+    paintCountdown(countdownMs > 0 ? remainingMs / countdownMs : 0);
   }
 
-  function startBarLoop(): void {
-    if (prefersReducedMotion() || barRaf || barMode !== "countdown") return;
-    barRaf = requestAnimationFrame(function tick() {
-      barRaf = 0;
-      if (closed || barMode !== "countdown") return;
-      renderCountdown();
-      if (timer) barRaf = requestAnimationFrame(tick);
-    });
+  function playCountdown(): void {
+    if (prefersReducedMotion()) {
+      paintCountdown(1);
+      return;
+    }
+    const ratio = clampRatio(countdownMs > 0 ? remainingMs / countdownMs : 0);
+    paintCountdown(ratio);
+    // 提交起始位置后再切换为线性过渡，避免从上一状态跳变
+    void barFill.offsetWidth;
+    barFill.style.transition =
+      "transform " + Math.max(0, remainingMs) + "ms linear";
+    barFill.style.transform = "scaleX(0)";
   }
 
   function finishCountdown(): void {
@@ -551,8 +549,8 @@ export function createToast(options: ToastOptions): ToastHandle {
           timer = null;
           finishCountdown();
         }, remainingMs);
+        playCountdown();
       }
-      startBarLoop();
     } else {
       if (timer) {
         remainingMs -= Date.now() - startedAt;
@@ -560,8 +558,7 @@ export function createToast(options: ToastOptions): ToastHandle {
         clearTimeout(timer);
         timer = null;
       }
-      stopBarLoop();
-      if (barMode === "countdown") renderCountdown();
+      if (barMode === "countdown") pinCountdown();
       if (countdownMs > 0 && remainingMs <= 0) finishCountdown();
     }
   }
@@ -580,7 +577,6 @@ export function createToast(options: ToastOptions): ToastHandle {
       clearTimeout(timer);
       timer = null;
     }
-    stopBarLoop();
     countdownMs = 0;
     remainingMs = 0;
     countdownOnDone = null;
@@ -596,13 +592,12 @@ export function createToast(options: ToastOptions): ToastHandle {
       clearTimeout(timer);
       timer = null;
     }
-    stopBarLoop();
     countdownMs = secs * 1000;
     remainingMs = countdownMs;
     startedAt = 0;
     countdownOnDone = typeof onDone === "function" ? onDone : null;
     showBar("countdown");
-    renderCountdown();
+    pinCountdown();
     armCountdown();
   }
 
@@ -612,7 +607,6 @@ export function createToast(options: ToastOptions): ToastHandle {
       clearTimeout(timer);
       timer = null;
     }
-    stopBarLoop();
     if (autoCloseSec > 0) {
       startCountdown(autoCloseSec);
       return;
@@ -622,6 +616,7 @@ export function createToast(options: ToastOptions): ToastHandle {
     startedAt = 0;
     countdownOnDone = null;
     barMode = "";
+    barFill.style.transition = "none";
     bar.classList.remove("is-active");
   }
 
