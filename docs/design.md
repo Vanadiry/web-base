@@ -68,9 +68,10 @@
 | `--radius-pill` | `9999px` | Switch、进度条、胶囊元素 |
 | `--wb-card-padding` | `1rem`（16px） | 卡片内边距，参与嵌套计算 |
 
-- `.wb-concentric` 计算 `--radius-nested = max(--radius-nested-min, 外层圆角 - --wb-card-padding)`，并把内部三档控件圆角 `--radius-control-xs`、`--radius-control`、`--radius-control-lg` 都映射为 `--radius-nested`
-- 弹窗 `.wb-modal` 自动以 `--radius-modal` 作为外层圆角
-- 弹窗内按钮、关闭按钮、链接行、许可行、正文框继承同心圆角；页面独立按钮按尺寸使用三档控件圆角
+- `.wb-concentric` 计算 `--radius-nested = max(--radius-nested-min, 外层圆角 - --wb-card-padding)`，供自定义嵌套面板使用
+- 内置按钮、图标按钮、关闭按钮、链接行、正文框等控件始终使用 `--radius-control-xs`、`--radius-control`、`--radius-control-lg` 三档尺寸圆角，不因位于卡片或弹窗内而改变
+- 弹窗 `.wb-modal` 自动以 `--radius-modal` 作为外层圆角，并基于它计算 `--radius-nested`
+- 同一个控件在页面、卡片和弹窗中保持一致圆角；需要贴合自定义外层时显式使用 `--radius-nested`
 - 计算结果小于 `--radius-nested-min` 时必须回退到最小值，不能压成直角
 - 仅使用 CSS `border-radius` 圆弧，不依赖 squircle
 
@@ -128,7 +129,7 @@
 - 遮罩与状态边框分离：遮罩负责覆盖层内容与内描边，固定 Tooltip 等状态通过 `--wb-state-ring*` 共享状态轮廓
 - 可点击卡片和按钮的悬浮反馈拆成两个独立效果：`.wb-hover-lift` 负责向上平移 2px，`.wb-hover-border` 负责主题色外框；两者可单独或组合附加到任意按钮、卡片或容器
 - 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
-- 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
+- 按钮在页面、卡片和弹窗内保持同一组尺寸圆角：`6px` / `8px` / `10px`
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`
 
 ## 组件规则
@@ -139,7 +140,7 @@
 - 卡片：`surface-alt` 背景 + 浮层阴影 + 低对比浮层边缘；body 内滚动使用细滚动条
 - header/footer 分隔线默认关闭，通过 `headerDivider` / `footerDivider` 开启，或使用 `modalDivider()`
 - 关闭按钮统一使用叉号 `.modal-close`
-- 弹窗内同类元素使用同心圆角，不和外层弹窗圆角等大
+- 弹窗内按钮等内置控件保持自身尺寸圆角，不强制和外层弹窗圆角等大；自定义嵌套面板可使用 `--radius-nested`
 
 ### Toast
 

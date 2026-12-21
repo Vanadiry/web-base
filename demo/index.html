@@ -134,8 +134,8 @@
                     <h3 class="wb-section-title-label">小标题预览</h3>
                   </div>
                   <div class="demo-hint" style="margin-top: 0">
-                    容器内控件使用同心圆角，内层圆角为外层圆角减去卡片内边距，且不低于最小圆角；独立控件仍使用
-                    --radius-control。
+                    容器内控件保持自身尺寸圆角，不因位于卡片或弹窗内而改变；需要贴合自定义外层时，可使用
+                    --radius-nested 计算嵌套面板圆角。
                   </div>
                 </div>
               </div>
@@ -282,7 +282,7 @@
         const modalNested = Math.max(min, modal - padding);
         const cardNested = Math.max(min, card - padding);
         hint.textContent =
-          "弹窗内嵌套圆角 " +
+          "弹窗内自定义嵌套圆角 " +
           modalNested +
           "px = max(" +
           min +
@@ -291,7 +291,7 @@
           " - " +
           padding +
           ")" +
-          "；卡片内嵌套圆角 " +
+          "；卡片内自定义嵌套圆角 " +
           cardNested +
           "px = max(" +
           min +

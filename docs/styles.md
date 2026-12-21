@@ -243,14 +243,14 @@ r = max(最小圆角, R - p)
 
 `web-base` 提供：
 
-- `.wb-concentric`：加在卡片/容器上，让内部使用 `--radius-control*` 的控件、行背景、子框自动改为同心圆角
-- `--radius-nested`：由容器计算出的嵌套圆角（普通卡片用 `max(--radius-nested-min, --radius-card - --wb-card-padding)`，弹窗用 `--radius-modal` 作为外层圆角）
+- `.wb-concentric`：加在卡片/容器上，计算 `--radius-nested` 供自定义嵌套面板使用，不覆盖内置控件的圆角 token
+- `--radius-nested`：由容器计算出的自定义嵌套圆角（普通卡片用 `max(--radius-nested-min, --radius-card - --wb-card-padding)`，弹窗用 `--radius-modal` 作为外层圆角）
 - `--radius-modal`：弹窗圆角，默认 `0.875rem`（14px）
-- `--radius-control-xs` / `--radius-control` / `--radius-control-lg`：独立按钮与控件圆角，默认 `0.375rem`、`0.5rem`、`0.625rem`，分别对应 `6px`、`8px`、`10px`
+- `--radius-control-xs` / `--radius-control` / `--radius-control-lg`：按钮与控件圆角，默认 `0.375rem`、`0.5rem`、`0.625rem`，分别对应 `6px`、`8px`、`10px`；在页面、卡片和弹窗内保持一致
 - `--radius-nested-min`：计算结果过小时的最小圆角兜底，默认 `0.375rem`
 - `--wb-card-padding`：容器内边距，默认 `1rem`，参与计算
 
-`.wb-modal` 已自动应用 `.wb-concentric`，所以弹窗内按钮、关闭按钮、链接行、许可悬浮行和正文框会使用基于 `--radius-modal` 的嵌套圆角，而不是和弹窗圆角相同；独立放在页面上的控件仍使用对应控件圆角，按钮按尺寸分为 `--radius-control-xs`、`--radius-control`、`--radius-control-lg`。
+`.wb-modal` 已自动应用 `.wb-concentric`，可基于 `--radius-modal` 计算 `--radius-nested` 供自定义嵌套面板使用；内置按钮、关闭按钮、链接行、许可悬浮行和正文框始终使用自己的 `--radius-control*` 圆角，不会因为放入弹窗而突然变小或变大。
 
 自定义卡片可以使用同样的变量组合：
 

@@ -65,7 +65,7 @@ const modal = createModal({
 
 弹窗对话框同时组合 `.wb-card` 与 `.wb-card-overlay` 表面类：背景、边框、圆角、阴影和内边距由 Card 提供；`.wb-modal` 只保留尺寸、布局、内容滚动结构，以及将 `--wb-card-radius`、`--wb-card-border-color`、`--wb-card-shadow` 覆盖为弹窗值的职责。
 
-弹窗卡片会自动带上 `.wb-concentric`，内部使用 `--radius-control` 的按钮、关闭按钮、链接行、许可行等会根据 `max(--radius-nested-min, --radius-modal - --wb-card-padding)` 计算同心圆角。`--radius-modal` 默认 `0.875rem`（14px），普通卡片仍使用 `--radius-card`（默认 `12px`）。
+弹窗卡片会自动带上 `.wb-concentric`，并基于 `--radius-modal` 计算 `--radius-nested` 供自定义嵌套面板使用；内置按钮、关闭按钮、链接行和正文框保持各自的 `--radius-control*` 圆角，在页面、卡片和弹窗中保持一致。`--radius-modal` 默认 `0.875rem`（14px），普通卡片仍使用 `--radius-card`（默认 `12px`）。
 
 分隔线默认不显示。可以按需开关，也可以把分隔线当成独立内容块插入：
 

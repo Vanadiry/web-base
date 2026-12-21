@@ -62,7 +62,8 @@ disposeTheme(); // 移除系统主题监听
 - Toast 状态色：`--wb-toast-progress`、`--wb-toast-progress-bg`、`--wb-toast-success`、`--wb-toast-success-bg`、`--wb-toast-error`、`--wb-toast-error-bg`、`--wb-toast-warning`、`--wb-toast-warning-bg`
 - 遮罩：`--wb-scrim`、`--wb-scrim-soft`
 - 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
-- 卡片内边距：`--wb-card-padding`（默认 `1rem`，参与嵌套圆角计算）
+- 卡片表面：`--wb-card-padding`、`--wb-card-radius`、`--wb-card-border-width`、`--wb-card-border-color`、`--wb-card-bg`、`--wb-card-shadow`
+- 卡片文字：`--wb-card-font-size`、`--wb-card-title-size`、`--wb-card-line-height`
 - 遮罩：`--wb-overlay-bg`、`--wb-overlay-color`、`--wb-overlay-icon-size`、`--wb-overlay-border-width`、`--wb-overlay-border-color`
 - 状态轮廓：`--wb-state-ring`、`--wb-state-ring-width`、`--wb-state-ring-offset`
 - 动效：`--wb-motion-fast`（`120ms`）、`--wb-motion-base`（`200ms`）、`--wb-motion-slow`（`300ms`）、`--wb-ease-standard`、`--wb-ease-enter`、`--wb-ease-exit`、`--wb-ease-smooth`
