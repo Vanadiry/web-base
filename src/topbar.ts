@@ -35,8 +35,17 @@ export interface TopbarOptions {
   collapseHeight?: number;
 }
 
+interface TopbarController {
+  root: HTMLElement;
+  collapse: () => void;
+  expand: () => void;
+  toggle: () => void;
+  isCollapsed: () => boolean;
+}
+
 let topbarSeq = 0;
 let topbarInstanceCount = 0;
+const topbarControllers: TopbarController[] = [];
 
 function resolveRoots(value: TopbarOptions["root"]): HTMLElement[] {
   if (typeof document === "undefined") return [];
@@ -153,109 +162,206 @@ function initSingleTopbar(
     });
   }
 
-  // 高度不足时手动收起单个顶栏
+  // 顶栏收起控制器：DOM 收起按钮和编程 API 共用
   const shell = resolveShell(tb, options.shell);
+  shell.classList.add("header-shell");
   const collapseBtn = resolveElement(
     tb,
     options.collapseButton,
     options.collapseButtonId || "header-collapse-btn"
   );
-  if (collapseBtn) {
-    shell.classList.add("header-shell");
-    let restore = resolveElement(
+  let restoreEl: HTMLButtonElement | null = null;
+  let collapsed = false;
+  let animating = false;
+  let animTimer = 0;
+
+  function ensureRestore(): HTMLButtonElement {
+    if (restoreEl) return restoreEl;
+    restoreEl = resolveElement(
       tb,
       options.restoreButton,
       options.restoreButtonId
     ) as HTMLButtonElement | null;
-    if (!restore) {
-      restore = shell.querySelector<HTMLButtonElement>(
+    if (!restoreEl) {
+      restoreEl = shell.querySelector<HTMLButtonElement>(
         ".header-restore, #header-restore"
       );
     }
-    if (!restore) {
-      restore = document.createElement("button");
-      restore.type = "button";
+    if (!restoreEl) {
+      restoreEl = document.createElement("button");
+      restoreEl.type = "button";
       if (options.restoreButtonId) {
-        restore.id =
+        restoreEl.id =
           rootsCount === 1
             ? options.restoreButtonId
             : options.restoreButtonId + "-" + (index + 1);
       } else if (rootsCount === 1 && tb.id === "topbar") {
-        restore.id = "header-restore";
+        restoreEl.id = "header-restore";
       }
-      restore.setAttribute("aria-label", expandLabel);
-      restore.setAttribute("title", expandLabel);
-      restore.innerHTML = "<span></span>";
-      shell.insertBefore(restore, shell.firstChild);
+      restoreEl.setAttribute("aria-label", expandLabel);
+      restoreEl.setAttribute("title", expandLabel);
+      restoreEl.innerHTML = "<span></span>";
+      shell.insertBefore(restoreEl, shell.firstChild);
     }
-    restore.classList.add("header-restore");
+    restoreEl.classList.add("header-restore");
+    restoreEl.addEventListener("click", function () {
+      setCollapsed(false);
+    });
+    return restoreEl;
+  }
 
-    let collapsed = false;
-    let animating = false;
-    let animTimer = 0;
-
-    function syncCollapsed(next: boolean): void {
-      shell.classList.toggle("header-collapsed", next);
-      if (topbarInstanceCount === 1) {
-        document.body.classList.toggle("header-collapsed", next);
-      }
+  function syncCollapsed(next: boolean): void {
+    shell.classList.toggle("header-collapsed", next);
+    if (topbarInstanceCount === 1) {
+      document.body.classList.toggle("header-collapsed", next);
     }
+  }
 
-    function finishAnim(): void {
-      animating = false;
-      shell.style.height = "";
-      shell.classList.remove("header-animating");
+  function finishAnim(): void {
+    animating = false;
+    shell.style.height = "";
+    shell.classList.remove("header-animating");
+  }
+
+  function setCollapsed(next: boolean): void {
+    if (collapsed === next || animating) return;
+    if (next) ensureRestore();
+    collapsed = next;
+    if (prefersReducedMotion()) {
+      syncCollapsed(next);
+      return;
     }
-
-    function setCollapsed(next: boolean): void {
-      if (collapsed === next || animating) return;
-      collapsed = next;
-      if (prefersReducedMotion()) {
-        syncCollapsed(next);
-        return;
-      }
-      animating = true;
-      clearTimeout(animTimer);
-      if (next) {
-        const h = shell.offsetHeight;
-        shell.style.height = h + "px";
-        void shell.offsetHeight;
-        shell.classList.add("header-animating");
-        shell.style.height = "14px";
-        animTimer = window.setTimeout(function () {
-          syncCollapsed(true);
-          finishAnim();
-        }, 220);
-        return;
-      }
-      syncCollapsed(false);
+    animating = true;
+    clearTimeout(animTimer);
+    if (next) {
+      const h = shell.offsetHeight;
+      shell.style.height = h + "px";
+      void shell.offsetHeight;
       shell.classList.add("header-animating");
       shell.style.height = "14px";
-      void shell.offsetHeight;
-      shell.style.height = shell.scrollHeight + "px";
-      animTimer = window.setTimeout(finishAnim, 260);
+      animTimer = window.setTimeout(function () {
+        syncCollapsed(true);
+        finishAnim();
+      }, 220);
+      return;
     }
+    syncCollapsed(false);
+    shell.classList.add("header-animating");
+    shell.style.height = "14px";
+    void shell.offsetHeight;
+    shell.style.height = shell.scrollHeight + "px";
+    animTimer = window.setTimeout(finishAnim, 260);
+  }
 
+  if (collapseBtn) {
     collapseBtn.addEventListener("click", function () {
       setMenuOpen(false);
       setCollapsed(true);
     });
-    restore.addEventListener("click", function () {
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && collapsed) setCollapsed(false);
+  });
+  window.addEventListener("resize", function () {
+    if (collapsed && window.innerHeight >= collapseHeight) {
       setCollapsed(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && collapsed) setCollapsed(false);
-    });
-    window.addEventListener("resize", function () {
-      if (collapsed && window.innerHeight >= collapseHeight) {
+    }
+  });
+
+  topbarControllers.push({
+    root: tb,
+    collapse: function () {
+      setMenuOpen(false);
+      setCollapsed(true);
+    },
+    expand: function () {
+      setCollapsed(false);
+    },
+    toggle: function () {
+      if (collapsed) {
         setCollapsed(false);
+        return;
       }
+      setMenuOpen(false);
+      setCollapsed(true);
+    },
+    isCollapsed: function () {
+      return collapsed;
+    }
+  });
+}
+
+export type TopbarTarget = HTMLElement | string;
+
+function resolveControllers(target?: TopbarTarget): TopbarController[] {
+  if (!target) {
+    const def = topbarControllers.find(function (item) {
+      return item.root.id === "topbar";
+    });
+    if (def) return [def];
+    return topbarControllers.length ? [topbarControllers[0]] : [];
+  }
+  if (typeof target === "string") {
+    const roots = Array.prototype.slice.call(
+      document.querySelectorAll(target)
+    ) as HTMLElement[];
+    return topbarControllers.filter(function (item) {
+      return roots.indexOf(item.root) >= 0;
     });
   }
+  return topbarControllers.filter(function (item) {
+    return item.root === target;
+  });
+}
+
+export function collapseTopbar(target?: TopbarTarget): void {
+  resolveControllers(target).forEach(function (controller) {
+    controller.collapse();
+  });
+}
+
+export function expandTopbar(target?: TopbarTarget): void {
+  resolveControllers(target).forEach(function (controller) {
+    controller.expand();
+  });
+}
+
+export function toggleTopbar(target?: TopbarTarget): void {
+  resolveControllers(target).forEach(function (controller) {
+    controller.toggle();
+  });
+}
+
+export function collapseAllTopbars(): void {
+  topbarControllers.forEach(function (controller) {
+    controller.collapse();
+  });
+}
+
+export function expandAllTopbars(): void {
+  topbarControllers.forEach(function (controller) {
+    controller.expand();
+  });
+}
+
+export function toggleAllTopbars(): void {
+  topbarControllers.forEach(function (controller) {
+    controller.toggle();
+  });
+}
+
+export function isTopbarCollapsed(target?: TopbarTarget): boolean {
+  return resolveControllers(target).some(function (controller) {
+    return controller.isCollapsed();
+  });
 }
 
 export function initTopbarBehavior(options: TopbarOptions = {}): void {
-  const roots = resolveRoots(options.root);
+  const roots = resolveRoots(options.root).filter(function (root) {
+    return !topbarControllers.some(function (item) {
+      return item.root === root;
+    });
+  });
   if (!roots.length) return;
   topbarInstanceCount += roots.length;
   roots.forEach(function (root, index) {

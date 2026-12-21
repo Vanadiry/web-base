@@ -738,6 +738,33 @@ initTopbarBehavior({
 
 `TopbarOptions` 支持 `root`、`menuButton`、`menu`、`menuChevron`、`collapseButton`、`restoreButton`、`shell`、`eventName`、`instanceId`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`），并保留旧版 `*Id` 配置。
 
+### 编程控制收起
+
+初次化后的顶栏都可以通过 API 控制，即使没有绑定收起按钮：
+
+```ts
+import {
+  collapseTopbar,
+  expandTopbar,
+  toggleTopbar,
+  collapseAllTopbars,
+  expandAllTopbars,
+  toggleAllTopbars,
+  isTopbarCollapsed
+} from "@vanadiry/web-base";
+
+collapseTopbar();                 // 默认 #topbar，或第一个已初始化顶栏
+collapseTopbar("#sub-topbar");    // 收起指定顶栏
+toggleAllTopbars();               // 全部切换
+isTopbarCollapsed("[data-wb-topbar]");
+```
+
+- `collapseTopbar(target?)` / `expandTopbar(target?)` / `toggleTopbar(target?)`：target 支持元素或选择器，省略时作用于 `#topbar`，找不到时作用于第一个已初始化顶栏
+- `collapseAllTopbars()` / `expandAllTopbars()` / `toggleAllTopbars()`：作用于所有已初始化顶栏
+- `isTopbarCollapsed(target?)`：查询目标顶栏当前是否处于收起状态
+- 重复初始化同一顶栏根元素会被忽略
+- 收起时按需创建恢复按钮，并沿用高度动画和减少动效策略
+
 ## 折叠项
 
 ```ts
