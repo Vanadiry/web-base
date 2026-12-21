@@ -3,11 +3,13 @@ import * as wb from "../dist/index.js";
 const messages = {
   "common.cancel": "取消",
   "common.close": "关闭",
+  "common.collapse": "收起",
   "common.confirm": "确认",
   "common.copied": "已复制",
   "common.copy": "复制",
   "common.copyFailed": "复制失败",
   "common.error": "错误",
+  "common.expand": "展开",
   "common.info": "信息",
   "common.loading": "加载中",
   "common.open": "打开",

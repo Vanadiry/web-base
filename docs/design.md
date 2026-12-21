@@ -168,11 +168,18 @@
 - `.scroll-area-thin` / `.scroll-area-hidden` 控制滚动条；需要圆角/背景时套 `.scroll-area-frame`
 - 滚动条变量：`--wb-scrollbar-size`、`--wb-scrollbar-radius`、`--wb-scrollbar-track`、`--wb-scrollbar-thumb`、`--wb-scrollbar-thumb-hover`
 
+### 折叠项与文本框
+
+- 折叠项由列表、头部、主体三层组成，支持标题、副标题、说明、右侧标签和可选标题链接/按钮
+- 头部整行可点击，标题链接/按钮点击不触发展开；展开内容使用 `inert` 防止折叠时被聚焦
+- 展开收起使用 `grid-template-rows` 高度过渡，箭头同步旋转，减少动效时跳过动画
+- 文本框复用 `.wb-card` 与 `.wb-text-box`，内部使用 `.scroll-area` 和文本排版，不单独维护许可专用类
+
 ### 第三方许可
 
-- 列表行、作者、副标题、许可标签、折叠箭头统一布局
-- hover 行和正文框等宽、同为同心圆角，之间保留间距；正文框用 `--wb-input` 底色，不额外叠加边框
-- 正文过长时内部滚动并裁剪圆角
+- 许可弹窗由 `createModal`、`disclosureItem`、`textBox`、`scroll-area` 组合而成
+- 列表行、作者、副标题、许可标签、来源按钮和折叠箭头使用通用折叠项布局
+- 正文框使用 `--wb-input` 底色，过长时内部滚动并裁剪圆角
 
 ### 链接与命令高亮
 

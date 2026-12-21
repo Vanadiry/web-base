@@ -3,11 +3,13 @@ export const WEB_BASE_I18N_KEYS = {
   common: {
     cancel: "common.cancel",
     close: "common.close",
+    collapse: "common.collapse",
     confirm: "common.confirm",
     copied: "common.copied",
     copy: "common.copy",
     copyFailed: "common.copyFailed",
     error: "common.error",
+    expand: "common.expand",
     info: "common.info",
     loading: "common.loading",
     open: "common.open",

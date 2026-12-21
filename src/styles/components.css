@@ -550,26 +550,46 @@ html.light .modal-close img {
   filter: invert(1);
 }
 
-/* 第三方许可弹窗 */
-.wb-license-list {
+/* 通用卡片与文本框 */
+.wb-card {
+  border-radius: var(--radius-card);
+  background: var(--wb-surface-alt);
+  padding: var(--wb-card-padding);
+}
+
+.wb-text-box {
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-control);
+  background: var(--wb-input);
+}
+
+.wb-text-box-content {
+  box-sizing: border-box;
+  max-height: var(--wb-text-box-max-height, 12rem);
+  padding: 0.625rem 0.5rem;
+  color: var(--wb-sub);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 通用折叠项 */
+.wb-disclosure-list {
   display: flex;
   flex-direction: column;
 }
 
-.wb-license-item {
+.wb-disclosure-item {
   border-bottom: 1px solid var(--wb-divider, var(--wb-bord-light));
 }
 
-.wb-license-item:last-child {
+.wb-disclosure-item:last-child {
   border-bottom: 0;
 }
 
-.license-item > summary::-webkit-details-marker,
-.wb-license-summary::-webkit-details-marker {
-  display: none;
-}
-
-.wb-license-head {
+.wb-disclosure-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -578,60 +598,61 @@ html.light .modal-close img {
   margin: 0;
   padding: 0.625rem 0.5rem;
   border-radius: var(--radius-control);
-}
-
-.wb-license-summary {
-  cursor: pointer;
-  list-style: none;
   transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
-.wb-license-summary:hover {
+.wb-disclosure-item:not(.wb-disclosure-static) .wb-disclosure-head {
+  cursor: pointer;
+}
+
+.wb-disclosure-item:not(.wb-disclosure-static) .wb-disclosure-head:hover {
   background: var(--wb-active);
 }
 
-.wb-license-main {
+.wb-disclosure-main {
   flex: 1;
   min-width: 0;
 }
 
-.wb-license-title-row {
+.wb-disclosure-title-row {
   display: flex;
   align-items: center;
   gap: 0.375rem;
   min-width: 0;
 }
 
-.wb-license-name {
+.wb-disclosure-title {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--wb-text);
+  font-family: inherit;
   font-size: 0.875rem;
   font-weight: 500;
 }
 
-.wb-license-source {
+.wb-disclosure-link {
   padding: 0;
   border: 0;
   background: transparent;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.wb-license-source:hover {
+.wb-disclosure-link:hover {
   color: var(--wb-primary);
   text-decoration: underline;
 }
 
-.wb-license-author {
+.wb-disclosure-subtitle {
   flex-shrink: 0;
   color: var(--wb-sub);
   font-size: 0.75rem;
 }
 
-.wb-license-subline {
+.wb-disclosure-subline {
   margin-top: 0.125rem;
   color: var(--wb-sub);
   font-size: 0.75rem;
@@ -639,18 +660,34 @@ html.light .modal-close img {
   overflow-wrap: anywhere;
 }
 
-.wb-license-tag {
+.wb-disclosure-tag {
   flex-shrink: 0;
   color: var(--wb-sub);
   font-size: 0.75rem;
 }
 
-.wb-license-chevron {
-  flex-shrink: 0;
+.wb-disclosure-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control-xs, var(--radius-control));
+  background: transparent;
   color: var(--wb-sub);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
 }
 
-.license-chevron {
+.wb-disclosure-toggle:hover {
+  background: var(--wb-active);
+  color: var(--wb-text);
+}
+
+.wb-disclosure-chevron {
   display: inline-block;
   width: 6px;
   height: 6px;
@@ -661,31 +698,30 @@ html.light .modal-close img {
   opacity: 0.7;
 }
 
-.license-item[open] .license-chevron,
-.wb-license-item[open] .wb-license-chevron {
+.wb-disclosure-item.is-open .wb-disclosure-chevron {
   transform: rotate(225deg);
 }
 
-.wb-license-body {
+.wb-disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--wb-motion-base) var(--wb-ease-standard);
+}
+
+.wb-disclosure-item.is-open .wb-disclosure-body {
+  grid-template-rows: 1fr;
+}
+
+.wb-disclosure-body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wb-disclosure-body-content {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.375rem 0 0.75rem;
-}
-
-.wb-license-text-frame {
-  overflow: hidden;
-  border-radius: var(--radius-control);
-  background: var(--wb-input);
-}
-
-.wb-license-text {
-  max-height: 12rem;
-  padding: 0.625rem 0.5rem;
-  color: var(--wb-sub);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
+  padding: 0.375rem 0.5rem 0.75rem;
 }
 
 .wb-license-empty {
@@ -1304,8 +1340,10 @@ html.light .wb-tooltip-close img {
   .wb-tooltip-close,
   .wb-modal,
   .wb-modal-link-row,
-  .wb-license-summary,
-  .license-chevron,
+  .wb-disclosure-head,
+  .wb-disclosure-toggle,
+  .wb-disclosure-chevron,
+  .wb-disclosure-body,
   .modal-close,
   .modal-close img,
   .switch,

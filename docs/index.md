@@ -29,6 +29,8 @@
 | Toast | `src/toast.ts` | 右下角通知、堆叠、合并、进度、倒计时、状态切换 |
 | 链接 | `src/links.ts` | 复制反馈、外部链接弹窗、协议校验 |
 | 遮罩 | `src/overlay.ts` | 按钮和媒体表面的遮罩层辅助 |
+| 折叠项 | `src/disclosure.ts` | 可折叠行 HTML、展开收起与交互绑定 |
+| 文本框 | `src/text-box.ts` | 卡片文本框 HTML 辅助 |
 | 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |
 | Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
 | 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |

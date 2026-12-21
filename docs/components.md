@@ -691,6 +691,50 @@ initTopbarBehavior({
 
 `TopbarOptions` 支持 `root`、`menuButton`、`menu`、`menuChevron`、`collapseButton`、`restoreButton`、`shell`、`eventName`、`instanceId`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`），并保留旧版 `*Id` 配置。
 
+## 折叠项
+
+```ts
+import {
+  disclosureItem,
+  bindDisclosures,
+  setDisclosureOpen,
+  toggleDisclosureItem
+} from "@vanadiry/web-base";
+```
+
+`disclosureItem(options)` 生成单个折叠行：
+
+- `title`：标题
+- `subtitle`、`subline`：可选副标题和说明
+- `tag`：可选右侧小标题，例如许可证名称
+- `titleHref` / `titleTarget`：标题作为普通链接
+- `titleAction`：标题作为按钮，输出 `data-disclosure-action` 供调用方绑定
+- `content`：折叠内容 HTML；不传时渲染为不可折叠静态行
+- `open`：初始是否展开
+- `id`：基础 id，自动派生 `-body`
+
+```ts
+const html = disclosureItem({
+  title: "web-base",
+  subtitle: "作者：Vanadiry",
+  tag: "AGPL-3.0-only",
+  titleAction: "https://github.com/Vanadiry/web-base",
+  content: "<p>许可正文</p>"
+});
+bindDisclosures(container);
+```
+
+`bindDisclosures(root)` 负责整行点击、展开按钮和键盘按钮交互，返回解绑函数；`setDisclosureOpen(item, open)` 可编程控制单个折叠项。展开内容使用网格行高过渡，收起时设置 `inert` 与 `aria-hidden`，减少动效时跳过高度动画。
+
+## 文本框
+
+```ts
+import { textBox } from "@vanadiry/web-base";
+const html = textBox("纯文本内容", { maxHeight: "8rem", scrollbar: "thin" });
+```
+
+`textBox(content, options?)` 生成 `wb-card wb-text-box` 结构，内部带独立滚动区域和文本样式。`content` 按 HTML 插入，纯文本请先转义；`maxHeight` 控制最大高度，`scrollbar` 支持 `auto` / `thin` / `hidden`。
+
 ## 加载条
 
 ```ts

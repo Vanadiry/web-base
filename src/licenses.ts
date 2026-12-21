@@ -1,9 +1,11 @@
 import { getConfig } from "./config";
+import { bindDisclosures, disclosureItem } from "./disclosure";
 import { t } from "./i18n";
 import { externalUrlModal } from "./links";
 import { createModal } from "./modal";
+import { textBox } from "./text-box";
 import { showError } from "./toast";
-import { escapeAttr, escapeHtml } from "./utils";
+import { escapeHtml } from "./utils";
 
 export interface LicenseInfo {
   name?: string;
@@ -53,7 +55,7 @@ export async function openLicensesModal(): Promise<void> {
     data && Array.isArray(data.licenses) ? data.licenses : [];
   const body = items.length
     ? items
-        .map(function (item) {
+        .map(function (item, index) {
           const textKeys = Array.isArray(item.licenseText)
             ? item.licenseText
             : item.licenseText
@@ -63,64 +65,21 @@ export async function openLicensesModal(): Promise<void> {
           textKeys.forEach(function (key) {
             const licenseText = data.texts && data.texts[key];
             if (!licenseText) return;
-            textBlocks +=
-              '<div class="wb-license-text-frame">' +
-              '<div class="wb-license-text scroll-area scroll-area-thin select-text">' +
-              escapeHtml(licenseText) +
-              "</div>" +
-              "</div>";
+            textBlocks += textBox(escapeHtml(licenseText));
           });
           const hasText = !!textBlocks;
           const source = item.source || item.url || "";
-          const content =
-            '<div class="wb-license-main">' +
-            '<div class="wb-license-title-row">' +
-            (source
-              ? '<button type="button" data-license-source="' +
-                escapeAttr(source) +
-                '" class="wb-license-name wb-license-source">' +
-                escapeHtml(item.name || "") +
-                "</button>"
-              : '<span class="wb-license-name">' +
-                escapeHtml(item.name || "") +
-                "</span>") +
-            (item.author
-              ? '<span class="wb-license-author">' +
-                escapeHtml(t("links.author", { author: item.author })) +
-                "</span>"
-              : "") +
-            "</div>" +
-            (item.subline
-              ? '<div class="wb-license-subline">' +
-                escapeHtml(item.subline) +
-                "</div>"
-              : "") +
-            "</div>" +
-            '<span class="wb-license-tag">' +
-            escapeHtml(item.license || "") +
-            "</span>" +
-            (hasText
-              ? '<span class="license-chevron wb-license-chevron"></span>'
-              : "");
-          if (!hasText) {
-            return (
-              '<div class="wb-license-item">' +
-              '<div class="wb-license-head">' +
-              content +
-              "</div>" +
-              "</div>"
-            );
-          }
-          return (
-            '<details class="wb-license-item">' +
-            '<summary class="wb-license-head wb-license-summary">' +
-            content +
-            "</summary>" +
-            '<div class="wb-license-body">' +
-            textBlocks +
-            "</div>" +
-            "</details>"
-          );
+          return disclosureItem({
+            id: "wb-license-item-" + index,
+            title: item.name || "",
+            titleAction: source || undefined,
+            subtitle: item.author
+              ? t("links.author", { author: item.author })
+              : undefined,
+            subline: item.subline,
+            tag: item.license,
+            content: hasText ? textBlocks : undefined
+          });
         })
         .join("")
     : '<div class="wb-license-empty">' +
@@ -130,17 +89,18 @@ export async function openLicensesModal(): Promise<void> {
   const modal = createModal({
     title: t("settings.thirdPartyLicenses"),
     subtitle: t("links.licensesSubtitle"),
-    body: '<div class="wb-license-list">' + body + "</div>",
+    body: '<div class="wb-disclosure-list">' + body + "</div>",
     size: "lg",
     fill: true
   });
+  bindDisclosures(modal);
   modal
-    .querySelectorAll<HTMLButtonElement>("[data-license-source]")
+    .querySelectorAll<HTMLButtonElement>("[data-disclosure-action]")
     .forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
-        const source = btn.dataset.licenseSource || "";
+        const source = btn.dataset.disclosureAction || "";
         if (source) externalUrlModal(source);
       });
     });

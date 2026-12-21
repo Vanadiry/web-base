@@ -258,6 +258,64 @@ test("slider html / fill sync / bind", () => {
   assert.equal(styleProps.get("--wb-slider-fill"), "50%");
 });
 
+test("disclosureItem helper", () => {
+  const open = wb.disclosureItem({
+    id: "item-a",
+    title: "A&B",
+    subtitle: "MIT",
+    subline: "<line>",
+    tag: "Apache-2.0",
+    titleAction: "https://example.com",
+    content: "<div>body</div>",
+    open: true
+  });
+  assert.match(open, /id="item-a"/);
+  assert.match(open, /is-open/);
+  assert.match(open, /wb-disclosure-link/);
+  assert.match(open, /data-disclosure-action="https:\/\/example\.com"/);
+  assert.match(open, /aria-expanded="true"/);
+  assert.match(open, /A&amp;B/);
+  assert.match(open, /&lt;line&gt;/);
+  assert.equal(open.includes(' inert aria-hidden="true"'), false);
+
+  const closed = wb.disclosureItem({
+    id: "item-b",
+    title: "Closed",
+    content: "<div>body</div>"
+  });
+  assert.match(closed, /aria-expanded="false"/);
+  assert.match(closed, / inert aria-hidden="true"/);
+  assert.match(closed, /data-wb-disclosure-toggle/);
+
+  const link = wb.disclosureItem({
+    title: "Link",
+    titleHref: "https://example.com",
+    titleTarget: "_blank"
+  });
+  assert.match(link, /href="https:\/\/example\.com"/);
+  assert.match(link, /target="_blank"/);
+  assert.match(link, /rel="noopener noreferrer"/);
+  assert.match(link, /wb-disclosure-static/);
+  assert.equal(link.includes("data-wb-disclosure-toggle"), false);
+});
+
+test("textBox helper", () => {
+  const html = wb.textBox("line 1\nline 2", {
+    maxHeight: "8rem",
+    scrollbar: "hidden",
+    className: "extra"
+  });
+  assert.match(html, /class="wb-card wb-text-box extra"/);
+  assert.match(
+    html,
+    /class="wb-text-box-content scroll-area select-text scroll-area-hidden"/
+  );
+  assert.match(html, /--wb-text-box-max-height:8rem/);
+  assert.match(html, /line 1\nline 2/);
+  const defaultHtml = wb.textBox("x");
+  assert.match(defaultHtml, /scroll-area-thin/);
+});
+
 test("buttonOverlay helper", () => {
   wb.configure({ icons: { refresh: "/refresh.svg" } });
   const byName = wb.buttonOverlay({
@@ -436,10 +494,12 @@ test("i18n flatten / messages / fallback", () => {
 });
 
 test("web-base i18n key list is complete", () => {
-  assert.equal(wb.WEB_BASE_I18N_KEY_LIST.length, 21);
+  assert.equal(wb.WEB_BASE_I18N_KEY_LIST.length, 23);
   for (const key of [
     "common.cancel",
     "common.close",
+    "common.collapse",
+    "common.expand",
     "common.confirm",
     "common.success",
     "common.loading",
