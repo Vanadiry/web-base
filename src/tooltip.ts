@@ -41,7 +41,7 @@ export function tooltipDivider(): string {
   return '<div class="wb-tooltip-divider" role="separator"></div>';
 }
 
-// tooltip 里的链接仅作普通展示，不提供点击或悬浮效果
+// tooltip 里的链接默认只作普通展示，固定模式恢复交互
 export function tooltipLinkRow(
   url: string,
   label?: string,
@@ -66,10 +66,11 @@ interface TooltipInstance {
   baseTransform: string;
   enterY: string;
   anim: Animation | null;
+  parent: TooltipInstance | null;
 }
 
 let hoverTooltip: TooltipInstance | null = null;
-let pinnedTooltip: TooltipInstance | null = null;
+let pinnedTooltips: TooltipInstance[] = [];
 let pinnedListenersBound = false;
 let pinnedRepositionRaf = 0;
 
@@ -82,13 +83,6 @@ function idleTransform(inst: TooltipInstance): string {
 
 function hiddenTransform(inst: TooltipInstance): string {
   return inst.baseTransform + " translateY(" + inst.enterY + ") scale(0.98)";
-}
-
-function clearPinnedAnchor(inst: TooltipInstance): void {
-  if (inst.anchor) {
-    inst.anchor.removeAttribute("data-wb-tooltip-pinned");
-  }
-  inst.anchor = null;
 }
 
 function pinnedCloseButton(): string {
@@ -104,7 +98,10 @@ function pinnedCloseButton(): string {
   );
 }
 
-function createTooltipInstance(pinned: boolean): TooltipInstance {
+function createTooltipInstance(
+  pinned: boolean,
+  parent: TooltipInstance | null = null
+): TooltipInstance {
   const el = document.createElement("div");
   el.className =
     "wb-tooltip fixed bg-surface-raised text-xs text-sub rounded-control px-3 py-2 shadow-overlay" +
@@ -113,27 +110,29 @@ function createTooltipInstance(pinned: boolean): TooltipInstance {
   el.style.display = "none";
   el.style.opacity = "0";
   el.style.lineHeight = "1.4";
-  if (pinned) {
-    el.addEventListener("click", function (event) {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest("[data-wb-tooltip-close]")) {
-        event.preventDefault();
-        event.stopPropagation();
-        hidePinnedTooltip();
-      }
-    });
-  }
-  document.body.appendChild(el);
-  markLayer(el, "tooltip", getConfig().zIndex.tooltip);
-  return {
+  const inst: TooltipInstance = {
     el: el,
     pinned: pinned,
     visible: false,
     anchor: null,
     baseTransform: "",
     enterY: "4px",
-    anim: null
+    anim: null,
+    parent: parent
   };
+  if (pinned) {
+    el.addEventListener("click", function (event) {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest("[data-wb-tooltip-close]")) {
+        event.preventDefault();
+        event.stopPropagation();
+        closePinnedInstance(inst, true);
+      }
+    });
+  }
+  document.body.appendChild(el);
+  markLayer(el, "tooltip", getConfig().zIndex.tooltip);
+  return inst;
 }
 
 function getHoverInstance(): TooltipInstance {
@@ -141,13 +140,6 @@ function getHoverInstance(): TooltipInstance {
     hoverTooltip = createTooltipInstance(false);
   }
   return hoverTooltip;
-}
-
-function getPinnedInstance(): TooltipInstance {
-  if (!pinnedTooltip || !document.body.contains(pinnedTooltip.el)) {
-    pinnedTooltip = createTooltipInstance(true);
-  }
-  return pinnedTooltip;
 }
 
 function resolveTarget(
@@ -181,8 +173,8 @@ function layoutTooltip(inst: TooltipInstance, anchor: Element): void {
   tip.style.right = "";
 
   const naturalW = tip.getBoundingClientRect().width;
-  if (naturalW > maxW) {
-    tip.style.maxWidth = maxW + "px";
+  if (inst.pinned || naturalW > maxW) {
+    if (naturalW > maxW) tip.style.maxWidth = maxW + "px";
     tip.style.whiteSpace = "normal";
     tip.style.overflowWrap = "break-word";
   }
@@ -245,6 +237,12 @@ function animateIn(inst: TooltipInstance): void {
   };
 }
 
+function finishHidden(inst: TooltipInstance): void {
+  if (inst.visible) return;
+  inst.el.style.display = "none";
+  if (inst.pinned) inst.el.remove();
+}
+
 function animateOut(inst: TooltipInstance, immediate = false): void {
   const el = inst.el;
   if (!inst.visible) return;
@@ -260,6 +258,7 @@ function animateOut(inst: TooltipInstance, immediate = false): void {
   if (inst.pinned) el.style.pointerEvents = "none";
   if (immediate || prefersReducedMotion() || typeof el.animate !== "function") {
     el.style.display = "none";
+    if (inst.pinned) el.remove();
     return;
   }
   const anim = el.animate(
@@ -273,12 +272,12 @@ function animateOut(inst: TooltipInstance, immediate = false): void {
   anim.onfinish = function () {
     if (inst.anim === anim) {
       inst.anim = null;
-      if (!inst.visible) el.style.display = "none";
+      finishHidden(inst);
     }
   };
   // 页面不可见时动画可能暂停，兜底隐藏元素
   window.setTimeout(function () {
-    if (!inst.visible) el.style.display = "none";
+    finishHidden(inst);
   }, TOOLTIP_EXIT_DURATION + 40);
 }
 
@@ -302,16 +301,14 @@ function showPinnedTooltip(
   content: string,
   animate: boolean
 ): void {
-  const inst = getPinnedInstance();
-  const el = inst.el;
-  if (inst.anim) {
-    inst.anim.cancel();
-    inst.anim = null;
-  }
   if (hoverTooltip) animateOut(hoverTooltip, true);
-  if (inst.anchor && inst.anchor !== target) {
-    clearPinnedAnchor(inst);
-  }
+  const parent =
+    pinnedTooltips.find(function (inst) {
+      return inst.visible && inst.el.contains(target);
+    }) || null;
+  const inst = createTooltipInstance(true, parent);
+  pinnedTooltips.push(inst);
+  const el = inst.el;
   el.innerHTML = content + pinnedCloseButton();
   el.style.pointerEvents = "";
   el.style.opacity = "0";
@@ -329,47 +326,86 @@ function showPinnedTooltip(
   bindPinnedListeners();
 }
 
-function hidePinnedTooltip(): void {
-  if (!pinnedTooltip) return;
+function collectDescendants(
+  inst: TooltipInstance,
+  result: TooltipInstance[]
+): void {
+  pinnedTooltips.forEach(function (item) {
+    if (item.parent === inst) {
+      result.push(item);
+      collectDescendants(item, result);
+    }
+  });
+}
+
+function closePinnedInstance(inst: TooltipInstance, cascade: boolean): void {
+  const targets = [inst];
+  if (cascade) collectDescendants(inst, targets);
+  targets.forEach(function (item) {
+    const index = pinnedTooltips.indexOf(item);
+    if (index < 0) return;
+    pinnedTooltips.splice(index, 1);
+    if (item.anchor) {
+      item.anchor.removeAttribute("data-wb-tooltip-pinned");
+    }
+    item.anchor = null;
+    animateOut(item);
+  });
+  if (!pinnedTooltips.length) unbindPinnedListeners();
+}
+
+function closeAllPinnedTooltips(): void {
+  const items = pinnedTooltips.slice();
+  pinnedTooltips = [];
+  items.forEach(function (item) {
+    if (item.anchor) {
+      item.anchor.removeAttribute("data-wb-tooltip-pinned");
+    }
+    item.anchor = null;
+    animateOut(item);
+  });
   unbindPinnedListeners();
-  clearPinnedAnchor(pinnedTooltip);
-  animateOut(pinnedTooltip);
 }
 
 function onPinnedPointerDown(event: PointerEvent): void {
-  const inst = pinnedTooltip;
-  if (!inst || !inst.visible) return;
   const target = event.target instanceof Node ? event.target : null;
-  if (target && inst.el.contains(target)) return;
-  if (target && inst.anchor && inst.anchor.contains(target)) return;
-  hidePinnedTooltip();
+  if (target) {
+    for (const inst of pinnedTooltips) {
+      if (inst.el.contains(target)) return;
+      if (inst.anchor && inst.anchor.contains(target)) return;
+    }
+  }
+  closeAllPinnedTooltips();
 }
 
 function onPinnedKeyDown(event: KeyboardEvent): void {
-  if (event.key === "Escape") hidePinnedTooltip();
+  if (event.key !== "Escape" || !pinnedTooltips.length) return;
+  closePinnedInstance(pinnedTooltips[pinnedTooltips.length - 1], true);
 }
 
-function repositionPinnedTooltip(): void {
+function repositionPinnedTooltips(): void {
   pinnedRepositionRaf = 0;
-  const inst = pinnedTooltip;
-  if (!inst || !inst.visible || !inst.anchor) return;
-  if (!document.body.contains(inst.anchor)) {
-    hidePinnedTooltip();
-    return;
-  }
-  if (inst.anim) {
-    inst.anim.cancel();
-    inst.anim = null;
-  }
-  const el = inst.el;
-  el.style.opacity = "1";
-  layoutTooltip(inst, inst.anchor);
-  el.style.transform = idleTransform(inst);
+  const instances = pinnedTooltips.slice();
+  instances.forEach(function (inst) {
+    if (!inst.visible) return;
+    if (!inst.anchor || !document.body.contains(inst.anchor)) {
+      closePinnedInstance(inst, true);
+      return;
+    }
+    if (inst.anim) {
+      inst.anim.cancel();
+      inst.anim = null;
+    }
+    const el = inst.el;
+    el.style.opacity = "1";
+    layoutTooltip(inst, inst.anchor);
+    el.style.transform = idleTransform(inst);
+  });
 }
 
 function schedulePinnedReposition(): void {
   if (pinnedRepositionRaf) return;
-  pinnedRepositionRaf = requestAnimationFrame(repositionPinnedTooltip);
+  pinnedRepositionRaf = requestAnimationFrame(repositionPinnedTooltips);
 }
 
 function bindPinnedListeners(): void {
@@ -397,15 +433,14 @@ function unbindPinnedListeners(): void {
 export function showTooltip(event: Event | null, html?: string): void {
   const resolved = resolveTarget(event, html);
   if (!resolved) return;
-  if (
-    pinnedTooltip &&
-    pinnedTooltip.visible &&
-    pinnedTooltip.anchor &&
-    (resolved.target === pinnedTooltip.anchor ||
-      pinnedTooltip.anchor.contains(resolved.target))
-  ) {
-    return;
-  }
+  const onPinnedAnchor = pinnedTooltips.some(function (inst) {
+    return (
+      inst.visible &&
+      inst.anchor &&
+      (resolved.target === inst.anchor || inst.anchor.contains(resolved.target))
+    );
+  });
+  if (onPinnedAnchor) return;
   showHoverTooltip(resolved.target, resolved.content);
 }
 
@@ -413,9 +448,12 @@ export function pinTooltip(event: Event | null, html?: string): void {
   if (!getConfig().tooltip.pinnable) return;
   const resolved = resolveTarget(event, html);
   if (!resolved) return;
-  const inst = getPinnedInstance();
-  if (inst.visible && inst.anchor === resolved.target) {
-    closeTooltip();
+  const existing = pinnedTooltips.find(function (inst) {
+    return inst.visible && inst.anchor === resolved.target;
+  });
+  if (existing) {
+    if (hoverTooltip) animateOut(hoverTooltip, true);
+    closePinnedInstance(existing, true);
     return;
   }
   const hoverVisible =
@@ -426,7 +464,9 @@ export function pinTooltip(event: Event | null, html?: string): void {
 }
 
 export function isTooltipPinned(): boolean {
-  return !!(pinnedTooltip && pinnedTooltip.visible);
+  return pinnedTooltips.some(function (inst) {
+    return inst.visible;
+  });
 }
 
 export function hideTooltip(): void {
@@ -435,5 +475,5 @@ export function hideTooltip(): void {
 
 export function closeTooltip(): void {
   if (hoverTooltip) animateOut(hoverTooltip, true);
-  hidePinnedTooltip();
+  closeAllPinnedTooltips();
 }

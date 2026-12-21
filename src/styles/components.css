@@ -848,6 +848,18 @@ html.light .wb-tooltip-close img {
   pointer-events: none;
 }
 
+.wb-tooltip-pinned a,
+.wb-tooltip-pinned a:visited,
+.wb-tooltip-pinned a:hover,
+.wb-tooltip-pinned a:active {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.wb-tooltip-pinned a:hover {
+  text-decoration: underline;
+}
+
 /* 通用小标题：主题色竖条 + 标题文字 */
 .wb-section-title {
   display: flex;

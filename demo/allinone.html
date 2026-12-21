@@ -191,39 +191,42 @@
                       https://github.com/Vanadiry/web-base/tree/main/src
                     </span>
                   </div>
+
+                  <div
+                    class="preview-panel wb-concentric"
+                    style="margin-top: 12px"
+                  >
+                    <div class="wb-section-title" style="margin-bottom: 8px">
+                      <span class="wb-section-bar" aria-hidden="true"></span>
+                      <h4 class="wb-section-title-label">
+                        第 10 层：固定 Tooltip 与程序化嵌套
+                      </h4>
+                    </div>
+
+                    <div class="demo-row">
+                      <button
+                        class="wb-btn wb-btn-primary"
+                        type="button"
+                        data-pin-tip
+                      >
+                        固定 Tooltip
+                      </button>
+                      <button class="wb-btn" type="button" data-rich-tip>
+                        仅悬浮查看 Tooltip
+                      </button>
+                    </div>
+                    <div class="demo-hint">
+                      第一个按钮点击后固定，并通过内部按钮继续嵌套到第 5 层
+                      Tooltip，最后一层包含按钮、链接和滚动区域。第二个按钮只支持悬浮查看，鼠标移出后隐藏。
+                    </div>
+
+                    <div id="aio-auto-nest" style="margin-top: 12px"></div>
+                    <div class="demo-hint">
+                      脚本生成多层面板，每层包含卡片、小标题、按钮、开关、滑动条和滚动区域。
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <section class="demo-section wide" id="pinned-tooltip">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">固定 Tooltip 与嵌套</h3>
-            </div>
-            <div class="demo-row">
-              <button class="wb-btn wb-btn-primary" type="button" data-pin-tip>
-                固定 Tooltip
-              </button>
-              <button class="wb-btn" type="button" data-rich-tip>
-                仅悬浮查看 Tooltip
-              </button>
-            </div>
-            <div class="demo-hint">
-              第一个按钮悬浮可预览，点击后固定，右上角显示关闭叉号，点击外部或按
-              Esc 也可关闭。固定后内部按钮仍可交互，并可继续嵌套悬浮
-              Tooltip。第二个按钮只支持悬浮查看，鼠标移出后隐藏。
-            </div>
-          </section>
-
-          <section class="demo-section wide">
-            <div class="wb-section-title" style="margin-bottom: 10px">
-              <span class="wb-section-bar" aria-hidden="true"></span>
-              <h3 class="wb-section-title-label">程序化深层嵌套</h3>
-            </div>
-            <div id="aio-auto-nest"></div>
-            <div class="demo-hint">
-              脚本生成多层面板，每层包含卡片、小标题、按钮、开关、滑动条和滚动区域。
             </div>
           </section>
         </div>
@@ -249,19 +252,50 @@
           tone: "success"
         });
 
-      const pinnedTooltip =
-        wb.tooltipHeader({
-          title: "固定 Tooltip",
-          subtitle: "可交互组件示例"
-        }) +
-        wb.tooltipBody(
-          "点击触发器固定。右上角叉号、点击外部或按 Esc 关闭，内部按钮仍可操作。"
-        ) +
-        wb.tooltipDivider() +
-        '<div class="demo-row" style="margin-top: 8px">' +
-        '<button class="wb-btn wb-btn-xs" type="button" data-rich-tip>内部按钮 Tooltip</button>' +
-        '<button class="wb-btn wb-btn-xs" type="button" data-action="toast">内部 Toast</button>' +
-        "</div>";
+      function nestedTooltip(level) {
+        const isLast = level >= 5;
+        let content =
+          wb.tooltipHeader({
+            title: "嵌套 Tooltip 第 " + level + " 层",
+            subtitle: isLast ? "最后一层" : "继续向内嵌套"
+          }) +
+          wb.tooltipBody(
+            isLast
+              ? "最后一层包含按钮、链接和独立滚动区域。"
+              : "点击按钮打开下一层固定 Tooltip。"
+          );
+        if (!isLast) {
+          content +=
+            wb.tooltipDivider() +
+            '<div class="demo-row" style="margin-top: 8px">' +
+            '<button class="wb-btn wb-btn-xs" type="button" data-open-nested="' +
+            (level + 1) +
+            '">打开第 ' +
+            (level + 1) +
+            " 层 Tooltip</button>" +
+            "</div>";
+        } else {
+          content +=
+            wb.tooltipDivider() +
+            '<div class="demo-row" style="margin-top: 8px">' +
+            '<button class="wb-btn wb-btn-xs" type="button" data-action="toast">最终层 Toast</button>' +
+            '<button class="wb-btn wb-btn-xs" type="button" data-action="confirm">最终层确认</button>' +
+            '<button class="wb-btn wb-btn-xs" type="button" data-rich-tip>悬浮 Tooltip</button>' +
+            "</div>" +
+            wb.tooltipDivider() +
+            '<div class="wb-tooltip-link-row">' +
+            '<a class="wb-tooltip-link" href="https://github.com/Vanadiry/web-base" target="_blank" rel="noopener">GitHub 仓库</a>' +
+            "</div>" +
+            wb.tooltipDivider() +
+            '<div class="demo-scroll-box scroll-area-frame" style="height: 64px; background: var(--wb-bg); margin-top: 8px">' +
+            '<div class="scroll-area scroll-area-thin demo-scroll-inner">' +
+            "最终层滚动区域<br />第 1 行<br />第 2 行<br />第 3 行<br />第 4 行<br />第 5 行<br />第 6 行" +
+            "</div></div>";
+        }
+        return content;
+      }
+
+      const pinnedTooltip = nestedTooltip(1);
 
       function mountStaticControls() {
         const switchHost = document.getElementById("aio-switch-static");
@@ -525,6 +559,13 @@
       });
 
       document.addEventListener("mouseover", function (event) {
+        const openNested = event.target.closest("[data-open-nested]");
+        if (openNested) {
+          const level =
+            Number(openNested.getAttribute("data-open-nested")) || 2;
+          wb.showTooltip(event, nestedTooltip(level));
+          return;
+        }
         const rich = event.target.closest("[data-rich-tip]");
         if (rich) {
           wb.showTooltip(event, richTooltip);
@@ -534,12 +575,21 @@
         if (pin) wb.showTooltip(event, pinnedTooltip);
       });
       document.addEventListener("mouseout", function (event) {
-        const target = event.target.closest("[data-rich-tip], [data-pin-tip]");
+        const target = event.target.closest(
+          "[data-open-nested], [data-rich-tip], [data-pin-tip]"
+        );
         if (!target) return;
         if (target.contains(event.relatedTarget)) return;
         wb.hideTooltip();
       });
       document.addEventListener("click", function (event) {
+        const openNested = event.target.closest("[data-open-nested]");
+        if (openNested) {
+          const level =
+            Number(openNested.getAttribute("data-open-nested")) || 2;
+          wb.pinTooltip(event, nestedTooltip(level));
+          return;
+        }
         const trigger = event.target.closest("[data-pin-tip]");
         if (!trigger) return;
         wb.pinTooltip(event, pinnedTooltip);
