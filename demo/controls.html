@@ -342,6 +342,63 @@
                         </div>
                     </section>
 
+                    <section class="demo-section" id="kv-demo">
+                        <div
+                            class="wb-section-title"
+                            style="margin-bottom: 10px"
+                        >
+                            <span
+                                class="wb-section-bar"
+                                aria-hidden="true"
+                            ></span>
+                            <h3 class="wb-section-title-label">KV 展示</h3>
+                        </div>
+                        <div class="wb-kv-list">
+                            <div class="wb-kv-row">
+                                <div class="wb-kv-key">
+                                    <div class="wb-kv-label">监听地址</div>
+                                    <div class="wb-kv-sub">bind_addr</div>
+                                </div>
+                                <div class="wb-kv-value">127.0.0.1</div>
+                            </div>
+                            <div class="wb-kv-row">
+                                <div class="wb-kv-key">
+                                    <div class="wb-kv-label">端口</div>
+                                    <div class="wb-kv-sub">port</div>
+                                </div>
+                                <div class="wb-kv-value">8080</div>
+                            </div>
+                            <div class="wb-kv-row">
+                                <div class="wb-kv-key">
+                                    <div class="wb-kv-label">数据目录</div>
+                                    <div class="wb-kv-sub">data_home</div>
+                                </div>
+                                <div
+                                    class="wb-kv-value"
+                                    title="/Users/demo/.vSoft/Seshat/data"
+                                >
+                                    /Users/demo/.vSoft/Seshat/data
+                                </div>
+                            </div>
+                            <div class="wb-kv-row">
+                                <div class="wb-kv-key">
+                                    <div class="wb-kv-label">日志级别</div>
+                                    <div class="wb-kv-sub">log_level</div>
+                                </div>
+                                <div class="wb-kv-value">
+                                    <span class="wb-kv-empty">未设置</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-hint">
+                            KV 展示用于参数、配置和元信息；左侧为主标签与 key
+                            说明，右侧等宽显示值，长值自动截断，空值使用
+                            .wb-kv-empty；悬浮高亮复用
+                            .wb-hover-highlight，列宽可通过 --wb-kv-columns 或
+                            --wb-kv-key-width / --wb-kv-value-width 自定义。
+                        </div>
+                    </section>
+
                     <section class="demo-section wide" id="hover-lift">
                         <div
                             class="wb-section-title"

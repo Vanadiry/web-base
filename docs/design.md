@@ -128,6 +128,7 @@
 - 按钮或媒体表面遮罩使用 `.wb-overlay`，默认在 hover、focus-visible、`.is-active` 或 `aria-pressed="true"` 时显示，可叠加任意图标或动态图片，通过 `buttonOverlay()` 生成
 - 遮罩与状态边框分离：遮罩负责覆盖层内容与内描边，固定 Tooltip 等状态通过 `--wb-state-ring*` 共享状态轮廓
 - 可点击卡片和按钮的悬浮反馈拆成两个独立效果：`.wb-hover-lift` 负责向上平移 2px，`.wb-hover-border` 负责主题色外框；两者可单独或组合附加到任意按钮、卡片或容器
+- 列表行或任意容器的悬浮背景高亮统一复用 `.wb-hover-highlight`（`--wb-active`），不重复定义行级 hover 颜色
 - 按钮与图标按钮圆角随尺寸分为 `6px`、`8px`、`10px`，并在页面、卡片和弹窗内保持一致
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`
 
@@ -150,6 +151,8 @@
 - 单选与复选框沿用系统原生控件，只通过 `accent-color` 使用 `--wb-primary`，不重绘边框、圆点或对勾；禁用状态降低透明度
 - 焦点轮廓沿用全局 `:focus-visible`；禁用状态降低透明度；`aria-invalid="true"` 使用危险色描边
 - 不在页面中另写输入框高度、焦点环、错误描边或下拉箭头特例
+- 参数与配置信息展示使用 `.wb-kv-list` / `.wb-kv-row`，左侧显示标题和 key 说明，右侧等宽显示值；空值使用 `.wb-kv-empty`，长值单行截断
+- KV 宽度默认自适应父容器，可通过 `--wb-kv-columns` 或 `--wb-kv-key-width` / `--wb-kv-value-width` 自定义；窄屏自动堆叠为单列
 
 - 控件由表面原语、结构和行为控制器组合而成，完整构成见 [控件构成](./composition.md)
 - Card 只负责表面；Modal 与浮层 Card 复用 Card 表面，但分别保留自己的布局、定位、关闭和焦点行为

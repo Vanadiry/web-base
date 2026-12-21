@@ -43,6 +43,9 @@
 | `.wb-input-xs` / `.wb-input-lg` | 输入框小号 / 大号尺寸修饰，字号与内边距随尺寸档位变化 |
 | `.wb-select-xs` / `.wb-select-lg` | 下拉选单小号 / 大号尺寸修饰 |
 | `.wb-radio` / `.wb-checkbox` | 系统原生单选框与复选框，通过 `accent-color` 跟随主题色 |
+| `.wb-kv-list` / `.wb-kv-row` | KV 信息列表与行布局，左侧标签、右侧值，悬浮复用 `.wb-hover-highlight` 的 `--wb-active` 背景 |
+| `.wb-kv-key` / `.wb-kv-label` / `.wb-kv-sub` | KV 左侧标签区、主标签和辅助说明 |
+| `.wb-kv-value` / `.wb-kv-empty` | KV 右侧等宽值文本与空值占位 |
 | `.wb-btn` | 通用中性按钮，轻微填充、无默认描边、统一字重 `500`，默认高度 `--wb-control-height`（`2rem`） |
 | `.wb-btn-outline` | 轻填充加边界的中性按钮，用于复杂背景或需要明确边界的场景 |
 | `.wb-btn-underline` | 无底色、无边框的下划线按钮，选中或激活时显示底部主题色横线 |
@@ -60,6 +63,7 @@
 | `.wb-overlay-bordered` | 遮罩显示 1px 内描边 |
 | `.wb-hover-lift` | 可附加到任意元素的悬浮抬升效果，向上移动 `--wb-hover-lift-distance`（默认 `2px`） |
 | `.wb-hover-border` | 独立的悬浮/激活外框效果，可单独或与 `.wb-hover-lift` 组合，按钮和容器都可复用；颜色和宽度通过 `--wb-hover-border-color`、`--wb-hover-border-width` 覆盖 |
+| `.wb-hover-highlight` | 独立的悬浮/聚焦背景高亮效果，背景使用 `--wb-active`，可用于列表行或任意容器 |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
 | `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |

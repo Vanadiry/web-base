@@ -133,6 +133,12 @@ Tooltip 是“紧凑信息表面 + 悬浮/固定控制器”，不复用 Card �
 - **行为**：`bindDisclosures()` 处理整行点击、按钮和键盘交互；`setDisclosureOpen()` / `toggleDisclosureItem()` 编程控制；展开内容使用 grid 行高过渡，收起时设置 `inert` 与 `aria-hidden`。
 - **内容**：展开内容可以是任意 HTML，常见组合是 `wb.card({ text })` 或文本卡片 + 滚动区域。
 
+### KV 展示
+
+- **结构**：`.wb-kv-list` 包裹多个 `.wb-kv-row`，每行由 `.wb-kv-key`（`.wb-kv-label` + `.wb-kv-sub`）和 `.wb-kv-value` 组成
+- **样式**：两列布局、左侧标题与 key 说明、右侧等宽值，值自动截断；空值使用 `.wb-kv-empty`；可通过 `--wb-kv-columns` 或 `--wb-kv-key-width` / `--wb-kv-value-width` 自定义宽度，窄屏自动堆叠
+- **状态**：行悬浮和聚焦复用 `.wb-hover-highlight` 的 `--wb-active` 背景；圆角、背景和间距沿用通用设计变量
+
 ### Footer
 
 - **结构**：语义化 `<footer class="wb-footer">`，内部由 `.wb-footer-title`、`.wb-footer-text`、`.wb-footer-row` / `.wb-footer-separator` / `.wb-footer-link` 组成。

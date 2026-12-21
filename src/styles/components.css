@@ -364,6 +364,19 @@
   }
 }
 
+/* 通用悬浮背景高亮：可附加到列表行或任意容器 */
+.wb-hover-highlight,
+.wb-kv-row {
+  transition: background-color var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-hover-highlight:hover,
+.wb-hover-highlight:focus-visible,
+.wb-kv-row:hover,
+.wb-kv-row:focus-visible {
+  background: var(--wb-active);
+}
+
 .wb-icon-btn {
   box-sizing: border-box;
   display: inline-flex;
@@ -1558,6 +1571,82 @@ html.light .wb-tooltip-close img {
   font-size: 0.875rem;
 }
 
+/* KV 信息展示 */
+.wb-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.wb-kv-row {
+  display: grid;
+  grid-template-columns: var(
+    --wb-kv-columns,
+    minmax(0, var(--wb-kv-key-width, 1fr))
+      minmax(0, var(--wb-kv-value-width, 1.4fr))
+  );
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-control);
+}
+
+.wb-kv-key {
+  min-width: 0;
+}
+
+.wb-kv-label {
+  overflow: hidden;
+  color: var(--wb-text);
+  font-size: var(--wb-card-title-size, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-kv-sub {
+  margin-top: 0.125rem;
+  overflow: hidden;
+  color: var(--wb-sub);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-kv-value {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--wb-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-kv-empty {
+  color: var(--wb-sub);
+  font-family: inherit;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .wb-kv-row {
+    grid-template-columns: var(--wb-kv-columns, minmax(0, 1fr));
+    gap: 0.125rem;
+    padding: 0.25rem 0.375rem;
+  }
+
+  .wb-kv-value {
+    text-align: left;
+  }
+}
+
 /* 单选框与复选框：沿用系统原生控件，只通过 accent-color 跟随主题 */
 .wb-checkbox,
 .wb-radio {
@@ -1931,9 +2020,11 @@ html.light .wb-tooltip-close img {
   .wb-textarea,
   .wb-select > select,
   .wb-select::after,
+  .wb-kv-row,
   .wb-overlay,
   .wb-hover-lift,
   .wb-hover-border,
+  .wb-hover-highlight,
   .wb-floating-close,
   .wb-tooltip-close,
   .wb-modal,

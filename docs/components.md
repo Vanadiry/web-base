@@ -491,6 +491,34 @@ el.addEventListener("mouseleave", hideTooltip);
 - 焦点轮廓沿用全局 `:focus-visible`，不单独覆盖
 - 可用 `--wb-input-height`、`--wb-input-font-size`、`--wb-textarea-min-height`、`--wb-select-arrow-inset`、`--wb-select-arrow`、`--wb-select-arrow-color` 按需覆盖
 
+## KV 展示
+
+```html
+<div class="wb-kv-list">
+  <div class="wb-kv-row">
+    <div class="wb-kv-key">
+      <div class="wb-kv-label">监听地址</div>
+      <div class="wb-kv-sub">bind_addr</div>
+    </div>
+    <div class="wb-kv-value">127.0.0.1</div>
+  </div>
+  <div class="wb-kv-row">
+    <div class="wb-kv-key">
+      <div class="wb-kv-label">数据目录</div>
+      <div class="wb-kv-sub">data_home</div>
+    </div>
+    <div class="wb-kv-value"><span class="wb-kv-empty">未设置</span></div>
+  </div>
+</div>
+```
+
+- `.wb-kv-list` / `.wb-kv-row`：参数或配置信息的双列展示容器与行布局，宽度默认自适应父容器，也可直接设置宽度
+- 列宽支持自定义：`--wb-kv-columns` 可覆盖完整列模板，`--wb-kv-key-width` / `--wb-kv-value-width` 分别调整左右列宽
+- 480px 以下默认自动堆叠为单列，值左对齐；设置了 `--wb-kv-columns` 时按自定义列模板显示
+- `.wb-kv-key`：左侧标签区域，内部使用 `.wb-kv-label` 主标签和 `.wb-kv-sub` 辅助说明
+- `.wb-kv-value`：右侧等宽值文本，自动截断；`.wb-kv-empty` 用于空值占位
+- 行悬浮或聚焦背景高亮复用 `.wb-hover-highlight` 的 `--wb-active`，圆角使用 `--radius-control`
+
 ## Switch
 
 ```ts
