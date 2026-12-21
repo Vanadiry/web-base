@@ -16,7 +16,7 @@
 | `body.app-shell > #topbar` / `.wb-topbar` / `[data-wb-topbar]` / `.sticky` | 顶栏不收缩，可重复使用 |
 | `#page-scroll` | 占据剩余高度，纵向滚动，横向隐藏 |
 | `--safe-top/right/bottom/left` | 安全区变量，默认来自 `env(safe-area-inset-*)` |
-| `--topbar-h` | 顶栏高度，默认 `48px` |
+| `--topbar-h` | 顶栏高度，默认 `46px` |
 
 ## 全局基础样式开关
 

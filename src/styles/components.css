@@ -14,11 +14,11 @@
   padding-left: 6px;
   padding-right: 6px;
   max-height: calc(
-    100vh - var(--topbar-h, 48px) - var(--safe-top, 0px) -
+    100vh - var(--topbar-h, 46px) - var(--safe-top, 0px) -
       var(--safe-bottom, 0px)
   );
   max-height: calc(
-    100dvh - var(--topbar-h, 48px) - var(--safe-top, 0px) -
+    100dvh - var(--topbar-h, 46px) - var(--safe-top, 0px) -
       var(--safe-bottom, 0px)
   );
   overflow: visible;

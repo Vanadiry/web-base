@@ -3,7 +3,7 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
-  --topbar-h: 48px;
+  --topbar-h: 46px;
 }
 
 /* 页面滚动限制在顶栏下方，始终预留滚动条槽位避免布局横向跳动 */
