@@ -101,18 +101,24 @@
             </div>
             <div class="demo-row" style="align-items: stretch">
               <button
-                class="wb-btn wb-btn-primary wb-hover-lift wb-hover-lift-border"
+                class="wb-btn wb-btn-primary wb-hover-lift wb-hover-border"
                 type="button"
               >
-                悬浮按钮
+                悬浮抬升 + 外框
+              </button>
+              <button
+                class="wb-btn wb-btn-ghost wb-hover-border"
+                type="button"
+              >
+                仅外框
               </button>
               <div
-                class="preview-panel wb-concentric wb-hover-lift wb-hover-lift-border"
+                class="preview-panel wb-concentric wb-hover-lift wb-hover-border"
                 style="flex: 1; min-width: 180px"
               >
                 <div class="setting-label">任意容器</div>
                 <div class="setting-desc">
-                  附加 wb-hover-lift 与 wb-hover-lift-border
+                  附加 wb-hover-lift 与 wb-hover-border
                 </div>
               </div>
               <div
@@ -124,9 +130,8 @@
               </div>
             </div>
             <div class="demo-hint">
-              效果可附加到按钮、卡片或任意容器。描边通过 wb-hover-lift-border
-              按需开启，移动距离和描边颜色可分别通过
-              --wb-hover-lift-distance、--wb-hover-lift-border-color 调整。
+              抬升与外框是两个独立效果，可单独或组合附加到按钮、卡片或任意容器。移动距离和外框颜色可分别通过
+              --wb-hover-lift-distance、--wb-hover-border-color 调整。
             </div>
           </section>
 
@@ -419,7 +424,7 @@
           detail: "详情信息可以放在标题下方，右侧显示 ID 或数量。",
           trailing: "#123",
           highlight: "示例",
-          className: "wb-hover-lift wb-hover-lift-border"
+          className: "wb-hover-lift wb-hover-border"
         }) +
         wb.card({
           text: "这是一段只有文本的卡片内容。\n可以在这里展示许可正文、日志或说明，并高亮关键词。",

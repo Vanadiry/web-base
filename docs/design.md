@@ -121,7 +121,7 @@
 - 圆形按钮不新增单独样式，结合 `.wb-btn-square` 与 `border-radius: var(--radius-pill)` 即可
 - 按钮或媒体表面遮罩使用 `.wb-overlay`，默认在 hover、focus-visible、`.is-active` 或 `aria-pressed="true"` 时显示，可叠加任意图标或动态图片，通过 `buttonOverlay()` 生成
 - 遮罩与状态边框分离：遮罩负责覆盖层内容与内描边，固定 Tooltip 等状态通过 `--wb-state-ring*` 共享状态轮廓
-- 可点击卡片和按钮的悬浮反馈统一使用 `.wb-hover-lift`：向上平移 2px；需要强调边界时附加 `.wb-hover-lift-border`，两个效果都可直接附加到任意元素
+- 可点击卡片和按钮的悬浮反馈拆成两个独立效果：`.wb-hover-lift` 负责向上平移 2px，`.wb-hover-border` 负责主题色外框；两者可单独或组合附加到任意按钮、卡片或容器
 - 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
 - 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`

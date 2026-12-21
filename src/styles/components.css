@@ -289,23 +289,39 @@
   transform: translateY(calc(-1 * var(--wb-hover-lift-distance, 2px)));
 }
 
-.wb-hover-lift-border {
-  outline: var(--wb-hover-lift-border-width, 1px) solid transparent;
-  outline-offset: calc(var(--wb-hover-lift-border-width, 1px) * -1);
-}
-
-.wb-hover-lift-border:focus-visible {
-  outline: 2px solid var(--wb-hover-lift-border-color, var(--wb-primary));
-  outline-offset: 2px;
-}
-
 @media (hover: hover) {
   .wb-hover-lift:hover {
     transform: translateY(calc(-1 * var(--wb-hover-lift-distance, 2px)));
   }
+}
 
-  .wb-hover-lift-border:hover {
-    outline-color: var(--wb-hover-lift-border-color, var(--wb-primary));
+/* 独立外框：可与 .wb-hover-lift 任意组合，也可单独附加到按钮或容器 */
+.wb-hover-border {
+  outline: var(--wb-hover-border-width, 1px) solid transparent;
+  outline-offset: calc(var(--wb-hover-border-width, 1px) * -1);
+  transition:
+    transform var(--wb-motion-fast) var(--wb-ease-standard),
+    border-color var(--wb-motion-fast) var(--wb-ease-standard),
+    outline-color var(--wb-motion-fast) var(--wb-ease-standard),
+    box-shadow var(--wb-motion-fast) var(--wb-ease-standard),
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    color var(--wb-motion-fast) var(--wb-ease-standard),
+    opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-hover-border:focus-visible {
+  outline: 2px solid var(--wb-hover-border-color, var(--wb-primary));
+  outline-offset: 2px;
+}
+
+.wb-hover-border.is-active,
+.wb-hover-border[aria-pressed="true"] {
+  outline-color: var(--wb-hover-border-color, var(--wb-primary));
+}
+
+@media (hover: hover) {
+  .wb-hover-border:hover {
+    outline-color: var(--wb-hover-border-color, var(--wb-primary));
   }
 }
 
@@ -1453,6 +1469,7 @@ html.light .wb-tooltip-close img {
   .wb-icon-btn,
   .wb-overlay,
   .wb-hover-lift,
+  .wb-hover-border,
   .wb-tooltip-close,
   .wb-modal,
   .wb-modal-link-row,
