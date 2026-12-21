@@ -187,6 +187,14 @@
 - 文本卡片支持独立滚动、最大高度、任意文本/html 和可选的 `highlightText` 关键词高亮
 - 高亮先转义文本再包裹 `.wb-text-highlight`，不直接拼接未转义内容
 
+### Footer
+
+- 使用语义化 `<footer>` 和 `.wb-footer`，顶部使用 `--wb-divider` 分隔线，不使用 Card 阴影或背景
+- 标题 `.wb-footer-title`、普通说明 `.wb-footer-text`、元信息行 `.wb-footer-row`
+- 元信息项自动用 `.wb-footer-separator` 分隔，窄屏自动换行
+- 操作使用 `.wb-footer-link` 文字样式，套用 `<button>` 或 `<a>`，不使用完整按钮高度
+- 不内置版本、许可、仓库等业务字段，由调用方传入内容和 `data-footer-action` 回调
+
 ### 第三方许可
 
 - 许可弹窗由 `createModal`、`disclosureItem`、`textBox`、`scroll-area` 组合而成

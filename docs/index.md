@@ -30,6 +30,7 @@
 | 链接 | `src/links.ts` | 复制反馈、外部链接弹窗、协议校验 |
 | 遮罩 | `src/overlay.ts` | 按钮和媒体表面的遮罩层辅助 |
 | 折叠项 | `src/disclosure.ts` | 可折叠行 HTML、展开收起与交互绑定 |
+| 页脚 | `src/footer.ts` | 标题、说明文本、元信息行和文字操作 |
 | 卡片 | `src/card.ts` | 通用卡片、行式卡片、文本卡片、文本高亮与 `textBox` 兼容辅助 |
 | 浮层 | `src/floating.ts` | 悬浮与固定浮层实例、定位动画、关闭策略和 `bindFloatingCard` |
 | 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |

@@ -8,6 +8,7 @@ export * from "./i18n-keys";
 export * from "./modal";
 export * from "./disclosure";
 export * from "./card";
+export * from "./footer";
 export * from "./toast";
 export * from "./overlay";
 export * from "./links";

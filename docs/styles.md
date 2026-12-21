@@ -108,6 +108,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-modal-body` / `.wb-modal-footer` | 标准弹窗内容滚动区与底部操作区 |
 | `.wb-modal-message` / `.wb-modal-link-row` | 弹窗消息文本与链接行 |
 | `.modal-close` | 弹窗关闭按钮，包含图标透明度和浅色反色 |
+| `.wb-footer` / `.wb-footer-title` / `.wb-footer-text` | 通用页脚容器、标题和说明文本 |
+| `.wb-footer-row` / `.wb-footer-separator` / `.wb-footer-link` | 页脚元信息行、分隔线和文字操作 |
 | `.wb-disclosure-list` / `.wb-disclosure-item` / `.wb-disclosure-head` | 通用折叠项列表与头部布局 |
 | `.wb-disclosure-title` / `.wb-disclosure-subtitle` / `.wb-disclosure-subline` / `.wb-disclosure-tag` | 折叠项标题、副标题、说明和右侧标签 |
 | `.wb-disclosure-toggle` / `.wb-disclosure-chevron` | 展开收起按钮与箭头 |

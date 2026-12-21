@@ -828,6 +828,31 @@ const html = textBox("纯文本内容", { maxHeight: "8rem", scrollbar: "thin" }
 
 `textBox` 的 `content` 按 HTML 插入，纯文本请先转义；新的文本卡片推荐直接使用 `card({ text })`。
 
+## 页脚
+
+```ts
+import { footer } from "@vanadiry/web-base";
+
+const html = footer({
+  title: "Seshat",
+  text: ["版本 3.0.0", "后端能力：..."],
+  meta: [
+    "AGPL-3.0-only",
+    { label: "仓库", href: "https://github.com/Vanadiry/Seshat", target: "_blank" },
+    { label: "第三方许可", action: "licenses" }
+  ]
+});
+```
+
+`footer(options)` 生成静态 `<footer class="wb-footer">`：
+
+- `title`：可选标题
+- `text`：普通说明文本，字符串或字符串数组
+- `meta`：元信息行，项目自动插入分隔线；项目可以是字符串，也可以是带 `href` 的链接或带 `action` 的按钮，按钮输出 `data-footer-action` 供调用方绑定
+- `className`：附加 class
+
+Footer 不请求接口、不打开链接、不加载许可，只提供布局与样式。
+
 ## 加载条
 
 ```ts

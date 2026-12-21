@@ -387,6 +387,28 @@ test("textBox helper", () => {
   assert.match(defaultHtml, /scroll-area-thin/);
 });
 
+test("footer helper", () => {
+  const html = wb.footer({
+    title: "Seshat",
+    text: ["版本 3.0.0", "Copyright"],
+    meta: [
+      "AGPL-3.0-only",
+      { label: "仓库", href: "https://example.com", target: "_blank" },
+      { label: "第三方许可", action: "licenses" }
+    ],
+    className: "extra"
+  });
+  assert.match(html, /^<footer class="wb-footer extra">/);
+  assert.match(html, /class="wb-footer-title">Seshat<\/div>/);
+  assert.match(html, /版本 3\.0\.0/);
+  assert.match(html, /class="wb-footer-row"/);
+  assert.match(html, /class="wb-footer-separator"/);
+  assert.match(html, /href="https:\/\/example\.com"/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /data-footer-action="licenses"/);
+  assert.equal(wb.footer({ title: "Only" }).includes("wb-footer-row"), false);
+});
+
 test("buttonOverlay helper", () => {
   wb.configure({ icons: { refresh: "/refresh.svg" } });
   const byName = wb.buttonOverlay({
