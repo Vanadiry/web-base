@@ -1491,16 +1491,22 @@ html.light .wb-tooltip-close img {
 }
 
 .progress-cancel {
+  max-width: 100%;
   margin-top: 20px;
 }
 
 @media (max-width: 480px) {
   .wb-modal-footer .wb-btn {
     flex: 1 1 auto;
+    max-width: 100%;
   }
 
   .wb-modal {
     padding: 0.75rem;
+  }
+
+  .wb-modal-header {
+    gap: 0.5rem;
   }
 
   .progress-overlay {
@@ -1519,6 +1525,13 @@ html.light .wb-tooltip-close img {
   .wb-card-row-content {
     gap: 0.5rem;
     padding: 0.375rem;
+  }
+
+  .toast-region {
+    right: calc(6px + var(--safe-right, 0px));
+    max-width: calc(
+      100vw - 12px - var(--safe-left, 0px) - var(--safe-right, 0px)
+    );
   }
 }
 
