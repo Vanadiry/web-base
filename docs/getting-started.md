@@ -108,9 +108,10 @@ initTopbarBehavior();
 ```
 
 - `body.app-shell`：限制为视口高度，顶栏不占滚动条宽度
-- `#topbar`：固定不参与滚动
+- `#topbar`：默认顶栏，固定不参与滚动
+- `.wb-topbar` / `[data-wb-topbar]`：可重复使用的顶栏容器，多个顶栏都固定不参与滚动
 - `#page-scroll`：剩余高度的滚动容器
-- `--topbar-h`：顶栏高度，默认 `48px`，供 Toast 最大高度和半独占进度面板使用
+- `--topbar-h`：顶栏总高度，默认 `48px`，供 Toast 最大高度和半独占进度面板使用；多个顶栏时由项目按总高度设置
 
 半独占进度面板的 `mode: "topbar"` 默认以 `#page-scroll` 为 inert 内容区，并在顶栏下方开始覆盖；顶部偏移可通过 `topOffset` 覆盖，内容区可通过 `inertTarget` 覆盖。
 

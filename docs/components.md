@@ -646,23 +646,50 @@ import { initTopbarBehavior } from "@vanadiry/web-base";
 initTopbarBehavior();
 ```
 
-要求页面存在 `#topbar`，可选元素和默认 ID：
+库只提供顶栏交互和收起行为，不固定顶栏内容，元素结构和内容由项目自行配置。默认查找 `#topbar`，也支持通过 `root` 指定一个或多个顶栏：
+
+```html
+<header class="wb-topbar" data-wb-topbar>
+  <button type="button" data-topbar-menu-btn>菜单</button>
+  <div data-topbar-menu class="hidden">...</div>
+  <button type="button" data-topbar-collapse>收起</button>
+</header>
+<header class="wb-topbar" data-wb-topbar>
+  ...
+</header>
+```
+
+```ts
+initTopbarBehavior({
+  root: "[data-wb-topbar]",
+  menuButton: "[data-topbar-menu-btn]",
+  menu: "[data-topbar-menu]",
+  menuChevron: "[data-topbar-menu-chevron]",
+  collapseButton: "[data-topbar-collapse]"
+});
+```
+
+`root` 为选择器时，匹配到的每个顶栏都会独立初始化，菜单互斥按实例区分。
+
+默认元素和兼容配置：
 
 - 菜单按钮 `#nav-menu-btn`
 - 下拉菜单 `#nav-menu`
 - 箭头 `#nav-menu-chevron`
 - 矮屏收起按钮 `#header-collapse-btn`（默认只在高度 `<= 599px` 显示）
-- 恢复按钮 `#header-restore`（自动创建）
+- 恢复按钮 `#header-restore`（自动创建，类名 `.header-restore`）
 
 功能：
 
 - 点击菜单按钮展开/收起，外部点击、`Esc`、窗口变宽到 `mobileBreakpoint` 时关闭
 - 菜单开关通过事件互斥，默认事件名 `web-base-menu`，可通过 `eventName` 覆盖
-- 高度不足时手动收起顶栏，动画收起到 14px；`Esc` 或窗口高度恢复到 `collapseHeight` 时展开
-- 顶栏收起时设置 `--topbar-h: 0px`，自动创建恢复按钮
+- 高度不足时手动收起当前顶栏，动画收起到 14px；`Esc` 或窗口高度恢复到 `collapseHeight` 时展开
+- 多个顶栏时收起状态互相独立，每个顶栏都有独立的 `.header-shell`、`.header-collapsed` 和 `.header-restore`
+- 单个顶栏收起时同步设置 `body.header-collapsed` 和 `--topbar-h: 0px`
+- 多个顶栏时不会修改全局 `--topbar-h`，项目需按所有顶栏总高度自行设置
 - 减少动效时跳过高度动画
 
-`TopbarOptions` 支持覆盖所有 ID、`eventName`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`）。
+`TopbarOptions` 支持 `root`、`menuButton`、`menu`、`menuChevron`、`collapseButton`、`restoreButton`、`shell`、`eventName`、`instanceId`、`expandLabel`、`mobileBreakpoint`（默认 `800`）、`collapseHeight`（默认 `600`），并保留旧版 `*Id` 配置。
 
 ## 加载条
 

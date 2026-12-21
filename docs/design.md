@@ -17,7 +17,7 @@
 - 深色：`:root`；浅色：`html.light`
 - 主题色：`html[data-theme-color]`，内置 `default` / `pink` / `miku`
 
-表面与文字变量：`--wb-bg` 页面、`--wb-surface` 普通表面、`--wb-surface-alt` 卡片/弹窗、`--wb-surface-raised` 顶栏、`--wb-input` 内凹区域、`--wb-active` 悬停激活、`--wb-text` 主要文字、`--wb-sub` 次要文字、`--wb-sub-dim` 弱化文字/默认滚动条滑块。
+表面与文字变量：`--wb-bg` 页面、`--wb-surface` 普通表面、`--wb-surface-alt` 卡片/弹窗、`--wb-surface-raised` 顶栏、`--wb-input` 内凹区域、`--wb-active` 悬停激活、`--wb-active-raised` 顶栏等 raised 表面的悬停激活、`--wb-text` 主要文字、`--wb-sub` 次要文字、`--wb-sub-dim` 弱化文字/默认滚动条滑块。顶栏内会自动把 `--wb-active` 映射为 `--wb-active-raised`，使顶栏按钮选中/悬停底色比普通表面更深一档。
 
 ### 主要色
 
@@ -100,7 +100,8 @@
 | `.wb-btn-xs` | `1.5rem`（24px） | 12px | 标题旁小操作、多选 |
 | `.wb-btn` | `2rem`（32px） | 13px | 默认操作、弹窗、表单、管理页 |
 | `.wb-btn-lg` | `2.5rem`（40px） | 14px | 结束任务、进度面板中止等主操作 |
-| `.wb-icon-btn` | `2rem × 2rem` | — | 顶栏、工具栏图标按钮 |
+| `.wb-icon-btn` | 同默认按钮 `2rem`（32px） | — | 顶栏、工具栏图标按钮 |
+| `.wb-icon-btn-xs` / `.wb-icon-btn-lg` | 同小按钮 / 大按钮 | — | 图标按钮尺寸变体 |
 
 变体按视觉重量分层：
 
@@ -114,6 +115,8 @@
 - 同一操作区最多一个 Solid 按钮
 - 避免 Solid 危险按钮与危险 Soft 按钮并排出现
 - 高度只从以上档位选择，不按页面另写高度
+- 图标按钮与普通按钮共用高度档位，不再按使用位置单独定义尺寸
+- 顶栏文字导航和图标动作直接复用 `.wb-btn .wb-btn-ghost`，不单独定义顶栏按钮尺寸
 - 独立按钮圆角随尺寸分为 `6px`、`8px`、`10px`，圆角约为高度的 1/4
 - 弹窗 `.wb-concentric` 内按钮统一继承同心圆角；页面独立按钮按尺寸使用对应控件圆角
 - 按钮临时文案变化默认锁定最小宽度，避免布局抖动；需要自适应时配置 `button.autoWidth: true` 或给按钮添加 `data-auto-width`

@@ -52,31 +52,31 @@ if (topbar) {
       <nav id="demo-tabs" class="demo-tabs topbar-tabs" aria-label="Demo 分页"></nav>
       <span class="topbar-spacer"></span>
       <div class="topbar-actions">
-        <button class="wb-icon-btn" type="button" data-theme-mode="auto" aria-label="跟随系统" title="跟随系统">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-mode="auto" aria-label="跟随系统" title="跟随系统">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="3" width="20" height="14" rx="2" />
             <path d="M8 21h8M12 17v4" />
           </svg>
         </button>
-        <button class="wb-icon-btn" type="button" data-theme-mode="dark" aria-label="深色" title="深色">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-mode="dark" aria-label="深色" title="深色">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
           </svg>
         </button>
-        <button class="wb-icon-btn" type="button" data-theme-mode="light" aria-label="浅色" title="浅色">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-mode="light" aria-label="浅色" title="浅色">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
           </svg>
         </button>
         <span class="topbar-sep"></span>
-        <button class="wb-icon-btn" type="button" data-theme-color="default" aria-label="默认主题" title="默认">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-color="default" aria-label="默认主题" title="默认">
           <span class="color-dot color-default"></span>
         </button>
-        <button class="wb-icon-btn" type="button" data-theme-color="pink" aria-label="粉色主题" title="粉色">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-color="pink" aria-label="粉色主题" title="粉色">
           <span class="color-dot color-pink"></span>
         </button>
-        <button class="wb-icon-btn" type="button" data-theme-color="miku" aria-label="葱绿主题" title="葱绿">
+        <button class="wb-btn wb-btn-ghost" type="button" data-theme-color="miku" aria-label="葱绿主题" title="葱绿">
           <span class="color-dot color-miku"></span>
         </button>
       </div>
@@ -128,8 +128,10 @@ if (tabs) {
       (page) =>
         '<a href="' +
         page.href +
+        '" class="wb-btn wb-btn-ghost' +
+        (page.id === current ? " is-active" : "") +
         '"' +
-        (page.id === current ? ' class="active" aria-current="page"' : "") +
+        (page.id === current ? ' aria-current="page"' : "") +
         ">" +
         page.label +
         "</a>"

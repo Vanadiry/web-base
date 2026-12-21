@@ -16,8 +16,16 @@ body.app-shell {
 }
 
 body.app-shell > #topbar,
+body.app-shell > .wb-topbar,
+body.app-shell > [data-wb-topbar],
 body.app-shell > .sticky {
   flex-shrink: 0;
+}
+
+#topbar,
+.wb-topbar,
+[data-wb-topbar] {
+  --wb-active: var(--wb-active-raised);
 }
 
 #page-scroll {

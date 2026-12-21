@@ -53,7 +53,7 @@ disposeTheme(); // 移除系统主题监听
 
 主题变量定义在 `src/styles/tokens.css`，命名统一为 `--wb-*`：
 
-- 背景与表面：`--wb-bg`、`--wb-surface`、`--wb-surface-alt`、`--wb-surface-raised`、`--wb-input`、`--wb-active`
+- 背景与表面：`--wb-bg`、`--wb-surface`、`--wb-surface-alt`、`--wb-surface-raised`、`--wb-input`、`--wb-active`、`--wb-active-raised`（顶栏等 raised 表面上按钮的悬停/选中背景）
 - 文字：`--wb-text`、`--wb-sub`、`--wb-sub-dim`
 - 边框：`--wb-bord`、`--wb-bord-light`、`--wb-bord-mid`、`--wb-bord-strong`、`--wb-bord-xstrong`
 - 语义描边：`--wb-divider`、`--wb-border-subtle`、`--wb-border-floating`、`--wb-border-control`、`--wb-control-bg`
@@ -64,7 +64,7 @@ disposeTheme(); // 移除系统主题监听
 - 圆角与阴影：`--radius-card`、`--radius-modal`、`--radius-control-xs`、`--radius-control`、`--radius-control-lg`、`--radius-chip`、`--radius-nested-min`、`--radius-pill`、`--shadow-overlay`
 - 卡片内边距：`--wb-card-padding`（默认 `1rem`，参与嵌套圆角计算）
 - 动效：`--wb-motion-fast`（`120ms`）、`--wb-motion-base`（`200ms`）、`--wb-motion-slow`（`300ms`）、`--wb-ease-standard`、`--wb-ease-enter`、`--wb-ease-exit`、`--wb-ease-smooth`
-- 控件尺寸：`--wb-control-height-xs`、`--wb-control-height`、`--wb-control-height-lg`、`--wb-control-padding-x-xs`、`--wb-control-padding-x`、`--wb-control-padding-x-lg`、`--wb-icon-button-size`
+- 控件尺寸：`--wb-control-height-xs`、`--wb-control-height`、`--wb-control-height-lg`、`--wb-control-padding-x-xs`、`--wb-control-padding-x`、`--wb-control-padding-x-lg`、`--wb-icon-button-size`（默认跟随 `--wb-control-height`）
 - 响应式断点：`--breakpoint-md: 800px`
 
 `tokens.css` 同时通过 Tailwind `@theme` 将变量映射为 `--color-*`，例如 `--color-bg: var(--wb-bg)`，因此可以使用 `bg-bg`、`bg-surface-alt`、`text-text`、`text-sub`、`border-bord`、`text-primary` 等工具类。

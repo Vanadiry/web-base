@@ -13,7 +13,7 @@
 | 选择器 / 变量 | 说明 |
 | --- | --- |
 | `body.app-shell` | `100dvh` 弹性纵向布局，页面不整体滚动 |
-| `body.app-shell > #topbar` / `.sticky` | 顶栏不收缩 |
+| `body.app-shell > #topbar` / `.wb-topbar` / `[data-wb-topbar]` / `.sticky` | 顶栏不收缩，可重复使用 |
 | `#page-scroll` | 占据剩余高度，纵向滚动，横向隐藏 |
 | `--safe-top/right/bottom/left` | 安全区变量，默认来自 `env(safe-area-inset-*)` |
 | `--topbar-h` | 顶栏高度，默认 `48px` |
@@ -75,7 +75,8 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-btn-primary` | 主要操作按钮，实心强调色 |
 | `.wb-btn-danger` | 危险操作按钮，实心危险色 |
 | `.wb-btn-danger-outline` | 危险淡底描边按钮，属于 Soft 重量，适合中止、取消任务 |
-| `.wb-icon-btn` | 图标按钮，默认尺寸 `--wb-icon-button-size`（`2rem`） |
+| `.wb-icon-btn` | 图标按钮，默认尺寸跟随 `--wb-control-height`（`2rem`） |
+| `.wb-icon-btn-xs` / `.wb-icon-btn-lg` | 图标按钮尺寸变体，分别跟随小按钮 / 大按钮高度 |
 | `.select-text` | 允许选中文本，内部链接/按钮保持指针光标 |
 | `.wb-tooltip` / `.wb-tooltip-title` / `.wb-tooltip-subtitle` / `.wb-tooltip-body` | Tooltip 基础容器与内容块 |
 | `.wb-tooltip-divider` | Tooltip 内横跨左右的全宽分隔线 |
@@ -107,7 +108,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.progress-tone-progress/success/warning/error` | 进度条状态配色 |
 | `#load-bar` / `#load-bar.active` | 顶部加载条 |
 | `.nav-menu-open` / `.nav-menu-closing` | 顶栏下拉菜单出现/收起动画 |
-| `.header-collapse-btn` / `#header-restore` / `.header-shell.header-animating` / `body.header-collapsed` | 矮屏顶栏收起与恢复 |
+| `.header-collapse-btn` / `.header-restore` / `.header-shell.header-collapsed` / `.header-shell.header-animating` | 矮屏顶栏收起与恢复，支持多顶栏独立状态 |
 | `.spin` | 旋转加载图标 |
 | `.fade-in` | 渐入动画 |
 
@@ -121,7 +122,7 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 --wb-surface-alt
 --wb-surface-raised
 --wb-input
---wb-active
+--wb-active / --wb-active-raised
 --wb-text
 --wb-sub
 --wb-sub-dim

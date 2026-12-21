@@ -6,6 +6,7 @@
   --wb-surface-raised: #1c1c1c;
   --wb-input: #151515;
   --wb-active: #303030;
+  --wb-active-raised: #272727;
   --wb-text: rgba(255, 255, 255, 0.88);
   --wb-sub: rgba(255, 255, 255, 0.52);
   --wb-sub-dim: rgba(255, 255, 255, 0.3);
@@ -51,7 +52,7 @@
   --wb-control-padding-x-xs: 0.5rem;
   --wb-control-padding-x: 0.625rem;
   --wb-control-padding-x-lg: 1.25rem;
-  --wb-icon-button-size: 2rem;
+  --wb-icon-button-size: var(--wb-control-height);
   --wb-card-padding: 1rem;
   --wb-motion-fast: 120ms;
   --wb-motion-base: 200ms;
@@ -109,6 +110,7 @@ html.light {
   --wb-surface-raised: #e8e8e8;
   --wb-input: #e8e8e8;
   --wb-active: #e0e0e0;
+  --wb-active-raised: #d8d8d8;
   --wb-text: rgba(0, 0, 0, 0.85);
   --wb-sub: rgba(0, 0, 0, 0.58);
   --wb-sub-dim: rgba(0, 0, 0, 0.3);
@@ -154,6 +156,7 @@ html.light {
   --wb-surface-raised: #191719;
   --wb-input: #151315;
   --wb-active: #342c32;
+  --wb-active-raised: #2b2429;
   --wb-bord: rgba(255, 228, 236, 0.12);
   --wb-bord-light: rgba(255, 228, 236, 0.06);
   --wb-bord-mid: rgba(255, 228, 236, 0.08);
@@ -175,6 +178,7 @@ html.light[data-theme-color="pink"] {
   --wb-surface-raised: #f0e8eb;
   --wb-input: #f0e8ea;
   --wb-active: #e9dde1;
+  --wb-active-raised: #dfd1d6;
   --wb-bord: rgba(120, 40, 65, 0.12);
   --wb-bord-light: rgba(120, 40, 65, 0.06);
   --wb-bord-mid: rgba(120, 40, 65, 0.08);
@@ -204,6 +208,7 @@ html.light[data-theme-color="pink"] {
   --wb-surface-raised: #151a1a;
   --wb-input: #111616;
   --wb-active: #2c3b3a;
+  --wb-active-raised: #202c2b;
   --wb-bord: rgba(220, 255, 252, 0.12);
   --wb-bord-light: rgba(220, 255, 252, 0.06);
   --wb-bord-mid: rgba(220, 255, 252, 0.08);
@@ -225,6 +230,7 @@ html.light[data-theme-color="miku"] {
   --wb-surface-raised: #e3efee;
   --wb-input: #e2eded;
   --wb-active: #d7e8e6;
+  --wb-active-raised: #c9dfdc;
   --wb-bord: rgba(20, 95, 90, 0.12);
   --wb-bord-light: rgba(20, 95, 90, 0.06);
   --wb-bord-mid: rgba(20, 95, 90, 0.08);
@@ -240,6 +246,7 @@ html.light[data-theme-color="miku"] {
   --color-surface-raised: var(--wb-surface-raised);
   --color-input: var(--wb-input);
   --color-active: var(--wb-active);
+  --color-active-raised: var(--wb-active-raised);
   --color-text: var(--wb-text);
   --color-sub: var(--wb-sub);
   --color-sub-dim: var(--wb-sub-dim);
