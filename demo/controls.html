@@ -130,6 +130,21 @@
             </div>
           </section>
 
+          <section class="demo-section wide" id="cards">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">卡片与文本高亮</h3>
+            </div>
+            <div
+              id="card-demo"
+              class="demo-row"
+              style="align-items: stretch"
+            ></div>
+            <div class="demo-hint">
+              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。
+            </div>
+          </section>
+
           <section class="demo-section wide" id="toast">
             <div class="wb-section-title" style="margin-bottom: 10px">
               <span class="wb-section-bar" aria-hidden="true"></span>
@@ -394,6 +409,24 @@
         wb.beginLoading();
         setTimeout(() => wb.endLoading(), 5000);
       };
+
+      document.getElementById("card-demo").innerHTML =
+        wb.card({
+          href: "#",
+          image: "./avatar.svg",
+          title: "搜索结果示例",
+          subtitle: "副标题",
+          detail: "详情信息可以放在标题下方，右侧显示 ID 或数量。",
+          trailing: "#123",
+          highlight: "示例",
+          className: "wb-hover-lift wb-hover-lift-border"
+        }) +
+        wb.card({
+          text: "这是一段只有文本的卡片内容。\n可以在这里展示许可正文、日志或说明，并高亮关键词。",
+          highlight: "文本",
+          maxHeight: "72px",
+          scrollbar: "thin"
+        });
     </script>
   </body>
 </html>

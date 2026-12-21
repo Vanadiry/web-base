@@ -106,7 +106,12 @@ CSS 使用基于 `html:not([data-wb-...])` 的选择器（全局滚动条规则�
 | `.wb-disclosure-title` / `.wb-disclosure-subtitle` / `.wb-disclosure-subline` / `.wb-disclosure-tag` | 折叠项标题、副标题、说明和右侧标签 |
 | `.wb-disclosure-toggle` / `.wb-disclosure-chevron` | 展开收起按钮与箭头 |
 | `.wb-disclosure-body` / `.wb-disclosure-body-inner` / `.wb-disclosure-body-content` | 折叠内容与展开收起高度动画 |
-| `.wb-card` / `.wb-text-box` / `.wb-text-box-content` | 通用卡片与可滚动文本框 |
+| `.wb-card` | 通用卡片容器，支持 surface / input 等变体 |
+| `.wb-card-row` / `.wb-card-row-content` | 行式卡片布局，可用于搜索结果和列表项 |
+| `.wb-card-media` / `.wb-card-main` / `.wb-card-title-row` | 行式卡片媒体、主内容和标题行 |
+| `.wb-card-title` / `.wb-card-subtitle` / `.wb-card-detail` / `.wb-card-trailing` | 行式卡片标题、副标题、详情和右侧指标 |
+| `.wb-text-box` / `.wb-text-box-content` | 文本卡片和独立滚动文本区域 |
+| `.wb-text-highlight` | 文本关键词高亮标记 |
 | `.license-item` / `.license-chevron` | 兼容旧许可折叠项类，及折叠箭头旋转 |
 | `.toast-region` / `.toast-stack` / `.toast-bar` / `.toast-bar-fill` | Toast 区域、堆叠与进度条 |
 | `.switch` / `.switch-input` / `.is-on` | Switch 开关轨道与隐藏 checkbox，配合 `switchHtml()` |

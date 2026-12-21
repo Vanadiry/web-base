@@ -299,6 +299,65 @@ test("disclosureItem helper", () => {
   assert.equal(link.includes("data-wb-disclosure-toggle"), false);
 });
 
+test("highlightText", () => {
+  assert.equal(wb.highlightText("a&b", ""), "a&amp;b");
+  const one = wb.highlightText("魔法少女小圆", "魔法");
+  assert.match(one, /<span class="wb-text-highlight">魔法<\/span>少女小圆/);
+  const many = wb.highlightText("Alpha beta ALPHA", ["alpha", "beta"]);
+  assert.match(many, /<span class="wb-text-highlight">Alpha<\/span>/);
+  assert.match(many, /<span class="wb-text-highlight">ALPHA<\/span>/);
+  const strict = wb.highlightText("Alpha alpha", "alpha", {
+    caseSensitive: true
+  });
+  assert.equal(
+    strict.includes('<span class="wb-text-highlight">Alpha</span>'),
+    false
+  );
+  const escaped = wb.highlightText("<script>", "script");
+  assert.match(
+    escaped,
+    /&lt;<span class="wb-text-highlight">script<\/span>&gt;/
+  );
+});
+
+test("card helper", () => {
+  const row = wb.card({
+    href: "/subject?id=1",
+    image: "/cover.jpg",
+    title: "标题",
+    subtitle: "副标题",
+    detail: "详情",
+    trailing: "#123",
+    highlight: "标",
+    target: "_blank"
+  });
+  assert.match(row, /^<a /);
+  assert.match(row, /class="wb-card wb-card-row"/);
+  assert.match(row, /href="\/subject\?id=1"/);
+  assert.match(row, /rel="noopener noreferrer"/);
+  assert.match(row, /class="wb-card-media"/);
+  assert.match(row, /<span class="wb-text-highlight">标<\/span>题/);
+  assert.match(row, /class="wb-card-trailing">#123<\/span>/);
+
+  const action = wb.card({
+    action: "open-item",
+    title: "Action",
+    iconName: "refresh"
+  });
+  assert.match(action, /^<button /);
+  assert.match(action, /data-card-action="open-item"/);
+
+  const text = wb.card({
+    text: "第一行\n许可正文",
+    highlight: "许可",
+    maxHeight: "8rem"
+  });
+  assert.match(text, /class="wb-card wb-text-box"/);
+  assert.match(text, /--wb-text-box-max-height:8rem/);
+  assert.match(text, /<span class="wb-text-highlight">许可<\/span>正文/);
+  assert.match(text, /第一行\n/);
+});
+
 test("textBox helper", () => {
   const html = wb.textBox("line 1\nline 2", {
     maxHeight: "8rem",

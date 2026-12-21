@@ -7,6 +7,7 @@ export * from "./i18n";
 export * from "./i18n-keys";
 export * from "./modal";
 export * from "./disclosure";
+export * from "./card";
 export * from "./text-box";
 export * from "./toast";
 export * from "./overlay";

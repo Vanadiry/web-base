@@ -3,7 +3,7 @@ import { bindDisclosures, disclosureItem } from "./disclosure";
 import { t } from "./i18n";
 import { externalUrlModal } from "./links";
 import { createModal } from "./modal";
-import { textBox } from "./text-box";
+import { card } from "./card";
 import { showError } from "./toast";
 import { escapeHtml } from "./utils";
 
@@ -65,7 +65,7 @@ export async function openLicensesModal(): Promise<void> {
           textKeys.forEach(function (key) {
             const licenseText = data.texts && data.texts[key];
             if (!licenseText) return;
-            textBlocks += textBox(escapeHtml(licenseText));
+            textBlocks += card({ text: licenseText });
           });
           const hasText = !!textBlocks;
           const source = item.source || item.url || "";

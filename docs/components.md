@@ -726,14 +726,44 @@ bindDisclosures(container);
 
 `bindDisclosures(root)` 负责整行点击、展开按钮和键盘按钮交互，返回解绑函数；`setDisclosureOpen(item, open)` 可编程控制单个折叠项。展开内容使用网格行高过渡，收起时设置 `inert` 与 `aria-hidden`，减少动效时跳过高度动画。
 
-## 文本框
+## 卡片
 
 ```ts
-import { textBox } from "@vanadiry/web-base";
+import { card, highlightText } from "@vanadiry/web-base";
+```
+
+`card(options)` 生成通用卡片：
+
+- 带 `media`、`image`、`iconName`、`title`、`subtitle`、`detail` 或 `trailing` 时，渲染为行式卡片 `.wb-card-row`
+- 只传 `text` 或 `textHtml` 时，渲染为文本卡片 `.wb-text-box`
+- `href` 将整卡渲染为链接，`action` 将整卡渲染为按钮并输出 `data-card-action`
+- `highlight` 可为 `title`、`subtitle`、`detail`、`text` 高亮关键词
+- `maxHeight`、`scrollbar` 控制文本卡片滚动区域
+- 图片和图标媒体使用 `.wb-card-media`，默认 `2.5rem` 方形裁切
+
+```ts
+const result = card({
+  href: "/subject?id=1",
+  image: "/cover.jpg",
+  title: "标题",
+  subtitle: "副标题",
+  detail: "详情信息",
+  trailing: "#123",
+  highlight: "标题"
+});
+```
+
+`highlightText(text, query, options?)` 先转义文本，再按普通字符串或关键词数组包裹 `.wb-text-highlight`；默认不区分大小写，可通过 `caseSensitive: true` 开启区分大小写。
+
+### 文本框
+
+`textBox(content, options?)` 保留为兼容封装，等价于只有 `textHtml` 的 `card()`：
+
+```ts
 const html = textBox("纯文本内容", { maxHeight: "8rem", scrollbar: "thin" });
 ```
 
-`textBox(content, options?)` 生成 `wb-card wb-text-box` 结构，内部带独立滚动区域和文本样式。`content` 按 HTML 插入，纯文本请先转义；`maxHeight` 控制最大高度，`scrollbar` 支持 `auto` / `thin` / `hidden`。
+`textBox` 的 `content` 按 HTML 插入，纯文本请先转义；新的文本卡片推荐直接使用 `card({ text })`。
 
 ## 加载条
 
