@@ -143,10 +143,11 @@
 
 ## 表单控件
 
-- 文本输入、多行文本和下拉选单分别使用 `.wb-input` / `.wb-textarea` / `.wb-select`
+- 文本输入、多行文本、下拉选单和单选/复选框分别使用 `.wb-input` / `.wb-textarea` / `.wb-select` / `.wb-radio` / `.wb-checkbox`
 - 高度、内边距、圆角沿用 `--wb-control-height*`、`--wb-control-padding-x*` 和 `--radius-control*` 档位
 - 背景使用 `--wb-input`，描边使用 `--wb-border-control`，主文字使用 `--wb-text`，placeholder 使用 `--wb-sub-dim`
 - 下拉箭头由 `.wb-select` 通过 CSS mask 内置，颜色使用 `--wb-sub` / 可覆盖的 `--wb-select-arrow-color`，不依赖业务项目图标资源
+- 单选与复选框沿用系统原生控件，只通过 `accent-color` 使用 `--wb-primary`，不重绘边框、圆点或对勾；禁用状态降低透明度
 - 焦点轮廓沿用全局 `:focus-visible`；禁用状态降低透明度；`aria-invalid="true"` 使用危险色描边
 - 不在页面中另写输入框高度、焦点环、错误描边或下拉箭头特例
 

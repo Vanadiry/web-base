@@ -1558,6 +1558,23 @@ html.light .wb-tooltip-close img {
   font-size: 0.875rem;
 }
 
+/* 单选框与复选框：沿用系统原生控件，只通过 accent-color 跟随主题 */
+.wb-checkbox,
+.wb-radio {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--wb-primary);
+  cursor: pointer;
+}
+
+.wb-checkbox:disabled,
+.wb-radio:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* 通用 switch 开关 */
 /* 隐藏 checkbox 固定定位，避免 sr-only 在滚动容器内逃逸并撑出根页面滚动 */
 .switch-input {
@@ -1910,6 +1927,10 @@ html.light .wb-tooltip-close img {
   .wb-btn,
   .wb-btn-underline::after,
   .wb-icon-btn,
+  .wb-input,
+  .wb-textarea,
+  .wb-select > select,
+  .wb-select::after,
   .wb-overlay,
   .wb-hover-lift,
   .wb-hover-border,

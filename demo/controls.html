@@ -284,8 +284,59 @@
                                 </select>
                             </span>
                         </div>
+                        <div
+                            class="demo-row"
+                            style="margin-top: 8px; align-items: center"
+                        >
+                            <span class="topbar-meta">单选与复选</span>
+                            <label class="demo-switch">
+                                <input
+                                    class="wb-radio"
+                                    type="radio"
+                                    name="demo-radio"
+                                    checked
+                                />
+                                <span class="topbar-meta">单选 A</span>
+                            </label>
+                            <label class="demo-switch">
+                                <input
+                                    class="wb-radio"
+                                    type="radio"
+                                    name="demo-radio"
+                                />
+                                <span class="topbar-meta">单选 B</span>
+                            </label>
+                            <label class="demo-switch">
+                                <input
+                                    class="wb-checkbox"
+                                    type="checkbox"
+                                    checked
+                                />
+                                <span class="topbar-meta">复选选中</span>
+                            </label>
+                            <label class="demo-switch">
+                                <input class="wb-checkbox" type="checkbox" />
+                                <span class="topbar-meta">复选未选</span>
+                            </label>
+                            <label class="demo-switch">
+                                <input
+                                    class="wb-checkbox"
+                                    id="demo-checkbox-indeterminate"
+                                    type="checkbox"
+                                />
+                                <span class="topbar-meta">半选</span>
+                            </label>
+                            <label class="demo-switch">
+                                <input
+                                    class="wb-checkbox"
+                                    type="checkbox"
+                                    disabled
+                                />
+                                <span class="topbar-meta">禁用</span>
+                            </label>
+                        </div>
                         <div class="demo-hint">
-                            输入框、文本域和下拉选单共用控件高度、圆角、描边和表面变量；.wb-select
+                            输入框、文本域、下拉选单和单选/复选框共用控件高度、圆角、描边和表面变量；.wb-select
                             内置下拉箭头并自动预留空间；焦点轮廓沿用全局
                             :focus-visible，错误状态通过 aria-invalid 设置。
                         </div>
@@ -653,6 +704,10 @@
         <script type="module">
             import { wb } from "./demo.js";
 
+            const indeterminate = document.getElementById(
+                "demo-checkbox-indeterminate"
+            );
+            if (indeterminate) indeterminate.indeterminate = true;
             document.getElementById("btn-info").onclick = () =>
                 wb.showInfo("这是一条信息提示");
             document.getElementById("btn-success").onclick = () =>

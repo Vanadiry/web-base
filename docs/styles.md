@@ -42,6 +42,7 @@
 | `.wb-select` | 原生 `select` 外层容器，内置下拉箭头并自动预留右侧空间 |
 | `.wb-input-xs` / `.wb-input-lg` | 输入框小号 / 大号尺寸修饰，字号与内边距随尺寸档位变化 |
 | `.wb-select-xs` / `.wb-select-lg` | 下拉选单小号 / 大号尺寸修饰 |
+| `.wb-radio` / `.wb-checkbox` | 系统原生单选框与复选框，通过 `accent-color` 跟随主题色 |
 | `.wb-btn` | 通用中性按钮，轻微填充、无默认描边、统一字重 `500`，默认高度 `--wb-control-height`（`2rem`） |
 | `.wb-btn-outline` | 轻填充加边界的中性按钮，用于复杂背景或需要明确边界的场景 |
 | `.wb-btn-underline` | 无底色、无边框的下划线按钮，选中或激活时显示底部主题色横线 |

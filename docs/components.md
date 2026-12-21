@@ -477,12 +477,16 @@ el.addEventListener("mouseleave", hideTooltip);
     <option value="b">选项 B</option>
   </select>
 </span>
+<input class="wb-radio" type="radio" name="demo" checked />
+<input class="wb-checkbox" type="checkbox" checked />
 ```
 
 - `.wb-input` / `.wb-textarea`：默认控件高度、圆角、`--wb-input` 背景和 `--wb-border-control` 描边
 - `.wb-input-xs` / `.wb-input-lg`：输入框小号 / 大号尺寸修饰；文本域可叠加组合以复用字号、内边距和圆角
 - `.wb-select`：包裹原生 `select`，隐藏浏览器默认箭头，内置主题色箭头并自动预留右侧空间
 - `.wb-select-xs` / `.wb-select-lg`：下拉选单小号 / 大号尺寸修饰
+- `.wb-radio` / `.wb-checkbox`：直接使用系统原生控件，通过 `accent-color` 跟随 `--wb-primary`，不重绘边框、圆点或对勾；支持原生 `indeterminate`
+- 禁用状态降低透明度；焦点样式沿用原生控件与全局 `:focus-visible`
 - placeholder 使用 `--wb-sub-dim`；hover 增强描边；disabled 降低透明度；`aria-invalid="true"` 使用 `--wb-danger` 描边
 - 焦点轮廓沿用全局 `:focus-visible`，不单独覆盖
 - 可用 `--wb-input-height`、`--wb-input-font-size`、`--wb-textarea-min-height`、`--wb-select-arrow-inset`、`--wb-select-arrow`、`--wb-select-arrow-color` 按需覆盖
