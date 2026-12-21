@@ -149,6 +149,14 @@
 - 支持合并计数、进度条、倒计时、`done()` 状态切换、不可见时暂停倒计时
 - 超出视口时内部滚动并隐藏滚动条；默认 `overflow: visible`，仅 `.is-scrollable` 时启用滚动
 
+### Card 文字层级
+
+- 卡片标题、复杂卡片区块标题使用 14px / `--wb-text` / 600 字重
+- 卡片正文、说明、副标题、详情和文本卡片统一使用 12px / `--wb-sub` / 1.6 行高
+- 复杂卡片内容块默认属于正文，不再继承页面正文的 14px；需要标题时显式使用 `.wb-card-section-title` 或 `cardSection(..., { title: true })`
+- `.wb-card-bordered`、`.wb-card-elevated`、`.wb-card-overlay` 只改变卡片表面，不改变文字层级
+- 按钮、控件使用 13px，卡片正文不使用 11px 或 13px 等零散字号
+
 ### Card 与 Tooltip
 
 - Tooltip 是小型信息展示层，保持紧凑样式，支持悬浮只读与固定模式，不承载复杂卡片表面

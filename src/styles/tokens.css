@@ -64,6 +64,9 @@
   --wb-card-padding: 1rem;
   --wb-card-border-width: 0px;
   --wb-card-shadow: none;
+  --wb-card-font-size: 0.75rem;
+  --wb-card-title-size: 0.875rem;
+  --wb-card-line-height: 1.6;
   --wb-motion-fast: 120ms;
   --wb-motion-base: 200ms;
   --wb-motion-slow: 300ms;

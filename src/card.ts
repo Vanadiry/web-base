@@ -107,6 +107,8 @@ export function highlightText(
 
 export interface CardSectionOptions {
   className?: string;
+  /** 是否作为卡片区块标题显示 */
+  title?: boolean;
 }
 
 // 生成卡片内通用内容块，可用于评分卡等复杂内容组合
@@ -114,12 +116,11 @@ export function cardSection(
   content: string,
   options: CardSectionOptions = {}
 ): string {
+  const classes = ["wb-card-section"];
+  if (options.title) classes.push("wb-card-section-title");
+  if (options.className) classes.push(options.className);
   return (
-    '<div class="wb-card-section' +
-    (options.className ? " " + escapeAttr(options.className) : "") +
-    '">' +
-    content +
-    "</div>"
+    '<div class="' + escapeAttr(classes.join(" ")) + '">' + content + "</div>"
   );
 }
 

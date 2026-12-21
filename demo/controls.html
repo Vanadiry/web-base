@@ -167,7 +167,9 @@
             </div>
             <div id="card-demo"></div>
             <div class="demo-hint">
-              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片是只有文本的卡片，可附加关键词高亮和独立滚动。卡片默认没有外框和抬升，可通过
+              行式卡片支持媒体、标题、副标题、详情、右侧指标；文本卡片和复杂卡片正文统一使用
+              12px 说明文字，区块标题通过 cardSection 的 title 选项使用 14px
+              标题样式。卡片默认没有外框和抬升，可通过
               bordered、elevated、overlay、radius 配置表面；搜索结果只附加
               wb-hover-border。
             </div>
@@ -493,7 +495,7 @@
         }) +
         wb.card({
           content:
-            wb.cardSection("复杂卡片内容") +
+            wb.cardSection("复杂卡片内容", { title: true }) +
             wb.cardSection("通过 content、cardSection 和 cardDivider 组合。") +
             wb.cardDivider() +
             wb.cardSection("适合评分卡等自定义区块。")
@@ -501,14 +503,14 @@
         wb.card({
           bordered: true,
           content:
-            wb.cardSection("带外框卡片") +
+            wb.cardSection("带外框卡片", { title: true }) +
             wb.cardSection("使用 bordered 或 .wb-card-bordered 添加静态外框。")
         }) +
         wb.card({
           overlay: true,
           radius: "var(--radius-modal)",
           content:
-            wb.cardSection("浮层表面") +
+            wb.cardSection("浮层表面", { title: true }) +
             wb.cardSection("overlay 复用浮层外框和阴影，radius 可覆盖圆角。")
         });
 
@@ -545,7 +547,7 @@
       wb.bindDisclosures(disclosureDemo);
 
       const floatingCardContent = () =>
-        wb.cardSection("浮层 Card") +
+        wb.cardSection("浮层 Card", { title: true }) +
         wb.cardSection("点击触发器打开或关闭，点击外部或按 Esc 也可关闭。") +
         wb.cardDivider() +
         wb.cardSection("内容直接放入 Card 表面。");

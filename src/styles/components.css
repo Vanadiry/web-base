@@ -703,10 +703,24 @@ button.wb-card {
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
+  color: var(--wb-sub);
+  font-size: var(--wb-card-font-size, 0.75rem);
+  line-height: var(--wb-card-line-height, 1.6);
 }
 
 .wb-card-section {
   min-width: 0;
+  color: var(--wb-sub);
+  font-size: var(--wb-card-font-size, 0.75rem);
+  line-height: var(--wb-card-line-height, 1.6);
+  overflow-wrap: anywhere;
+}
+
+.wb-card-section-title {
+  color: var(--wb-text);
+  font-size: var(--wb-card-title-size, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -762,7 +776,7 @@ button.wb-card {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--wb-text);
-  font-size: 0.875rem;
+  font-size: var(--wb-card-title-size, 0.875rem);
   font-weight: 600;
 }
 
@@ -773,14 +787,14 @@ button.wb-card {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--wb-sub);
-  font-size: 0.75rem;
+  font-size: var(--wb-card-font-size, 0.75rem);
 }
 
 .wb-card-detail {
   margin-top: 0.125rem;
   color: var(--wb-sub);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font-size: var(--wb-card-font-size, 0.75rem);
+  line-height: var(--wb-card-line-height, 1.6);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -810,7 +824,7 @@ button.wb-card {
   white-space: nowrap;
   color: var(--wb-sub);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
+  font-size: var(--wb-card-font-size, 0.75rem);
 }
 
 .wb-text-highlight {
@@ -826,8 +840,8 @@ button.wb-card {
   max-height: var(--wb-text-box-max-height, 12rem);
   padding: 0.625rem 0.5rem;
   color: var(--wb-sub);
-  font-size: 0.75rem;
-  line-height: 1.6;
+  font-size: var(--wb-card-font-size, 0.75rem);
+  line-height: var(--wb-card-line-height, 1.6);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

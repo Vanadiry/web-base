@@ -172,12 +172,16 @@ body {
   background: var(--wb-active);
 }
 .setting-label {
-  font-size: 14px;
+  color: var(--wb-text);
+  font-size: var(--wb-card-title-size, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
 }
 .setting-desc {
-  font-size: 11px;
-  color: var(--wb-sub);
   margin-top: 2px;
+  color: var(--wb-sub);
+  font-size: var(--wb-card-font-size, 0.75rem);
+  line-height: var(--wb-card-line-height, 1.6);
 }
 
 /* 变量调节器 */

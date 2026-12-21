@@ -392,6 +392,14 @@ test("card helper", () => {
   assert.match(surface, /style="--wb-card-radius:var\(--radius-modal\)"/);
   const overlay = wb.card({ overlay: true, text: "overlay" });
   assert.match(overlay, /class="wb-card wb-text-box wb-card-overlay"/);
+  const titledSection = wb.cardSection("标题", {
+    title: true,
+    className: "extra"
+  });
+  assert.match(
+    titledSection,
+    /class="wb-card-section wb-card-section-title extra"/
+  );
 });
 
 test("textBox helper", () => {

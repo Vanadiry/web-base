@@ -843,6 +843,7 @@ import { card, highlightText } from "@vanadiry/web-base";
 - `lineChars` 控制高亮截断时的每行估算字符数，默认 `24`
 - 有 `highlight` 且字段被行数限制时，`highlightText` 会优先把第一个高亮匹配放在中间并截断左右，避免高亮被截掉
 - `content` 接收任意卡片内容 HTML，可配合 `cardSection()`、`cardDivider()` 组合文本、混合文本、分隔线、图表等复杂内容
+- 卡片正文统一使用 12px / `--wb-sub` / 1.6 行高；卡片标题使用 14px / `--wb-text`；复杂卡片的普通 section 默认是正文，需要标题时使用 `cardSection("标题", { title: true })`
 - `bordered` 添加静态外框类 `.wb-card-bordered`，默认 `false`
 - `elevated` 添加浮层阴影类 `.wb-card-elevated`，默认 `false`
 - `overlay` 添加覆盖层表面预设 `.wb-card-overlay`（浮层外框 + 浮层阴影），默认 `false`
@@ -888,7 +889,17 @@ const ratingCard = card({
 });
 ```
 
-`cardSection(content, options?)` 生成 `.wb-card-section` 内容块，`cardDivider()` 生成 `.wb-card-divider` 分隔线。
+`cardSection(content, options?)` 生成 `.wb-card-section` 内容块，`options.title` 为 `true` 时额外添加 `.wb-card-section-title`，`options.className` 可附加自定义类；`cardDivider()` 生成 `.wb-card-divider` 分隔线。
+
+```ts
+const cardHtml = card({
+  content:
+    cardSection("ELO 评分", { title: true }) +
+    cardSection("正文说明统一为 12px 小字。") +
+    cardDivider() +
+    cardSection("我的评分")
+});
+```
 
 `highlightText(text, query, options?)` 先转义文本，再按普通字符串或关键词数组包裹 `.wb-text-highlight`；默认不区分大小写，可通过 `caseSensitive: true` 开启区分大小写。传入 `maxLength` 时会在截断时保留高亮匹配，默认 `keepMatch: true`，可设为 `false` 按普通尾部截断。
 
