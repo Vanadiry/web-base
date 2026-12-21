@@ -30,13 +30,13 @@
 | 链接 | `src/links.ts` | 复制反馈、外部链接弹窗、协议校验 |
 | 遮罩 | `src/overlay.ts` | 按钮和媒体表面的遮罩层辅助 |
 | 折叠项 | `src/disclosure.ts` | 可折叠行 HTML、展开收起与交互绑定 |
-| 卡片 | `src/card.ts` | 通用卡片、行式卡片、文本卡片与文本高亮 |
-| 文本框 | `src/text-box.ts` | 文本卡片的兼容辅助 |
+| 卡片 | `src/card.ts` | 通用卡片、行式卡片、文本卡片、文本高亮与 `textBox` 兼容辅助 |
+| 浮层 | `src/floating.ts` | 悬浮与固定浮层实例、定位动画、关闭策略和 `bindFloatingCard` |
 | 许可 | `src/licenses.ts` | 第三方许可数据加载与折叠弹窗 |
 | Lightbox | `src/lightbox.ts` | 图片预览、缩放、拖拽、双指缩放 |
 | 加载条 | `src/loading.ts` | 顶部加载条与并发计数 |
 | 顶栏 | `src/topbar.ts` | 窄屏菜单开合、矮屏顶栏收起与恢复 |
-| Tooltip | `src/tooltip.ts` | 悬浮提示定位、边界处理与内容块组合 |
+| Tooltip | `src/tooltip.ts` | 提示内容块与 `showTooltip` / `pinTooltip` 兼容接口 |
 | Switch | `src/switch.ts` | 通用开关 HTML 与圆角配置 |
 | Slider | `src/slider.ts` | range 滑动条 HTML、填充进度同步与事件绑定 |
 | 滚动区域 | `src/scroll-area.ts` | 独立滚动容器 class / DOM 创建辅助 |
