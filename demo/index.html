@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo · 外观与变量</title>
+    <title>web-base demo - 外观与变量</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <link rel="stylesheet" href="./demo.css" />
   </head>
@@ -14,7 +14,7 @@
       <div class="page">
         <h2 class="page-title">外观与变量</h2>
         <p class="page-desc">
-          调整主题模式与颜色、基础样式开关、圆角、尺寸、滚动条、Switch、滑动条、小标题等变量，实时预览效果。
+          调整主题模式、主题色、基础样式开关、圆角、尺寸、滚动条、Switch、滑动条和小标题等变量，并实时预览效果。
         </p>
         <nav id="demo-tabs" class="demo-tabs"></nav>
 
@@ -26,9 +26,9 @@
             </div>
             <div id="style-switches"></div>
             <div class="demo-hint">
-              对应 configure({style})
-              的四个开关；关闭后恢复浏览器原生行为。滚动条开关会影响整个 demo
-              页面。
+              对应 configure 的 style
+              配置，共四个开关。关闭后恢复浏览器原生行为，滚动条开关影响整个
+              demo 页面。
             </div>
           </section>
 
@@ -135,8 +135,8 @@
                     <h3 class="wb-section-title-label">小标题预览</h3>
                   </div>
                   <div class="demo-hint" style="margin-top: 0">
-                    容器内控件使用同心圆角：max(最小圆角, 外层圆角 -
-                    卡片内边距)；独立控件仍使用 --radius-control。
+                    容器内控件使用同心圆角，内层圆角为外层圆角减去卡片内边距，且不低于最小圆角；独立控件仍使用
+                    --radius-control。
                   </div>
                 </div>
               </div>
@@ -292,7 +292,7 @@
           " - " +
           padding +
           ")" +
-          " · 卡片内嵌套圆角 " +
+          "；卡片内嵌套圆角 " +
           cardNested +
           "px = max(" +
           min +

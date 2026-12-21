@@ -1,5 +1,7 @@
 # 样式说明
 
+> 本文由AI生成。
+
 样式入口为 `@vanadiry/web-base/style.css`，由以下部分组成：
 
 - `tokens.css`：默认黑白灰主题、粉色（Pink）和葱绿（Miku Green）主题、`--wb-*` 变量及 Tailwind `@theme` 映射

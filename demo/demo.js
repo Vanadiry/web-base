@@ -9,7 +9,7 @@ const messages = {
   "common.copyFailed": "复制失败",
   "common.error": "错误",
   "common.info": "信息",
-  "common.loading": "加载中…",
+  "common.loading": "加载中",
   "common.open": "打开",
   "common.success": "成功",
   "common.warning": "警告",

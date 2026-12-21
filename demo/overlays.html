@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo · 弹窗与浮层</title>
+    <title>web-base demo - 弹窗与浮层</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <link rel="stylesheet" href="./demo.css" />
   </head>
@@ -49,8 +49,8 @@
             </div>
             <div class="demo-hint">
               普通弹窗默认使用 md 尺寸；确认弹窗使用 sm 尺寸；宽弹窗使用 lg
-              尺寸；许可弹窗使用 lg + fill；分隔线默认不显示，可按需开启或用
-              modalDivider() 插入。
+              尺寸；许可弹窗使用 lg 与 fill；分隔线默认关闭，通过
+              headerDivider、footerDivider 开启，或使用 modalDivider() 插入。
             </div>
           </section>
 
@@ -68,7 +68,7 @@
                 独占进度面板
               </button>
               <button class="wb-btn" type="button" id="btn-progress-topbar">
-                半独占进度面板（顶栏可操作）
+                半独占进度面板
               </button>
             </div>
             <div class="demo-hint">
@@ -146,12 +146,12 @@
         const handle = wb.createProgressPanel({
           title: mode === "topbar" ? "半独占进度面板" : "独占进度面板",
           mode,
-          status: "准备中…",
+          status: "准备中",
           detail: "",
           cancel: () => {
             if (handle.closed()) return;
             clearInterval(demoTimer);
-            handle.setStatus("正在终止…");
+            handle.setStatus("正在终止");
             handle.setTone("warning");
             setTimeout(() => {
               if (!handle.closed()) handle.close();
@@ -168,7 +168,7 @@
           percent = Math.min(100, percent + 10);
           stage++;
           handle.setStatus("演示任务进行中");
-          handle.setProgress(percent, "阶段 " + stage + " · " + percent + "%");
+          handle.setProgress(percent, "阶段 " + stage + "，" + percent + "%");
           if (percent >= 100) {
             clearInterval(demoTimer);
             handle.setStatus("完成");

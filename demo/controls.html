@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo · 控件与反馈</title>
+    <title>web-base demo - 控件与反馈</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <link rel="stylesheet" href="./demo.css" />
   </head>
@@ -194,8 +194,7 @@
                     .scroll-area-x
                   </div>
                   <div style="white-space: nowrap">
-                    横向滚动内容示例 · 第一项 · 第二项 · 第三项 · 第四项 ·
-                    第五项 · 第六项
+                    横向滚动内容示例、第一项、第二项、第三项、第四项、第五项、第六项
                   </div>
                 </div>
               </div>
@@ -217,11 +216,11 @@
       document.getElementById("btn-success").onclick = () =>
         wb.showSuccess("操作已完成");
       document.getElementById("btn-warn").onclick = () =>
-        wb.showWarn("请注意当前状态");
+        wb.showWarn("当前状态异常");
       document.getElementById("btn-error").onclick = () =>
         wb.showError("发生了一个错误");
       document.getElementById("btn-loading").onclick = () => {
-        const loading = wb.showLoading("演示任务", "正在处理…");
+        const loading = wb.showLoading("演示任务", "正在处理");
         setTimeout(() => loading.done("处理完成", "success", 4), 1000);
       };
       document.getElementById("btn-merge").onclick = () => {
@@ -251,7 +250,7 @@
       const richTooltip =
         wb.tooltipHeader({
           title: "第 01 集",
-          subtitle: "正片 · 24 分钟"
+          subtitle: "正片，24 分钟"
         }) +
         wb.tooltipBody("这是组合内容，可包含标题、小标题和任意正文。") +
         wb.tooltipDivider() +

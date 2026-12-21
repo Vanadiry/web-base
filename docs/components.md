@@ -1,5 +1,7 @@
 # 组件与模块 API
 
+> 本文由AI生成。
+
 所有模块都从包入口导出：
 
 ```ts
@@ -373,7 +375,7 @@ el.addEventListener("mouseleave", hideTooltip);
 const html =
   tooltipHeader({
     title: "第 01 集",
-    subtitle: "正片 · 24 分钟"
+    subtitle: "正片，24 分钟"
   }) +
   tooltipBody("这是正文内容。") +
   tooltipDivider() +

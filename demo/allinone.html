@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>web-base demo · All in One 嵌套压力测试</title>
+    <title>web-base demo - All in One 嵌套压力测试</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <link rel="stylesheet" href="./demo.css" />
   </head>
@@ -14,8 +14,8 @@
       <div class="page">
         <h2 class="page-title">All in One 嵌套压力测试</h2>
         <p class="page-desc">
-          这里不追求美观，只把组件、卡片、滚动区、开关、滑条、弹窗、Tooltip、Toasts
-          等尽量多层嵌套，用于检查层级、圆角、滚动、焦点和事件委托是否稳定。
+          将组件、卡片、滚动区域、开关、滑动条、弹窗、Tooltip 和 Toast
+          等尽量多层嵌套，用于检查层级、圆角、滚动、焦点和事件委托。
         </p>
         <nav id="demo-tabs" class="demo-tabs"></nav>
 
@@ -87,7 +87,7 @@
                   <div class="wb-section-title" style="margin-bottom: 8px">
                     <span class="wb-section-bar" aria-hidden="true"></span>
                     <h4 class="wb-section-title-label">
-                      第 4 层：嵌套卡片 + 控件
+                      第 4 层：嵌套卡片与控件
                     </h4>
                   </div>
 
@@ -138,12 +138,12 @@
                             background: var(--wb-surface-alt);
                           "
                         >
-                          第 6 层卡片：卡片套卡片套滚动区
+                          第 6 层卡片：卡片内再嵌套卡片与滚动区域
                           <div
                             class="preview-panel"
                             style="margin-top: 8px; padding: 8px"
                           >
-                            第 7 层面板：内部还有开关和滑条
+                            第 7 层面板：内部还有开关和滑动条
                             <div class="demo-row" style="margin-top: 6px">
                               <label class="demo-switch">
                                 <span id="aio-switch-deep-host"></span>
@@ -166,7 +166,7 @@
                               <div
                                 class="scroll-area scroll-area-hidden demo-scroll-inner"
                               >
-                                第 8 层：滚动区里的滚动区<br />
+                                第 8 层：滚动区域内的滚动区域<br />
                                 多行内容 1<br />
                                 多行内容 2<br />
                                 多行内容 3<br />
@@ -186,7 +186,7 @@
                   </div>
 
                   <div class="demo-hint">
-                    第 9 层：提示文字里也可以放链接行（只展示，不响应）：<br />
+                    第 9 层：提示文字中的链接行只展示，不响应点击：<br />
                     <span class="wb-modal-link-row">
                       https://github.com/Vanadiry/web-base/tree/main/src
                     </span>
@@ -203,7 +203,7 @@
             </div>
             <div id="aio-auto-nest"></div>
             <div class="demo-hint">
-              下面由脚本生成多层面板，每层都包含卡片、小标题、按钮、开关、滑条和滚动区。
+              脚本生成多层面板，每层包含卡片、小标题、按钮、开关、滑动条和滚动区域。
             </div>
           </section>
         </div>
@@ -216,10 +216,10 @@
       const richTooltip =
         wb.tooltipHeader({
           title: "第 01 集",
-          subtitle: "嵌套提示 · 24 分钟"
+          subtitle: "嵌套提示，24 分钟"
         }) +
         wb.tooltipBody(
-          "Tooltip 可以出现在任意嵌套层级，层级由动态层级自动保证。"
+          "Tooltip 可出现在任意嵌套层级，层级由动态层级自动分配。"
         ) +
         wb.tooltipDivider() +
         wb.tooltipLinkRow("https://github.com/Vanadiry/web-base/a/file.zip") +
@@ -248,7 +248,7 @@
           sliderHost.innerHTML = wb.sliderHtml("aio-slider", 40, {
             min: 0,
             max: 100,
-            ariaLabel: "静态嵌套滑条"
+            ariaLabel: "静态嵌套滑动条"
           });
           wb.bindSlider(document.getElementById("aio-slider"));
         }
@@ -257,7 +257,7 @@
           deepSliderHost.innerHTML = wb.sliderHtml("aio-slider-deep", 70, {
             min: 0,
             max: 100,
-            ariaLabel: "深层嵌套滑条"
+            ariaLabel: "深层嵌套滑动条"
           });
           wb.bindSlider(document.getElementById("aio-slider-deep"));
         }
@@ -304,7 +304,7 @@
             wb.sliderHtml("aio-auto-slider-" + i, 20 + i * 10, {
               min: 0,
               max: 100,
-              ariaLabel: "自动嵌套滑条 " + (i + 1)
+              ariaLabel: "自动嵌套滑动条 " + (i + 1)
             }) +
             "</div>" +
             "</div>";
@@ -340,7 +340,7 @@
             } else if (action === "progress") {
               const handle = wb.createProgressPanel({
                 title: "嵌套进度面板",
-                status: "准备中…",
+                status: "准备中",
                 detail: "来自弹窗内部",
                 percent: 10
               });
@@ -380,7 +380,7 @@
           }) +
           '<div class="preview-panel wb-concentric">' +
           '<div class="demo-hint" style="margin-top: 0">' +
-          "弹窗内容中嵌套面板、按钮、开关、滑条和滚动区。" +
+          "弹窗内容中嵌套面板、按钮、开关、滑动条和滚动区域。" +
           "</div>" +
           '<div class="demo-row" style="margin-top: 8px">' +
           '<button class="wb-btn" type="button" data-rich-tip>悬浮 Tooltip</button>' +
@@ -412,13 +412,13 @@
           wb.sliderHtml("aio-modal-slider-" + safeDepth, 30 + safeDepth * 5, {
             min: 0,
             max: 100,
-            ariaLabel: "弹窗滑条 " + safeDepth
+            ariaLabel: "弹窗滑动条 " + safeDepth
           }) +
           "</div>" +
           "</div>" +
           '<div class="demo-scroll-box scroll-area-frame" style="height: 90px; margin-top: 8px; background: var(--wb-bg)">' +
           '<div class="scroll-area scroll-area-thin demo-scroll-inner">' +
-          "弹窗内的滚动区<br />第 1 行<br />第 2 行<br />第 3 行<br />第 4 行<br />第 5 行<br />第 6 行" +
+          "弹窗内的滚动区域<br />第 1 行<br />第 2 行<br />第 3 行<br />第 4 行<br />第 5 行<br />第 6 行" +
           "</div>" +
           "</div>" +
           wb.modalDivider() +
@@ -427,10 +427,10 @@
           "</div>";
 
         const modal = wb.createModal({
-          title: "嵌套弹窗 · 第 " + safeDepth + " 层",
+          title: "嵌套弹窗，第 " + safeDepth + " 层",
           subtitle:
             safeDepth < 12
-              ? "可以继续在弹窗里再打开弹窗"
+              ? "可继续在弹窗内打开下一层弹窗"
               : "已达到演示最大层数",
           size: safeDepth % 3 === 0 ? "lg" : "md",
           headerDivider: safeDepth % 2 === 0,
@@ -477,7 +477,7 @@
           const handle = wb.createProgressPanel({
             title: "All in One 进度面板",
             mode: "topbar",
-            status: "准备中…",
+            status: "准备中",
             detail: "由嵌套页面触发",
             percent: 5
           });

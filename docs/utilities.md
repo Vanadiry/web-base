@@ -1,5 +1,7 @@
 # 工具函数
 
+> 本文由AI生成。
+
 ```ts
 import {
   escapeHtml,
