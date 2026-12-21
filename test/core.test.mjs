@@ -353,6 +353,7 @@ test("configure merges defaults and applies style flags", () => {
   assert.equal(cfg.zIndex.progress, 900);
   assert.equal(cfg.zIndex.toast, 300);
   assert.equal(cfg.toast.maxVisible, 100);
+  assert.equal(cfg.button.autoWidth, false);
   assert.equal(cfg.icons.close, "/x.svg");
   assert.equal(dom.attrs.has("data-wb-allow-selection"), true);
   assert.equal(dom.attrs.has("data-wb-native-cursor"), true);
@@ -364,6 +365,14 @@ test("configure merges defaults and applies style flags", () => {
   assert.equal(reset.dynamicZIndex, true);
   assert.equal(dom.attrs.has("data-wb-allow-selection"), false);
   assert.equal(dom.attrs.has("data-wb-native-cursor"), false);
+});
+
+test("button autoWidth can be enabled", () => {
+  makeDocumentStub();
+  wb.configure({ button: { autoWidth: true } });
+  assert.equal(wb.getConfig().button.autoWidth, true);
+  wb.configure({});
+  assert.equal(wb.getConfig().button.autoWidth, false);
 });
 
 test("dynamicZIndex can be disabled", () => {

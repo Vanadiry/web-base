@@ -252,7 +252,7 @@ import {
 } from "@vanadiry/web-base";
 ```
 
-- `copyButton(btn, text?)`：复制到剪贴板，按钮文字短暂显示 `common.copied` / `common.copyFailed`；`text` 未传时读取 `btn.dataset.url`
+- `copyButton(btn, text?)`：复制到剪贴板，按钮文字短暂显示 `common.copied` / `common.copyFailed`；`text` 未传时读取 `btn.dataset.url`。默认锁定原最小宽度避免按钮收缩，`configure({ button: { autoWidth: true } })` 或 `data-auto-width` 可允许宽度随文案变化
 - `highlightLink(text, options?)`：返回带高亮片段的转义 HTML
 - `highlightLinkHost(text)`：仅高亮 URL 主机名（兼容旧调用）
 - `modalLinkRow(url, options?)`：返回标准弹窗链接行 HTML，可直接放入 `modalBody`

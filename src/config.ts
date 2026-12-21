@@ -25,6 +25,11 @@ export interface StyleConfig {
   disableImageDrag: boolean;
 }
 
+export interface ButtonConfig {
+  /** 按钮临时文案变化时是否允许自动改变宽度；默认 false */
+  autoWidth: boolean;
+}
+
 export interface ZIndexConfig {
   toast: number;
   progress: number;
@@ -41,6 +46,7 @@ export interface WebBaseConfig {
   theme: ThemeConfig;
   toast: ToastConfig;
   style: StyleConfig;
+  button: ButtonConfig;
   /** 浮层是否使用动态层级；关闭后直接使用基础 z-index */
   dynamicZIndex: boolean;
   zIndex: ZIndexConfig;
@@ -77,6 +83,9 @@ export const defaultConfig: WebBaseConfig = {
     customCursor: true,
     customScrollbar: true,
     disableImageDrag: true
+  },
+  button: {
+    autoWidth: false
   },
   dynamicZIndex: true,
   zIndex: {

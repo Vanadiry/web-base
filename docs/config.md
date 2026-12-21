@@ -35,6 +35,9 @@ configure({
     customScrollbar: true,
     disableImageDrag: true
   },
+  button: {
+    autoWidth: false
+  },
   dynamicZIndex: true,
   zIndex: {
     toast: 300,
@@ -63,6 +66,7 @@ configure({
 | `theme` | `ThemeConfig` | 见下 | 主题模式和主题色配置 |
 | `toast` | `ToastConfig` | 见下 | Toast 显示数量与默认时长 |
 | `style` | `StyleConfig` | 见下 | 全局基础样式开关 |
+| `button` | `ButtonConfig` | 见下 | 按钮临时文案变化时的宽度行为 |
 | `dynamicZIndex` | `boolean` | `true` | 是否启用浮层动态层级；关闭后所有浮层直接使用 `zIndex` 基础值 |
 | `zIndex` | `ZIndexConfig` | 见下 | 各浮层的默认层级 |
 | `openUrl` | `(url: string) => void` | `window.open(..., "_blank", "noopener")` | 外部链接打开方式 |
@@ -113,6 +117,22 @@ applyStyleConfig(getConfig().style);
 ```
 
 `.thin-scroll` 是显式类，始终可用，不受 `customScrollbar` 影响。
+
+## `button`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `autoWidth` | `boolean` | `false` | 按钮临时文案变化时是否允许自动改变宽度；关闭时保持原最小宽度，避免文案变短后按钮收缩 |
+
+```ts
+configure({
+  button: {
+    autoWidth: true
+  }
+});
+```
+
+单个按钮可用 `data-auto-width` 覆盖全局设置，例如 `<button class="wb-btn" data-auto-width>` 允许自适应；`data-auto-width="false"` 可显式关闭。
 
 ## `zIndex`
 

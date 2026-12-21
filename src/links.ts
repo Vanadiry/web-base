@@ -22,13 +22,43 @@ export interface LinkHighlightOptions {
   tone?: LinkHighlightTone;
 }
 
+interface CopyButtonState {
+  timer: number;
+  nodes: Node[];
+  minWidth: string;
+}
+
+const copyButtonStates = new WeakMap<HTMLElement, CopyButtonState>();
+
+function resolveCopyButtonAutoWidth(btn: HTMLElement): boolean {
+  const raw = btn.dataset.autoWidth;
+  if (raw === undefined) return getConfig().button.autoWidth;
+  return raw !== "false" && raw !== "0" && raw !== "off";
+}
+
+function restoreCopyButton(btn: HTMLElement): void {
+  const state = copyButtonStates.get(btn);
+  if (!state) return;
+  window.clearTimeout(state.timer);
+  btn.replaceChildren(...state.nodes);
+  btn.style.minWidth = state.minWidth;
+  copyButtonStates.delete(btn);
+}
+
 export function copyButton(btn: HTMLElement, text?: string): void {
-  const original = btn.textContent || "";
+  restoreCopyButton(btn);
+  const nodes = Array.from(btn.childNodes);
+  const minWidth = btn.style.minWidth;
+  if (!resolveCopyButtonAutoWidth(btn)) {
+    const width = btn.getBoundingClientRect().width;
+    if (width > 0) btn.style.minWidth = width + "px";
+  }
   const apply = function (label: string): void {
     btn.textContent = label;
-    setTimeout(function () {
-      btn.textContent = original;
+    const timer = window.setTimeout(function () {
+      restoreCopyButton(btn);
     }, 1500);
+    copyButtonStates.set(btn, { timer, nodes, minWidth });
   };
   copyToClipboard(text === undefined ? btn.dataset.url || "" : text).then(
     function () {
