@@ -38,6 +38,9 @@ configure({
   button: {
     autoWidth: false
   },
+  tooltip: {
+    pinnable: false
+  },
   dynamicZIndex: true,
   zIndex: {
     toast: 300,
@@ -67,6 +70,7 @@ configure({
 | `toast` | `ToastConfig` | 见下 | Toast 显示数量与默认时长 |
 | `style` | `StyleConfig` | 见下 | 全局基础样式开关 |
 | `button` | `ButtonConfig` | 见下 | 按钮临时文案变化时的宽度行为 |
+| `tooltip` | `TooltipConfig` | 见下 | Tooltip 是否允许固定 |
 | `dynamicZIndex` | `boolean` | `true` | 是否启用浮层动态层级；关闭后所有浮层直接使用 `zIndex` 基础值 |
 | `zIndex` | `ZIndexConfig` | 见下 | 各浮层的默认层级 |
 | `openUrl` | `(url: string) => void` | `window.open(..., "_blank", "noopener")` | 外部链接打开方式 |
@@ -133,6 +137,22 @@ configure({
 ```
 
 单个按钮可用 `data-auto-width` 覆盖全局设置，例如 `<button class="wb-btn" data-auto-width>` 允许自适应；`data-auto-width="false"` 可显式关闭。
+
+## `tooltip`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `pinnable` | `boolean` | `false` | 是否允许 Tooltip 通过 `pinTooltip()` 固定为可交互浮层；关闭时只能悬浮查看 |
+
+```ts
+configure({
+  tooltip: {
+    pinnable: true
+  }
+});
+```
+
+允许固定后，固定状态右上角显示关闭按钮，点击外部或按 Esc 也会关闭；Tooltip 内部按钮仍可交互，并可继续触发其他 Tooltip。未固定时 Tooltip 保持 `pointer-events: none`，内容只用于查看。
 
 ## `zIndex`
 

@@ -349,6 +349,9 @@ showLightbox("/image.png");
 import {
   showTooltip,
   hideTooltip,
+  pinTooltip,
+  closeTooltip,
+  isTooltipPinned,
   tooltipHeader,
   tooltipTitle,
   tooltipSubtitle,
@@ -364,9 +367,25 @@ el.addEventListener("mouseleave", hideTooltip);
 基础用法：
 
 - `showTooltip(event, html?)`：有 `html` 时使用指定内容；否则从目标最近的 `[data-tip]` 读取
+- `hideTooltip()`：隐藏悬浮 Tooltip；已固定的 Tooltip 不受影响
+- `pinTooltip(event, html?)`：在 `tooltip.pinnable: true` 时固定 Tooltip，重复点击同一触发器或再次调用会切换关闭
+- `closeTooltip()`：关闭悬浮与固定状态的 Tooltip
+- `isTooltipPinned()`：当前是否存在固定状态的 Tooltip
 - 自动判断上方/下方位置并限制在视口内，长内容自动换行
 - 出现时淡入并轻微上移，隐藏时快速淡出
 - 层级使用 `zIndex.tooltip`
+
+### 固定与可交互模式
+
+配置 `tooltip.pinnable: true` 后，可以用 `pinTooltip` 固定 Tooltip：
+
+- 固定状态右上角显示关闭按钮，按钮绝对定位，不改变 Tooltip 宽度
+- 触发器添加 `data-wb-tooltip-pinned="true"` 并显示主题色轮廓
+- 从同一触发器的悬浮预览切换为固定时不重播进入动画，固定期间该触发器不再显示悬浮预览
+- 点击外部或按 `Esc` 关闭
+- 固定状态恢复指针事件，内部按钮可交互，也可以继续嵌套悬浮 Tooltip
+- 随窗口尺寸和滚动位置更新定位
+- 关闭 `pinnable` 时只能悬浮查看，Tooltip 保持 `pointer-events: none`
 
 ### 组合内容块
 

@@ -720,6 +720,62 @@ body.header-collapsed {
   border: 1px solid var(--wb-border-floating, var(--wb-bord-mid));
 }
 
+.wb-tooltip-pinned {
+  pointer-events: auto;
+}
+
+.wb-tooltip-pinned > .wb-tooltip-header,
+.wb-tooltip-pinned > .wb-tooltip-body:first-child,
+.wb-tooltip-pinned > .wb-tooltip-link-row:first-child {
+  padding-right: 1.5rem;
+}
+
+[data-wb-tooltip-pinned="true"] {
+  outline: 1px solid var(--wb-primary);
+  outline-offset: 2px;
+}
+
+.wb-tooltip-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control-xs, 0.375rem);
+  background: transparent;
+  color: var(--wb-sub);
+  cursor: pointer;
+  transition:
+    background-color var(--wb-motion-fast) var(--wb-ease-standard),
+    color var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-tooltip-close:hover {
+  background: var(--wb-active);
+  color: var(--wb-text);
+}
+
+.wb-tooltip-close img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  opacity: 0.65;
+  transition: opacity var(--wb-motion-fast) var(--wb-ease-standard);
+}
+
+.wb-tooltip-close:hover img {
+  opacity: 1;
+}
+
+html.light .wb-tooltip-close img {
+  filter: invert(1);
+}
+
 .wb-tooltip-title {
   color: var(--wb-text);
   font-size: 0.875rem;
@@ -1108,6 +1164,7 @@ body.header-collapsed {
   .progress-fill,
   .wb-btn,
   .wb-icon-btn,
+  .wb-tooltip-close,
   .wb-modal,
   .wb-modal-link-row,
   .wb-license-summary,

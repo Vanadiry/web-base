@@ -354,6 +354,7 @@ test("configure merges defaults and applies style flags", () => {
   assert.equal(cfg.zIndex.toast, 300);
   assert.equal(cfg.toast.maxVisible, 100);
   assert.equal(cfg.button.autoWidth, false);
+  assert.equal(cfg.tooltip.pinnable, false);
   assert.equal(cfg.icons.close, "/x.svg");
   assert.equal(dom.attrs.has("data-wb-allow-selection"), true);
   assert.equal(dom.attrs.has("data-wb-native-cursor"), true);
@@ -373,6 +374,14 @@ test("button autoWidth can be enabled", () => {
   assert.equal(wb.getConfig().button.autoWidth, true);
   wb.configure({});
   assert.equal(wb.getConfig().button.autoWidth, false);
+});
+
+test("tooltip pinnable can be enabled", () => {
+  makeDocumentStub();
+  wb.configure({ tooltip: { pinnable: true } });
+  assert.equal(wb.getConfig().tooltip.pinnable, true);
+  wb.configure({});
+  assert.equal(wb.getConfig().tooltip.pinnable, false);
 });
 
 test("dynamicZIndex can be disabled", () => {

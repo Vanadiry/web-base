@@ -28,6 +28,7 @@ wb.configure({
   locale: "zh-CN",
   assetsBase: ".",
   icons: { close: "close.svg" },
+  tooltip: { pinnable: true },
   t(key, params) {
     let text = messages[key] || key;
     if (params) {

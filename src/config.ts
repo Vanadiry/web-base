@@ -30,6 +30,11 @@ export interface ButtonConfig {
   autoWidth: boolean;
 }
 
+export interface TooltipConfig {
+  /** 是否允许 Tooltip 固定为可交互浮层；默认 false */
+  pinnable: boolean;
+}
+
 export interface ZIndexConfig {
   toast: number;
   progress: number;
@@ -47,6 +52,7 @@ export interface WebBaseConfig {
   toast: ToastConfig;
   style: StyleConfig;
   button: ButtonConfig;
+  tooltip: TooltipConfig;
   /** 浮层是否使用动态层级；关闭后直接使用基础 z-index */
   dynamicZIndex: boolean;
   zIndex: ZIndexConfig;
@@ -86,6 +92,9 @@ export const defaultConfig: WebBaseConfig = {
   },
   button: {
     autoWidth: false
+  },
+  tooltip: {
+    pinnable: false
   },
   dynamicZIndex: true,
   zIndex: {

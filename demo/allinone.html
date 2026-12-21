@@ -196,6 +196,26 @@
             </div>
           </section>
 
+          <section class="demo-section wide" id="pinned-tooltip">
+            <div class="wb-section-title" style="margin-bottom: 10px">
+              <span class="wb-section-bar" aria-hidden="true"></span>
+              <h3 class="wb-section-title-label">固定 Tooltip 与嵌套</h3>
+            </div>
+            <div class="demo-row">
+              <button class="wb-btn wb-btn-primary" type="button" data-pin-tip>
+                固定 Tooltip
+              </button>
+              <button class="wb-btn" type="button" data-rich-tip>
+                仅悬浮查看 Tooltip
+              </button>
+            </div>
+            <div class="demo-hint">
+              第一个按钮悬浮可预览，点击后固定，右上角显示关闭叉号，点击外部或按
+              Esc 也可关闭。固定后内部按钮仍可交互，并可继续嵌套悬浮
+              Tooltip。第二个按钮只支持悬浮查看，鼠标移出后隐藏。
+            </div>
+          </section>
+
           <section class="demo-section wide">
             <div class="wb-section-title" style="margin-bottom: 10px">
               <span class="wb-section-bar" aria-hidden="true"></span>
@@ -228,6 +248,20 @@
           kind: "command",
           tone: "success"
         });
+
+      const pinnedTooltip =
+        wb.tooltipHeader({
+          title: "固定 Tooltip",
+          subtitle: "可交互组件示例"
+        }) +
+        wb.tooltipBody(
+          "点击触发器固定。右上角叉号、点击外部或按 Esc 关闭，内部按钮仍可操作。"
+        ) +
+        wb.tooltipDivider() +
+        '<div class="demo-row" style="margin-top: 8px">' +
+        '<button class="wb-btn wb-btn-xs" type="button" data-rich-tip>内部按钮 Tooltip</button>' +
+        '<button class="wb-btn wb-btn-xs" type="button" data-action="toast">内部 Toast</button>' +
+        "</div>";
 
       function mountStaticControls() {
         const switchHost = document.getElementById("aio-switch-static");
@@ -491,15 +525,24 @@
       });
 
       document.addEventListener("mouseover", function (event) {
-        const target = event.target.closest("[data-rich-tip]");
-        if (!target) return;
-        wb.showTooltip(event, richTooltip);
+        const rich = event.target.closest("[data-rich-tip]");
+        if (rich) {
+          wb.showTooltip(event, richTooltip);
+          return;
+        }
+        const pin = event.target.closest("[data-pin-tip]");
+        if (pin) wb.showTooltip(event, pinnedTooltip);
       });
       document.addEventListener("mouseout", function (event) {
-        const target = event.target.closest("[data-rich-tip]");
+        const target = event.target.closest("[data-rich-tip], [data-pin-tip]");
         if (!target) return;
         if (target.contains(event.relatedTarget)) return;
         wb.hideTooltip();
+      });
+      document.addEventListener("click", function (event) {
+        const trigger = event.target.closest("[data-pin-tip]");
+        if (!trigger) return;
+        wb.pinTooltip(event, pinnedTooltip);
       });
 
       mountStaticControls();
